@@ -22,6 +22,7 @@ import stephanieMoyniezImage from '../assets/images/screenshots/stephanie-moynie
 import marieMayauxImage from '../assets/images/screenshots/marie-mayaux-psychologue.webp';
 import fannyCimadomoImage from '../assets/images/screenshots/fcpsy.webp';
 import marinaMartinImage from '../assets/images/screenshots/marina-martin-psychologue.webp';
+import laurenJustImage from '../assets/images/screenshots/lauren-just.webp';
 
 export type PortfolioProfession =
 	| 'psychologue'
@@ -60,6 +61,18 @@ export type PortfolioProject = {
  * L’ordre du tableau fait foi pour la home (3 premiers) et la page portfolio.
  */
 export const portfolioProjects: PortfolioProject[] = [
+	{
+		title: 'Lauren Just',
+		image: laurenJustImage,
+		url: 'https://lauren-just.fr/',
+		location: 'En visio',
+		year: 2026,
+		profession: 'psychomotricienne',
+		description:
+			"Création d'un site vitrine pour présenter un accompagnement psychocorporel en visio pour les femmes en période de transition : séances individuelles et programmes.",
+		imageAlt:
+			'Site de Lauren Just, psychomotricienne et thérapeute psychocorporelle, accompagnement en visio des femmes en transition',
+	},
 	{
 		title: 'Marina Martin',
 		image: marinaMartinImage,
