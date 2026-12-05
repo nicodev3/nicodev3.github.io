@@ -2,16 +2,13 @@
 import { ArrowRight, BadgeCheck } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import portraitImage from '../assets/images/nicodev.webp';
-import { googleTestimonials } from '../data/testimonials';
+import { GOOGLE_ALL_FIVE_STARS } from '../data/testimonials';
 import { HOME_HERO_SHOWCASE_TITLE, portfolioProjects } from '../data/portfolio-projects';
 
 /** Le travail à côté de la personne : un site de psychologue, cohérent avec le titre. */
 const showcase =
 	portfolioProjects.find((project) => project.title === HOME_HERO_SHOWCASE_TITLE) ?? portfolioProjects[0];
 
-/** Preuve sociale du premier écran, calculée depuis les avis affichés plus bas. */
-const reviewCount = googleTestimonials.length;
-const allFiveStars = googleTestimonials.every((review) => review.rating === 5);
 ---
 
 <section id="site-hero" class="hero-home section-y border-b border-border bg-white overflow-hidden">
@@ -45,7 +42,7 @@ const allFiveStars = googleTestimonials.every((review) => review.rating === 5);
 							href="#temoignages"
 							class="relative font-medium text-foreground underline decoration-primary/40 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-primary"
 							data-umami-event="lead_click_reviews_from_home_hero"
-						>{reviewCount} avis Google de psychologues{allFiveStars ? ', tous à 5/5' : ''}</a>
+						>{GOOGLE_ALL_FIVE_STARS ? 'Avis Google : tous à 5/5' : 'Lire les avis Google'}</a>
 					</p>
 				</div>
 
@@ -114,7 +111,19 @@ const allFiveStars = googleTestimonials.every((review) => review.rating === 5);
 				</div>
 				<figcaption class="hero-home__identity">
 					<p class="font-heading text-lg font-semibold text-foreground"><span class="psi-mark" aria-hidden="true">Ψ</span> Nicolas Devaux</p>
-					<p class="mt-0.5 text-sm leading-snug text-muted">Psychologue et développeur web</p>
+					{/* Le titre de psychologue se vérifie en un clic : lien vers le site du cabinet. */}
+					<p class="mt-0.5 text-sm leading-snug text-muted">
+						<a
+							href="https://nicolas-devaux-psychologue.fr/psychologue-sceaux/"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="text-foreground underline decoration-primary/40 underline-offset-4 transition-colors duration-150 hover:text-primary hover:decoration-primary"
+							data-umami-event="home_hero_click_cabinet"
+						>
+							Psychologue à Sceaux<span class="sr-only"> (site de mon cabinet, nouvel onglet)</span>
+						</a>
+						{' '}et développeur web
+					</p>
 					<p class="mt-0.5 text-sm leading-snug text-muted">
 						Développeur depuis 20&nbsp;ans · sites de psychologues depuis 2015
 					</p>

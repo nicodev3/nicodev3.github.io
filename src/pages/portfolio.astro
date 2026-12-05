@@ -10,6 +10,7 @@ import {
   professionLabels,
   type PortfolioProject,
 } from "../data/portfolio-projects";
+import { GOOGLE_REVIEWS_URL, googleTestimonialFor } from "../data/testimonials";
 
 const baseUrl = Astro.site ?? Astro.url.origin;
 
@@ -39,6 +40,8 @@ const projects = portfolioProjects.map((p) => ({
   ...p,
   professionLabel: professionLabels[p.profession],
   archiveTier: archiveTier(p),
+  /** Avis Google laissé par ce ou cette collègue, cité tel quel sous son site. */
+  review: googleTestimonialFor(p.title),
 }));
 
 const conceptionYears = portfolioProjects.map((p) => p.year);
@@ -210,6 +213,30 @@ const portfolioHeroSubtitle =
                     )
                   }
                 </div>
+                {
+                  project.review && (
+                    <figure class="mb-5 border-t border-border pt-4">
+                      <blockquote>
+                        <p class="text-pretty text-sm leading-relaxed text-foreground/85">
+                          «&nbsp;{project.review.quote}&nbsp;»
+                        </p>
+                      </blockquote>
+                      <figcaption class="mt-2 text-xs text-muted">
+                        <a
+                          href={GOOGLE_REVIEWS_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="relative underline decoration-primary/40 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-primary"
+                          data-umami-event="portfolio_review_click"
+                          data-umami-event-title={project.title}
+                        >
+                          Avis Google<span class="sr-only"> de {project.title} (nouvel onglet)</span>
+                        </a>
+                        {" "}· {project.review.rating}/5
+                      </figcaption>
+                    </figure>
+                  )
+                }
                 <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
                   {
                     project.caseStudySlug && (

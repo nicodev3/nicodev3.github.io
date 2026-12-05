@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight, Star } from '@lucide/astro';
-import { GOOGLE_REVIEWS_URL, googleTestimonials } from '../data/testimonials';
+import { GOOGLE_ALL_FIVE_STARS, GOOGLE_REVIEWS_URL, googleTestimonials } from '../data/testimonials';
 
 /**
  * Trois avis Google, choisis pour ce qu’ils disent du travail avec un confrère :
@@ -8,7 +8,7 @@ import { GOOGLE_REVIEWS_URL, googleTestimonials } from '../data/testimonials';
  * Les recommandations Malt ne sont pas affichées ici (pas de note publiée).
  */
 const FEATURED = 'Stéphanie Requet-Catinean';
-const SUPPORTING = ['Séverine Reisser', 'Audrey Larcebau'];
+const SUPPORTING = ['Séverine Reisser', 'Camille Perrin'];
 
 const pick = (short: string) => {
 	const found = googleTestimonials.find((t) => t.short === short);
@@ -25,8 +25,6 @@ const EXCERPTS: Record<string, string> = {
 const featured = pick(FEATURED);
 const supporting = SUPPORTING.map(pick).map((t) => ({ ...t, excerpt: EXCERPTS[t.short] }));
 const roleOf = (author: string) => author.split(',')[1]?.trim() ?? 'Psychologue';
-const reviewCount = googleTestimonials.length;
-const allFiveStars = googleTestimonials.every((t) => t.rating === 5);
 
 export interface Props {
 	/** « start » aligne le contenu sur le bord gauche de la page (accueil). */
@@ -48,7 +46,7 @@ const { align = 'center' } = Astro.props;
 					Ce qu’en disent les psychologues accompagnés
 				</h2>
 				<p class="testimonials__source flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-					{allFiveStars && (
+					{GOOGLE_ALL_FIVE_STARS && (
 						<span class="flex gap-0.5" aria-hidden="true">
 							{Array.from({ length: 5 }).map(() => (
 								<Star class="h-4 w-4 fill-current" stroke-width={0} />
@@ -61,7 +59,7 @@ const { align = 'center' } = Astro.props;
 						rel="noopener noreferrer"
 						class="testimonials__link inline-flex min-h-11 items-center gap-1 underline underline-offset-4"
 					>
-						{reviewCount} avis Google{allFiveStars ? ', tous à 5/5' : ''}
+						{GOOGLE_ALL_FIVE_STARS ? 'Avis Google : tous à 5/5' : 'Lire les avis Google'}
 						<span class="sr-only">(nouvel onglet)</span>
 						<ArrowUpRight class="h-4 w-4 shrink-0" stroke-width={1.75} aria-hidden="true" />
 					</a>

@@ -7,6 +7,13 @@ export const GOOGLE_REVIEWS_URL = 'https://g.page/r/CUpeZarxtINyEBM';
 /** Ouvre directement le formulaire « Écrire un avis » de la fiche Google. */
 export const GOOGLE_WRITE_REVIEW_URL = `${GOOGLE_REVIEWS_URL}/review`;
 
+/**
+ * Tous les avis de la fiche Google sont à 5 étoiles (vérifié le 5 décembre 2026 : 12 avis, tous à 5/5).
+ * Le site n’en reprend qu’une partie : ne pas déduire le nombre d’avis de googleTestimonials.
+ * À repasser à false si un avis plus bas arrive.
+ */
+export const GOOGLE_ALL_FIVE_STARS = true;
+
 export const maltTestimonials = [
 	{
 		quote:
@@ -58,7 +65,17 @@ export const maltTestimonials = [
 	},
 ] as const;
 
-export const googleTestimonials = [
+export interface GoogleTestimonial {
+	quote: string;
+	/** « Prénom Nom, Métier » ; sans métier connu, le nom seul. */
+	author: string;
+	short: string;
+	rating: number;
+	websiteUrl?: string;
+	websiteLabel?: string;
+}
+
+export const googleTestimonials: readonly GoogleTestimonial[] = [
 	{
 		quote: 'Merci à Nicolas pour son aide pour mon site 🙂',
 		author: 'Isabelle Leboeuf, Psychologue',
@@ -102,4 +119,66 @@ export const googleTestimonials = [
 		websiteUrl: 'https://psychologue-andrezieux-boutheon.fr/',
 		websiteLabel: 'Psychologue à Andrézieux-Bouthéon',
 	},
-] as const;
+	/*
+	 * Avis repris de la fiche Google le 5 décembre 2026, texte tel que publié.
+	 * Le 12e avis (Carole Millot, 9 juin 2026) est une note 5/5 sans texte : rien à citer.
+	 * Sans métier connu, l’auteur n’a pas de « , Métier » : ne pas le mettre en avant
+	 * dans TestimonialsSection tant que ce n’est pas complété (roleOf y affiche « Psychologue » par défaut).
+	 */
+	{
+		quote:
+			"Super réalisation tant sur le fond que sur la forme ! Nicolas est disponible, réactif et à l'écoute. Psychologue en recherche d'un créateur de site internet, allez-y les yeux fermés !",
+		author: 'Marina Martin, Psychologue',
+		short: 'Marina Martin',
+		rating: 5,
+		websiteUrl: 'https://marina-martin-psychologue.fr/',
+		websiteLabel: 'Psychologue à Templeuve-en-Pévèle',
+	},
+	{
+		quote:
+			"Très professionnel, humain et à l'écoute, Nicolas est de très bon conseil pour la réalisation et la maintenance d'un site pour psychologue, je recommande !",
+		author: 'Nicolas Théron',
+		short: 'Nicolas Théron',
+		rating: 5,
+	},
+	{
+		quote:
+			"Très satisfaite de la réalisation de mon site par Nicolas! La double casquette de psychologue et développeur est un vrai plus, cela permet une compréhension réelle des besoins en tant que professionnel de santé mentale. De plus, Nicolas est très réactif et force de proposition, il est à l'écoute et livre un travail de qualité. Je recommande!",
+		author: 'Camille Perrin, Psychologue',
+		short: 'Camille Perrin',
+		rating: 5,
+		websiteUrl: 'https://camille-perrin-psychologue.fr/',
+		websiteLabel: 'Psychologue au Chesnay',
+	},
+	{
+		quote:
+			"J'ai enfin trouvé le bon interlocuteur pour mon site internet, qui combine la connaissance de mon métier et l'expertise technique de la création d'un site, sa maintenance et son référencement. Merci Nicolas",
+		author: 'Pierre Dalarun, Psychothérapeute',
+		short: 'Pierre Dalarun',
+		rating: 5,
+		websiteUrl: 'https://pierredalarun.com/',
+		websiteLabel: 'Psychothérapeute à Soudan',
+	},
+	{
+		quote:
+			'Travail très professionnel et sérieux, Nicolas est très réactif et a à cœur de fournir un travail bien fait. Ne pas hésiter à passer par lui pour la création de votre site.',
+		author: 'Stéphanie Franquelin',
+		short: 'Stéphanie Franquelin',
+		rating: 5,
+	},
+	{
+		quote:
+			"J'ai confié en toute tranquillité à Nicolas les retouches techniques et design de mon site web de psychologue. Je suis ravie du résultat qui valorise mon humble travail de dilettante 😃 Je vous recommande l'expérience, la gentillesse et le serieux de ce collègue psy et développeur. Un vrai plus pour notre profession quand on se lance en libéral! Merci pour tes conseils🙏 Gratitude",
+		author: 'Marie Juncy, Psychologue',
+		short: 'Marie Juncy',
+		rating: 5,
+	},
+];
+
+/** Compare deux noms sans accents, tirets, espaces ni casse (« REQUET-CATINEAN » = « Requet-Catinean »). */
+const normalizeName = (name: string) =>
+	name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z]/g, '');
+
+/** L’avis Google laissé par la personne dont le site porte ce nom, s’il existe. */
+export const googleTestimonialFor = (name: string) =>
+	googleTestimonials.find((t) => normalizeName(t.short) === normalizeName(name));
