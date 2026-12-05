@@ -157,7 +157,7 @@ Le réel devient particulièrement intéressant si tu engages des dépenses prof
 
 ### Son inconvénient principal
 
-Il demande plus de rigueur : suivi comptable plus précis, classement des justificatifs, compréhension minimale des dépenses déductibles, recours plus fréquent à un comptable.
+Il demande plus de rigueur : suivi comptable plus précis, classement des justificatifs, compréhension minimale des [dépenses déductibles](/blog/charges-deductibles-psychologue-liberal/), recours plus fréquent à un comptable.
 
 Analogie utile : le réel ressemble davantage à un vêtement sur mesure. C’est plus ajusté, mais cela demande plus de travail qu’un prêt-à-porter.
 

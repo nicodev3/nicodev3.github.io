@@ -1,4 +1,5 @@
 ---
+import pageOgImage from '../../assets/images/psychologue.webp';
 import Layout from "../../layouts/Layout.astro";
 
 const toolUrl = "https://nicodev.fr/outils/matrice-act/";
@@ -28,7 +29,7 @@ const webApplicationSchema = {
 };
 ---
 
-<Layout
+<Layout image={pageOgImage}
   title="Matrice ACT interactive en ligne | Outils Nicodev"
   description="Matrice ACT interactive et gratuite pour psychologues et patients : présentation pas à pas, puis boucle de l'évitement. Rien n'est envoyé sur un serveur."
 >

@@ -1,4 +1,5 @@
 ---
+import pageOgImage from '../../assets/images/blog/site-psychologue.webp';
 import { Image } from "astro:assets";
 import { ArrowRight } from "@lucide/astro";
 import CtaSection from "../../components/CtaSection.astro";
@@ -28,7 +29,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<Layout
+<Layout image={pageOgImage}
   title="Études de cas : sites et SEO pour psychologues | Nicodev"
   description="Découvrez trois projets de création, refonte et référencement de sites pour psychologues et psychothérapeutes, avec leurs enjeux et premières données."
 >

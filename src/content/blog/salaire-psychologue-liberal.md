@@ -229,7 +229,7 @@ L’affiliation dépend du parcours et de la date de création de l’activité 
 
 En **micro-entreprise relevant de la CIPAV**, le prélèvement social est de **23,2 % du CA en 2026**, auquel s’ajoute la CFP de 0,2 %. En revanche, **si vous louez un local**, ce loyer sort de votre poche **en plus**, sans réduire cette assiette, d'où l'impression d'un « taux global » plus élevé quand on cumule tout. En **visio** ou sans cabinet, ce poste disparaît souvent.
 
-En **réel**, les cotisations sont plus élevées en pourcentage, mais calculées sur un **montant plus petit** si vous avez beaucoup de charges. C'est souvent plus intéressant lorsque les frais réels (loyer, supervision, matériel, comptable) dépassent l'abattement forfaitaire micro de **34 %** du CA.
+En **réel**, les cotisations sont plus élevées en pourcentage, mais calculées sur un **montant plus petit** si vous avez beaucoup de charges. C'est souvent plus intéressant lorsque les frais réels (loyer, supervision, matériel, comptable) dépassent l'abattement forfaitaire micro de **34 %** du CA. La liste poste par poste est dans l'article sur les [charges déductibles du psychologue libéral](/blog/charges-deductibles-psychologue-liberal/).
 
 Des réformes récentes modifient progressivement la **base de calcul** des cotisations indépendants au réel (abattement forfaitaire sur le revenu brut). Les montants exacts pour votre année doivent être vérifiés sur le <a href="https://mon-entreprise.urssaf.fr/simulateurs" target="_blank" rel="nofollow noopener noreferrer">simulateur URSSAF</a>, impots.gouv et avec un comptable.
 

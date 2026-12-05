@@ -1,4 +1,5 @@
 ---
+import pageOgImage from '../assets/images/blog-image.webp';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
@@ -38,7 +39,7 @@ const hubPosts = [GUIDE_INSTALLATION_PILLAR_SLUG, GUIDE_VISIBILITE_PILLAR_SLUG].
 });
 ---
 
-<Layout 
+<Layout image={pageOgImage} 
 	title="Blog sites psychologues et psychomotriciens | Nicolas Devaux"
 	description="Installation en libéral, visibilité Google et création de site pour psychologues et psychomotriciens."
 >
