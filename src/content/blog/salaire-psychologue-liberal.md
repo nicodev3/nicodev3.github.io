@@ -240,7 +240,7 @@ Des réformes récentes modifient progressivement la **base de calcul** des coti
 - **Supervision** : variable, mais souvent indispensable au début ;
 - **Outils** : agenda, visio, site, annuaires, budget à intégrer dès le projet.
 
-À titre de comparaison budgétaire : une plateforme comme Doctolib peut représenter **149 € TTC / mois** pour l'agenda seul (voir l'article [site internet et Doctolib](/blog/site-internet-psychologue-doctolib/)), quand un **site professionnel** peut coûter nettement moins tout en couvrant une autre partie de la visibilité ([détail des offres](/tarifs/#tarifs-offres)). Ce n'est pas le même poste que le loyer, mais ça pèse sur le **revenu net** les premières années.
+À titre de comparaison budgétaire : une plateforme comme Doctolib peut représenter **149 € TTC / mois** pour l'agenda seul (voir l'article [site internet et Doctolib](/blog/site-internet-psychologue-doctolib/)), quand un **site professionnel** peut coûter nettement moins tout en couvrant une autre partie de la visibilité ([détail des offres](/tarifs/#tarifs-offres)). Ce n'est pas le même poste que le loyer, mais ça pèse sur le **revenu net** les premières années. Au **réel** comme en société, l'abonnement d'un site professionnel se déduit des recettes, comme le loyer ou l'assurance ; en micro, il est censé être couvert par l'abattement de 34 % ([dans quels cas il est déductible](/tarifs/#abonnement-deductible)).
 
 ## Statut juridique et régime fiscal : ne pas tout mélanger
 

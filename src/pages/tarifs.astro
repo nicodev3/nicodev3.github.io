@@ -40,6 +40,7 @@ const servicePros = [
 	'Je cadre les pages et vous guide pour faire émerger les textes de votre pratique',
 	'Je réalise le site et prends en charge sa mise en ligne et son suivi technique',
 	'0 € de frais de construction, puis 29 ou 49 €/mois selon la formule',
+	'Une facture chaque mois, déductible de vos charges au régime réel ou en société',
 	'Hébergement, domaine, maintenance, référencement Google optimisé, fiche Google et bouton de rendez-vous inclus',
 	'Vous échangez directement avec le développeur qui réalise votre site',
 	'Le site et ses contenus vous appartiennent et peuvent être transférés ailleurs',
@@ -60,6 +61,12 @@ const tarifsFaqItems = [
 		question: "Que couvre l'abonnement site psychologue ?",
 		answer:
 			"Les deux formules comprennent la création du site, l'hébergement, le nom de domaine, un espace pour modifier vos textes et publier des articles, l’optimisation du site pour Google, la fiche Google, une veille de visibilité, la maintenance et le support. Le bouton de rendez-vous est intégré si vous utilisez un outil compatible. Les modifications de contenu sont à volonté dans les deux formules. À 49 €/mois, vous bénéficiez en plus du support prioritaire, d'une aide à la rédaction, d'une modernisation annuelle et d'un travail de visibilité plus approfondi."
+	},
+	{
+		id: 'faq-deductible',
+		question: "L'abonnement est-il déductible de mes charges ?",
+		answer:
+			"Oui si vous êtes au régime réel (déclaration contrôlée, formulaire 2035) ou en société (SELARL, SASU…) : l'abonnement est une dépense professionnelle. Il se déduit de vos recettes et réduit le bénéfice sur lequel sont calculés l'impôt et les cotisations. Vous recevez une facture chaque mois pour votre comptabilité. En micro-entreprise (micro-BNC), on ne déduit pas ses frais un par un : l'abattement forfaitaire de 34 % appliqué à vos recettes est censé couvrir l'ensemble de vos frais, abonnement compris. Votre expert-comptable peut confirmer selon votre situation."
 	},
 	{
 		question: "Quelle est la différence entre Sérénité (29 €) et Visibilité & Confiance (49 €) ?",
@@ -180,6 +187,15 @@ const tarifsFaqItems = [
 					Psychologue et développeur : les textes et la technique restent dans le cadre de la profession.
 				</li>
 			</ul>
+			<div id="abonnement-deductible" class="mt-6 scroll-mt-24 rounded-xl border border-border bg-surface px-6 py-5">
+				<h3 class="font-semibold text-foreground">Une charge déductible au régime réel</h3>
+				<p class="mt-2 text-sm leading-relaxed text-muted">
+					Au <strong class="text-foreground">régime réel</strong> (déclaration contrôlée, formulaire 2035) ou en <strong class="text-foreground">société</strong>, l’abonnement est une dépense professionnelle&nbsp;: il se déduit de vos recettes et réduit le bénéfice sur lequel sont calculés l’impôt et les cotisations. À 49&nbsp;€/mois, ce sont 588&nbsp;€ par an en moins dans votre bénéfice. Vous recevez une facture chaque mois pour votre comptabilité.
+				</p>
+				<p class="mt-2 text-sm leading-relaxed text-muted">
+					En <strong class="text-foreground">micro-entreprise</strong>, les frais ne se déduisent pas un par un&nbsp;: l’abattement forfaitaire de 34&nbsp;% est censé les couvrir. Votre expert-comptable peut confirmer selon votre situation.
+				</p>
+			</div>
 			<blockquote class="mt-8 rounded-xl border border-border bg-surface px-6 py-5">
 				<p class="text-sm italic leading-relaxed text-muted">«&nbsp;{tarifsProof.quote}&nbsp;»</p>
 				<footer class="mt-3 text-sm font-medium text-foreground">{tarifsProof.author}</footer>
