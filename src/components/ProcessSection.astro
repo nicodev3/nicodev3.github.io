@@ -1,17 +1,32 @@
 ---
+import { ArrowRight, ArrowUpRight, ChevronDown } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import {
+	DIAGNOSTIC_PLACE_PLACEHOLDER,
+	DIAGNOSTIC_SITUATION_PLACEHOLDER,
+	DIAGNOSTIC_SITUATIONS,
+} from '../data/diagnostic';
+import { portfolioProjects } from '../data/portfolio-projects';
+
 export interface ProcessStep {
 	title: string;
 	description: string;
+	link?: { href: string; label: string };
+	/** Élément réel montré à côté de l’étape : un extrait du formulaire, ou un site mis en ligne. */
+	artefact?: 'diagnostic-form' | 'live-site';
 }
 
+/** Le diagnostic gratuit est la porte d’entrée : il ouvre la séquence, avec son lien. */
 const steps: ProcessStep[] = [
 	{
-		title: 'Nous faisons le point',
+		title: 'Vous demandez un diagnostic gratuit',
 		description:
-			'Lors d’un premier échange, vous me présentez votre pratique, votre situation et ce que vous attendez du site. Je vous indique ce qui me paraît utile, ou non.',
+			'Vous répondez en ligne à 4 questions. Sous 48 h ouvrées, je vous dis ce qui me paraît utile pour votre cabinet, ou non. Si vous souhaitez aller plus loin, nous échangeons sur votre pratique et vos attentes.',
+		link: { href: '/diagnostic-gratuit/', label: 'Demander le diagnostic' },
+		artefact: 'diagnostic-form',
 	},
 	{
-		title: 'Vous me transmettez la matière',
+		title: 'Vous me transmettez les informations essentielles',
 		description:
 			'Un questionnaire vous guide sur votre parcours, votre approche et vos modalités. Je structure les pages, reformule les textes et réalise le site.',
 	},
@@ -19,72 +34,189 @@ const steps: ProcessStep[] = [
 		title: 'Vous relisez, je mets en ligne',
 		description:
 			'Vous découvrez une version de travail et nous l’ajustons ensemble. Après votre accord, je mets en ligne, et la facturation de l’abonnement commence alors.',
+		artefact: 'live-site',
 	},
 ];
+
+/** Un site en ligne qui n’apparaît pas déjà plus haut sur l’accueil (hero, portfolio). */
+const liveSite = portfolioProjects.find((project) => project.title === 'Marie Mayaux');
+const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./, '') : '';
 ---
 
 <section id="comment-ca-marche" class="section-y scroll-mt-28 border-b border-border bg-white">
 	<div class="shell-layout">
-		<div class="mb-10 text-center md:mb-14">
-			<h2 class="text-balance font-heading text-3xl font-semibold text-foreground sm:text-4xl">
-				Ce que vous avez à faire, et ce que je prends en charge
-			</h2>
-			<p class="mx-auto mt-4 max-w-2xl text-pretty text-muted sm:text-lg">
-				Trois étapes, du premier échange à la mise en ligne. Comptez cinq jours maximum, avec un modèle comme avec un design entièrement personnalisé.
+		<div class="max-w-5xl">
+			<header class="max-w-2xl">
+				<h2 class="text-balance font-heading text-3xl font-semibold text-foreground sm:text-4xl">
+					Ce que vous avez à faire, et ce que je prends en charge
+				</h2>
+				<p class="mt-4 text-pretty text-muted sm:text-lg">
+					Trois étapes, du diagnostic gratuit à la mise en ligne. Une fois le brief validé, comptez cinq jours.
+				</p>
+			</header>
+
+			<ol class="mt-10 md:mt-14">
+				{steps.map((step, index) => (
+					<li class:list={['process-row', step.artefact ? 'process-row--artefact' : 'process-row--text']}>
+						<span class="process-row__number" aria-hidden="true">{index + 1}</span>
+
+						<div class="process-row__text">
+							<h3 class="text-balance font-heading text-2xl font-semibold leading-tight text-foreground">
+								<span class="sr-only">Étape {index + 1} : </span>{step.title}
+							</h3>
+							<p class="mt-3 text-pretty text-base leading-relaxed text-muted">{step.description}</p>
+							{step.link && (
+								<a
+									href={step.link.href}
+									class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
+									data-analytics-event="lead_click_diagnostic"
+									data-analytics-cta="diagnostic"
+									data-analytics-location="home_process"
+									data-lead-source="home-process"
+								>
+									{step.link.label}
+									<ArrowRight class="h-4 w-4 shrink-0" stroke-width={1.75} aria-hidden="true" />
+								</a>
+							)}
+						</div>
+
+						{step.artefact === 'diagnostic-form' && (
+							<figure class="process-row__artefact">
+								<div class="rounded-xl bg-surface p-5 sm:p-6">
+									<p class="text-sm font-semibold text-foreground">Votre situation *</p>
+									<div class="mt-2 overflow-hidden rounded-lg border border-border bg-white text-sm">
+										<p class="flex items-center justify-between gap-3 border-b border-border px-3 py-2.5 text-muted">
+											{DIAGNOSTIC_SITUATION_PLACEHOLDER}
+											<ChevronDown class="h-4 w-4 shrink-0" stroke-width={1.75} aria-hidden="true" />
+										</p>
+										<ul class="divide-y divide-border text-foreground">
+											{DIAGNOSTIC_SITUATIONS.map(({ label }) => (
+												<li class="px-3 py-2.5">{label}</li>
+											))}
+										</ul>
+									</div>
+									<p class="mt-5 text-sm font-semibold text-foreground">Ville ou site web *</p>
+									<p class="mt-2 rounded-lg border border-border bg-white px-3 py-2.5 text-sm text-muted">
+										{DIAGNOSTIC_PLACE_PLACEHOLDER}
+									</p>
+								</div>
+								<figcaption class="mt-3 text-sm text-muted">
+									Les deux premières questions du formulaire, telles qu’elles s’affichent. Les deux autres&nbsp;: prénom et email.
+								</figcaption>
+							</figure>
+						)}
+
+						{step.artefact === 'live-site' && liveSite && (
+							<figure class="process-row__artefact">
+								<div class="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+									<p class="flex items-center gap-2 border-b border-border bg-background px-3 py-2 text-xs text-muted">
+										<span class="flex gap-1" aria-hidden="true">
+											<span class="h-2 w-2 rounded-full bg-foreground/15"></span>
+											<span class="h-2 w-2 rounded-full bg-foreground/15"></span>
+											<span class="h-2 w-2 rounded-full bg-foreground/15"></span>
+										</span>
+										<span class="truncate">{liveSiteHost}</span>
+									</p>
+									<Image
+										src={liveSite.image}
+										alt={liveSite.imageAlt ?? `Page d’accueil du site de ${liveSite.title}`}
+										widths={[420, 640, 840]}
+										sizes="(min-width: 768px) 28rem, 100vw"
+										class="content-image aspect-[16/10] w-full object-cover object-top"
+										loading="lazy"
+										decoding="async"
+									/>
+								</div>
+								<figcaption class="mt-3 text-sm text-muted">
+									Mis en ligne en {liveSite.year}&nbsp;: le site de {liveSite.title}, psychologue à {liveSite.location}.{' '}
+									<a
+										href={liveSite.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="inline-flex items-center gap-1 font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
+									>
+										Voir le site<span class="sr-only"> (nouvel onglet)</span>
+										<ArrowUpRight class="h-3.5 w-3.5" stroke-width={1.75} aria-hidden="true" />
+									</a>
+								</figcaption>
+							</figure>
+						)}
+					</li>
+				))}
+			</ol>
+
+			<p class="mt-10 max-w-2xl text-pretty text-muted sm:text-lg">
+				Vous partez d’un modèle que vous choisissez ou d’un design entièrement personnalisé, dans le même délai.{' '}
+				<a href="/modeles/" class="font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary">Voir les modèles</a>
 			</p>
 		</div>
-
-		<ol class="process-steps mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
-			{steps.map((step, index) => (
-				<li class="process-step">
-					<span class="process-step__marker" aria-hidden="true">{index + 1}</span>
-					<h3 class="mt-4 text-balance font-heading text-xl font-semibold leading-tight text-foreground">
-						<span class="sr-only">Étape {index + 1} : </span>{step.title}
-					</h3>
-					<p class="mt-3 text-pretty text-base leading-relaxed text-muted">{step.description}</p>
-				</li>
-			))}
-		</ol>
-
-		<p class="mx-auto mt-10 max-w-2xl text-pretty text-center text-muted sm:text-lg">
-			Vous partez d’un modèle que vous choisissez, ou d’un design entièrement personnalisé.
-			<a href="/modeles/" class="font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary">Voir les modèles</a>
-		</p>
 	</div>
 </section>
 
 <style>
-	.process-step {
-		position: relative;
+	/*
+	 * Une étape par rangée : le chiffre en serif à pleine taille porte la séquence,
+	 * le texte à côté, et l’élément réel (formulaire, site en ligne) en regard.
+	 */
+	.process-row {
+		display: grid;
+		grid-template-columns: 3rem minmax(0, 1fr);
+		column-gap: 1rem;
+		row-gap: 1.5rem;
+		padding-block: 2rem;
+		border-top: 1px solid var(--color-border);
 	}
 
-	.process-step__marker {
-		position: relative;
-		z-index: 1;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		border: 1px solid var(--color-primary-foreground);
-		border-radius: 9999px;
-		background: var(--color-neutral-0);
-		color: var(--color-primary-foreground);
+	.process-row:last-child {
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.process-row__number {
+		grid-row: 1;
 		font-family: var(--font-heading);
-		font-size: var(--text-lg);
+		font-size: 2.75rem;
 		font-weight: 600;
+		line-height: 0.9;
 		font-variant-numeric: lining-nums tabular-nums;
+		color: var(--color-primary-foreground);
 	}
 
-	/* Desktop : un trait relie les étapes pour lire la séquence. */
+	.process-row__text {
+		grid-column: 2;
+		max-width: 36rem;
+	}
+
+	.process-row__artefact {
+		grid-column: 1 / -1;
+	}
+
+	@media (min-width: 640px) {
+		.process-row__artefact {
+			grid-column: 2;
+			max-width: 28rem;
+		}
+	}
+
 	@media (min-width: 768px) {
-		.process-step:not(:last-child)::after {
-			content: '';
-			position: absolute;
-			top: 1.25rem;
-			left: 3.25rem;
-			right: -1.75rem;
-			border-top: 1px solid var(--color-border);
+		.process-row {
+			grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.1fr);
+			column-gap: 2.5rem;
+			padding-block: 2.75rem;
+		}
+
+		.process-row__number {
+			font-size: 4rem;
+		}
+
+		.process-row__artefact {
+			grid-column: 3;
+			grid-row: 1;
+			max-width: none;
+		}
+
+		/* L’étape sans élément montré garde une rangée plus basse : le rythme change. */
+		.process-row--text {
+			padding-block: 2rem;
 		}
 	}
 </style>

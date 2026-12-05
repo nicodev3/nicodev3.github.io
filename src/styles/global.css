@@ -7,7 +7,8 @@
      * Georgia conserve le contraste éditorial des titres sans téléchargement.
      */
     --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-heading: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+    /* Source Serif 4 hébergée (astro.config.mjs) ; repli Georgia aux métriques ajustées. */
+    --font-heading: var(--font-source-serif-4);
 
     /*
      * Palette Stitch / Material 3, terracotta (#94442e) + conteneur (#b35c44).
@@ -72,6 +73,13 @@
 body {
     overflow-wrap: anywhere;
     @apply font-sans text-base;
+}
+
+/* Évite qu’un mot reste seul en dernière ligne ; les utilitaires (text-balance…) gardent la main. */
+@layer base {
+    p {
+        text-wrap: pretty;
+    }
 }
 
 ::selection {
@@ -288,14 +296,15 @@ footer .footer-animated-underline:focus-visible {
 }
 
 /*
- * Scroll reveal : les <section> directes de <main> partent d'un état déjà lisible
- * (jamais invisibles, y compris après un saut d'ancre) puis se posent en ease-out.
+ * Scroll reveal : les <section> directes de <main> sont lisibles dès qu'elles entrent à l'écran
+ * (92 % d'opacité, jamais pâles ni invisibles) et se posent en un court ease-out.
+ * Un léger signe de mise en place, pas une animation qu'on attend.
  */
 @media (prefers-reduced-motion: no-preference) {
     main>section.scroll-reveal {
-        opacity: 0.4;
-        translate: 0 0.75rem;
-        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), translate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity: 0.92;
+        translate: 0 0.5rem;
+        transition: opacity 300ms cubic-bezier(0.25, 1, 0.5, 1), translate 300ms cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     main>section.scroll-reveal:target {
@@ -339,6 +348,11 @@ footer .footer-animated-underline:focus-visible {
 
 .btn-primary-solid:not(:disabled):not([aria-disabled="true"]):active {
     box-shadow: var(--shadow-sm);
+}
+
+.btn-primary-solid:focus-visible {
+    outline: 2px solid var(--color-primary-900);
+    outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

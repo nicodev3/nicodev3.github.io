@@ -27,6 +27,13 @@ const supporting = SUPPORTING.map(pick).map((t) => ({ ...t, excerpt: EXCERPTS[t.
 const roleOf = (author: string) => author.split(',')[1]?.trim() ?? 'Psychologue';
 const reviewCount = googleTestimonials.length;
 const allFiveStars = googleTestimonials.every((t) => t.rating === 5);
+
+export interface Props {
+	/** « start » aligne le contenu sur le bord gauche de la page (accueil). */
+	align?: 'start' | 'center';
+}
+
+const { align = 'center' } = Astro.props;
 ---
 
 <section
@@ -35,7 +42,7 @@ const allFiveStars = googleTestimonials.every((t) => t.rating === 5);
 	aria-labelledby="temoignages-heading"
 >
 	<div class="shell-layout">
-		<div class="mx-auto max-w-5xl">
+		<div class:list={['max-w-5xl', align === 'center' && 'mx-auto']}>
 			<div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
 				<h2 id="temoignages-heading" class="text-balance font-heading text-2xl font-semibold text-on-foreground sm:text-3xl">
 					Ce qu’en disent les psychologues accompagnés
@@ -138,7 +145,7 @@ const allFiveStars = googleTestimonials.every((t) => t.rating === 5);
 
 	.testimonials__featured {
 		font-size: clamp(1.375rem, 1.6vw + 1rem, 2.375rem);
-		font-weight: 500;
+		font-weight: 400;
 		line-height: 1.3;
 		letter-spacing: -0.01em;
 		max-width: 34ch;

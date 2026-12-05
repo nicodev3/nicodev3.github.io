@@ -28,6 +28,12 @@ export const homeFaqItems: HomeFaqItem[] = [
 			'Vous répondez en ligne à 4 questions sur votre cabinet et votre présence actuelle. Je vous fais un retour sous 48 h ouvrées : clarté de vos informations essentielles, visibilité locale (site, fiche Google, profils en ligne) et trois recommandations adaptées à votre situation, avec ou sans site. C’est gratuit et sans engagement.',
 	},
 	{
+		id: 'faq-psychologue',
+		question: 'Qu’est-ce que ça change que vous soyez psychologue ?',
+		answer:
+			'Je connais le métier de l’intérieur : ce qu’une personne cherche avant de prendre rendez-vous, et ce qu’un psychologue peut ou non écrire sur son site. Concrètement, j’affiche correctement votre titre et votre numéro RPPS, j’évite les promesses de résultat et je mets en place les mentions légales et la base RGPD. Vous validez chaque texte avant la mise en ligne.',
+	},
+	{
 		id: PRICING_FAQ.id,
 		question: PRICING_FAQ.question,
 		answer: PRICING_FAQ.answer,
@@ -37,7 +43,7 @@ export const homeFaqItems: HomeFaqItem[] = [
 		question:
 			'Combien de temps faut-il pour lancer le site ?',
 		answer:
-			'Cinq jours maximum, que vous choisissiez un modèle ou un design entièrement personnalisé.',
+			'Cinq jours, que vous choisissiez un modèle ou un design entièrement personnalisé.',
 	},
 	{
 		id: 'faq-modifications',
@@ -108,11 +114,13 @@ export const homeFaqItems: HomeFaqItem[] = [
 
 /**
  * Sélection affichée sur l’accueil : les questions qui lèvent un frein avant la prise de contact.
+ * « Qu’est-ce que ça change que vous soyez psychologue ? » a sa propre section sur l’accueil (HomePsyChecksSection).
  * La liste complète reste sur la page Tarifs.
  */
 const HOME_FAQ_SHORTLIST_IDS = [
 	'faq-diagnostic',
 	'faq-cout-construction',
+	'faq-site-existant',
 	'faq-sortie',
 	'faq-contenu',
 ] as const;

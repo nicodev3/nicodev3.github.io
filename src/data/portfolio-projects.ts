@@ -330,6 +330,9 @@ export const portfolioProjects: PortfolioProject[] = [
 ];
 
 /** Les N réalisations les plus récentes (ordre du tableau portfolio). */
+/** Réalisation montrée dans le hero de l’accueil : un site de psychologue, pour tenir la promesse du titre. */
+export const HOME_HERO_SHOWCASE_TITLE = 'Marina Martin';
+
 export const getRecentPortfolioProjects = (count = 3): PortfolioProject[] =>
 	portfolioProjects.slice(0, count);
 

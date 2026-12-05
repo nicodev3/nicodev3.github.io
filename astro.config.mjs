@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
@@ -55,6 +55,25 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'always',
   },
+
+  /*
+   * Titres : Source Serif 4, téléchargée au build et servie depuis le site (pas de CDN à l'exécution).
+   * Fichiers statiques de ~21 Ko, sous-ensemble latin (accents français compris), chargés seulement
+   * quand une page les utilise : 600 pour les titres, 400 (droit et italique) pour les citations et
+   * accroches, 700 pour les intertitres sans classe des articles. La police variable pèse ~120 Ko.
+   * Le texte courant reste en police système.
+   */
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Source Serif 4',
+      cssVariable: '--font-source-serif-4',
+      weights: [400, 600, 700],
+      styles: ['normal', 'italic'],
+      subsets: ['latin'],
+      fallbacks: ['Georgia', 'serif'],
+    },
+  ],
 
   vite: {
       plugins: [tailwindcss()]

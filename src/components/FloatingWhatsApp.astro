@@ -48,9 +48,11 @@ const waHref = WHATSAPP_HREF;
     transform: scale(1);
   }
 
+  /* Mobile : il se retire devant les offres, la FAQ, le bandeau final et le pied de page, où il masquerait du texte. */
   @media (max-width: 640px) {
     .whatsapp-fab[data-peer-visible="true"] {
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
       transform: translateY(0.75rem) scale(0.92);
     }

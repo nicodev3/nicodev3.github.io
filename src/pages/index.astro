@@ -6,6 +6,7 @@ import TestimonialsSection from '../components/TestimonialsSection.astro';
 import HeroSection from '../components/HeroSection.astro';
 import HomeAudienceSection from '../components/HomeAudienceSection.astro';
 import HomePortfolioSection from '../components/HomePortfolioSection.astro';
+import HomePsyChecksSection from '../components/HomePsyChecksSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import CtaSection from '../components/CtaSection.astro';
 import portraitImage from '../assets/images/nicodev.webp';
@@ -107,7 +108,9 @@ const faqSchema = {
 
 	<HomeAudienceSection />
 
-	<TestimonialsSection />
+	<HomePsyChecksSection />
+
+	<TestimonialsSection align="start" />
 
 	<OffersSection source="accueil" variant="home" />
 
@@ -120,7 +123,6 @@ const faqSchema = {
 		sectionId="faq"
 		headingId="faq-accueil-heading"
 		background="surface"
-		headingAlign="center"
 		moreLink={{ href: '/tarifs/#faq-tarifs', label: 'Toutes les questions sur les offres' }}
 	/>
 
@@ -135,6 +137,6 @@ const faqSchema = {
 			umamiEvent: 'lead_click_diagnostic_from_home_final',
 			leadSource: 'home-final'
 		}}
-		note="4 questions en ligne · retour sous 48 h ouvrées · sans engagement"
+		note="4 questions en ligne · retour sous 48 h ouvrées · sans engagement"
 	/>
 </Layout>

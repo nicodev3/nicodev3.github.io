@@ -7,15 +7,29 @@ export interface NavLink {
 	label: string;
 }
 
-export interface Props {
-	links?: NavLink[];
+export interface NavGroup {
+	label: string;
+	children: NavLink[];
 }
 
-/** Navigation alignée sur la maquette Stitch « Homepage with Integrated Nicodev Logo ». */
-const defaultLinks: NavLink[] = [
-	{ href: '/creation-site-internet-psychologue/', label: 'Psychologues' },
-	{ href: '/referencement-site-psychologue/', label: 'Référencement' },
-	{ href: '/modeles/', label: 'Modèles' },
+export type NavItem = NavLink | NavGroup;
+
+export interface Props {
+	links?: NavItem[];
+}
+
+const isGroup = (item: NavItem): item is NavGroup => 'children' in item;
+
+/** Quatre entrées et le bouton : ce qui relève de l’offre est regroupé dans un menu. */
+const defaultLinks: NavItem[] = [
+	{
+		label: 'Offre',
+		children: [
+			{ href: '/creation-site-internet-psychologue/', label: 'Création de site' },
+			{ href: '/referencement-site-psychologue/', label: 'Référencement' },
+			{ href: '/modeles/', label: 'Modèles' },
+		],
+	},
 	{ href: '/portfolio/', label: 'Portfolio' },
 	{ href: '/blog/', label: 'Blog' },
 	{ href: '/tarifs/', label: 'Tarifs' },
@@ -111,7 +125,55 @@ function navLinkIsActive(href: string): boolean {
 
 		<div class="flex shrink-0 items-center gap-3 md:gap-4 xl:gap-6">
 			<div class="site-nav-desktop min-w-0 items-center gap-3 lg:gap-4 xl:gap-6 2xl:gap-8">
-				{links.map((link) => {
+				{links.map((link, groupIndex) => {
+					if (isGroup(link)) {
+						const groupActive = link.children.some((child) => navLinkIsActive(child.href));
+						const panelId = `site-nav-group-${groupIndex}`;
+						return (
+							<div class="site-nav-group relative" data-nav-group>
+								<button
+									type="button"
+									class:list={[
+										'site-nav-link inline-flex min-h-11 items-center gap-1 text-sm transition-colors xl:text-base',
+										groupActive ? 'font-bold text-primary' : 'text-muted hover:text-primary',
+									]}
+									aria-expanded="false"
+									aria-controls={panelId}
+									data-nav-group-toggle
+								>
+									{link.label}
+									<svg class="site-nav-group__chevron h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="m4 6 4 4 4-4" />
+									</svg>
+								</button>
+								<ul
+									id={panelId}
+									class="site-nav-group__panel absolute left-1/2 top-full z-10 mt-2 min-w-56 -translate-x-1/2 rounded-xl border border-border bg-white p-2 shadow-lg"
+									hidden
+									data-nav-group-panel
+								>
+									{link.children.map((child) => {
+										const active = navLinkIsActive(child.href);
+										return (
+											<li>
+												<a
+													href={child.href}
+													data-main-nav
+													class:list={[
+														'flex min-h-11 items-center rounded-lg px-3 text-sm transition-colors xl:text-base',
+														active ? 'bg-surface font-bold text-primary' : 'text-foreground hover:bg-surface hover:text-primary',
+													]}
+													aria-current={active ? 'page' : undefined}
+												>
+													{child.label}
+												</a>
+											</li>
+										);
+									})}
+								</ul>
+							</div>
+						);
+					}
 					const active = navLinkIsActive(link.href);
 					return (
 						<a
@@ -219,6 +281,30 @@ function navLinkIsActive(href: string): boolean {
 
 		<nav class="flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-4 py-6" aria-label="Liens principaux">
 			{links.map((link) => {
+				if (isGroup(link)) {
+					return (
+						<div class="flex flex-col gap-1 pb-2">
+							<p class="px-3 pb-1 pt-2 type-label-mono text-muted">{link.label}</p>
+							{link.children.map((child) => {
+								const active = navLinkIsActive(child.href);
+								return (
+									<a
+										href={child.href}
+										data-main-nav
+										data-mobile-nav-link
+										class:list={[
+											'rounded-lg px-3 py-3 text-lg transition-colors touch-manipulation',
+											active ? 'bg-surface font-bold text-primary' : 'text-foreground hover:bg-surface',
+										]}
+										aria-current={active ? 'page' : undefined}
+									>
+										{child.label}
+									</a>
+								);
+							})}
+						</div>
+					);
+				}
 				const active = navLinkIsActive(link.href);
 				return (
 					<a
@@ -476,14 +562,12 @@ function navLinkIsActive(href: string): boolean {
 
 		const visiblePeers = new Set<Element>();
 
+		// Le bouton reste en place et cliquable : il passe seulement en style discret quand un autre bouton diagnostic est à l’écran.
 		function sync() {
-			const suppressed = visiblePeers.size > 0;
-			if (suppressed) {
+			if (visiblePeers.size > 0) {
 				headerEl.setAttribute('data-diagnostic-peer-visible', 'true');
-				headerCtas.forEach((cta) => cta.setAttribute('tabindex', '-1'));
 			} else {
 				headerEl.removeAttribute('data-diagnostic-peer-visible');
-				headerCtas.forEach((cta) => cta.removeAttribute('tabindex'));
 			}
 		}
 
@@ -507,12 +591,83 @@ function navLinkIsActive(href: string): boolean {
 			io.disconnect();
 			visiblePeers.clear();
 			headerEl.removeAttribute('data-diagnostic-peer-visible');
-			headerCtas.forEach((cta) => cta.removeAttribute('tabindex'));
 			diagnosticPeerSuppressionTeardown = undefined;
 		};
 	}
 
+	let navGroupsTeardown: (() => void) | undefined;
+
+	/** Menus déroulants de l’en-tête : clic, Échap (retour au bouton), clic ou focus en dehors. */
+	function setupNavGroups() {
+		navGroupsTeardown?.();
+		const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-group]'));
+		if (groups.length === 0) return;
+		const ac = new AbortController();
+		const { signal } = ac;
+
+		const parts = groups.flatMap((group) => {
+			const toggle = group.querySelector<HTMLButtonElement>('[data-nav-group-toggle]');
+			const panel = group.querySelector<HTMLElement>('[data-nav-group-panel]');
+			return toggle && panel ? [{ group, toggle, panel }] : [];
+		});
+
+		const setOpen = (part: (typeof parts)[number], open: boolean) => {
+			part.toggle.setAttribute('aria-expanded', String(open));
+			part.panel.hidden = !open;
+		};
+		const closeAll = (except?: (typeof parts)[number]) =>
+			parts.forEach((part) => part !== except && setOpen(part, false));
+
+		parts.forEach((part) => {
+			part.toggle.addEventListener(
+				'click',
+				() => {
+					const open = part.toggle.getAttribute('aria-expanded') !== 'true';
+					closeAll(part);
+					setOpen(part, open);
+				},
+				{ signal },
+			);
+			part.group.addEventListener(
+				'keydown',
+				(event) => {
+					if (event.key !== 'Escape' || part.panel.hidden) return;
+					event.preventDefault();
+					setOpen(part, false);
+					part.toggle.focus();
+				},
+				{ signal },
+			);
+			part.group.addEventListener(
+				'focusout',
+				(event) => {
+					const next = event.relatedTarget;
+					if (next instanceof Node && part.group.contains(next)) return;
+					setOpen(part, false);
+				},
+				{ signal },
+			);
+		});
+
+		document.addEventListener(
+			'click',
+			(event) => {
+				const target = event.target;
+				if (target instanceof Node && parts.some((part) => part.group.contains(target))) return;
+				closeAll();
+			},
+			{ signal },
+		);
+
+		navGroupsTeardown = () => {
+			ac.abort();
+			closeAll();
+			navGroupsTeardown = undefined;
+		};
+	}
+
 	function initHeader() {
+		setupNavGroups();
 		navScrollSpyTeardown?.();
 		setupMobileNav();
 		setupHeaderChrome();
@@ -546,16 +701,37 @@ function navLinkIsActive(href: string): boolean {
 		.site-nav-cta-long { display: inline; }
 	}
 
-	[data-site-header] a[data-header-diagnostic-cta] {
-		transition:
-			opacity 200ms ease,
-			visibility 200ms ease;
+	.site-nav-group__chevron {
+		transition: transform 150ms ease-out;
 	}
 
+	[data-nav-group-toggle][aria-expanded='true'] .site-nav-group__chevron {
+		transform: rotate(180deg);
+	}
+
+	[data-site-header] a[data-header-diagnostic-cta] {
+		transition:
+			background-color 200ms ease,
+			color 200ms ease,
+			box-shadow 200ms ease;
+	}
+
+	/*
+	 * Un autre bouton diagnostic est visible : celui de l’en-tête passe en contour, sans disparaître,
+	 * pour ne pas clignoter au défilement et ne pas doubler l’appel principal.
+	 */
 	[data-site-header][data-diagnostic-peer-visible='true'] a[data-header-diagnostic-cta] {
-		opacity: 0;
-		visibility: hidden;
-		pointer-events: none;
+		background-color: transparent;
+		color: var(--color-foreground);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-foreground) 28%, transparent);
+	}
+
+	@media (hover: hover) {
+		[data-site-header][data-diagnostic-peer-visible='true'] a[data-header-diagnostic-cta]:hover {
+			background-color: var(--color-surface);
+			color: var(--color-foreground);
+			box-shadow: inset 0 0 0 1px var(--color-primary-foreground);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

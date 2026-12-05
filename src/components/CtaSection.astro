@@ -51,8 +51,10 @@ const secondaryIsDiagnostic = secondaryButton ? isDiagnosticHref(secondaryButton
 		isAccentBand ? 'cta-accent-band border-t border-primary-900/20' : ['border-t border-border', bgClass],
 		anchorId && 'scroll-mt-28',
 	]}
+	data-suppress-whatsapp-when-visible
 >
-	<div class="shell-layout text-center">
+	<!-- Mobile : texte aligné à gauche (un paragraphe de 4 lignes centré se lit mal) ; centré à partir de sm. -->
+	<div class="shell-layout sm:text-center">
 		{isAccentBand && <p class="psi-mark psi-mark--band" aria-hidden="true">Ψ</p>}
 		<h2
 			class:list={[
@@ -64,13 +66,13 @@ const secondaryIsDiagnostic = secondaryButton ? isDiagnosticHref(secondaryButton
 		</h2>
 		<p
 			class:list={[
-				'shell-prose mx-auto mb-8 text-pretty text-lg sm:text-xl',
+				'shell-prose mb-8 text-pretty text-lg sm:mx-auto sm:text-xl',
 				isAccentBand ? 'text-on-primary' : 'text-muted',
 			]}
 		>
 			{description}
 		</p>
-		<div class="flex flex-col justify-center gap-4 sm:flex-row">
+		<div class="flex flex-col gap-4 sm:flex-row sm:justify-center">
 			<a
 				href={primaryButton.href}
 				class:list={[

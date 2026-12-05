@@ -2,43 +2,49 @@
 import { Image } from 'astro:assets';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/astro';
 import {
-	getRecentPortfolioProjects,
+	HOME_HERO_SHOWCASE_TITLE,
 	portfolioProjects,
+	type PortfolioProject,
 } from '../data/portfolio-projects';
+import { caseStudies } from '../data/case-studies';
 
 /**
- * Deux réalisations récentes (hors celle du hero), plus un site suivi depuis 2019 (dont l’autrice témoigne plus bas) :
- * la page montre à la fois le travail actuel et la durée de l’accompagnement.
+ * Une seule sélection, identique sur mobile et sur ordinateur, uniquement des psychologues :
+ * une réalisation récente, un site dont les résultats sont documentés (étude de cas),
+ * et un site suivi depuis 2019 (dont l’autrice témoigne plus bas).
+ * La réalisation du hero n’est pas répétée ici.
  */
-const LONG_TERM_TITLE = 'Séverine Reisser';
-const longTerm = portfolioProjects.find((p) => p.title === LONG_TERM_TITLE);
-const [, ...others] = getRecentPortfolioProjects(4);
-const recent = others.filter((p) => p !== longTerm);
-const projects = longTerm ? [...recent.slice(0, 2), longTerm] : recent.slice(0, 3);
+const HOME_PROJECT_TITLES = ['Murielle Moutin', 'Laure Meslé Yaakoubi', 'Séverine Reisser'].filter(
+	(title) => title !== HOME_HERO_SHOWCASE_TITLE,
+);
 
-const MOBILE_PROJECT_TITLES = ['Lauren Just', 'Marina Martin', 'Marie Mayaux'];
-const mobileProjects = MOBILE_PROJECT_TITLES.flatMap((title) => {
+const toCard = (project: PortfolioProject) => {
+	const study = project.caseStudySlug
+		? caseStudies.find((entry) => entry.slug === project.caseStudySlug)
+		: undefined;
+	const visits = study?.metrics.find((metric) => metric.label === 'visites reçues depuis Google');
+	return {
+		title: project.title,
+		// Lieu et année : une information propre à chaque projet (le métier est déjà dans le titre de section).
+		meta: `${project.location} · ${project.year}`,
+		description:
+			(study ? `${study.title}.` : project.description) ??
+			`Site réalisé pour ${project.title} (${project.location}).`,
+		image: project.image,
+		imageAlt: project.imageAlt ?? `Page d’accueil du site de ${project.title}`,
+		siteHref: project.url,
+		study: study && {
+			href: `/etudes-de-cas/${study.slug}/`,
+			metric: visits,
+			period: study.dataPeriod,
+		},
+	};
+};
+
+const projectsForHome = HOME_PROJECT_TITLES.flatMap((title) => {
 	const project = portfolioProjects.find((candidate) => candidate.title === title);
-	return project ? [project] : [];
+	return project ? [toCard(project)] : [];
 });
-
-const toCard = (project: (typeof projects)[number], mobileOnly: boolean) => ({
-	title: project.title,
-	// Lieu et année : une information propre à chaque projet (le métier est déjà dans le titre de section).
-	meta: `${project.location} · ${project.year}`,
-	description:
-		project.description ??
-		`Site réalisé pour ${project.title} (${project.location}).`,
-	image: project.image,
-	imageAlt: project.imageAlt ?? `Page d’accueil du site de ${project.title}`,
-	href: project.url,
-	mobileOnly,
-});
-
-const projectsForHome = [
-	...mobileProjects.map((project) => toCard(project, true)),
-	...projects.map((project) => toCard(project, false)),
-];
 ---
 
 <section class="section-y border-b border-border" aria-labelledby="home-portfolio-heading">
@@ -63,7 +69,7 @@ const projectsForHome = [
 
 		<div class="relative mt-12 flex flex-col gap-4" data-home-portfolio-carousel>
 			<div
-				class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 lg:grid lg:grid-cols-3 lg:overflow-visible lg:snap-none lg:pb-0"
+				class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:snap-none lg:pb-0"
 				data-carousel-track
 				tabindex="0"
 				role="region"
@@ -71,19 +77,15 @@ const projectsForHome = [
 				aria-label="Réalisations"
 			>
 				{
-					projectsForHome.map(({ title, meta, description, image, imageAlt, href, mobileOnly }) => (
-						<article
-							class:list={[
-								'group h-full w-full shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm sm:w-[85%] lg:w-auto lg:shrink',
-								mobileOnly ? 'flex md:hidden' : 'hidden md:flex',
-							]}
-						>
+					projectsForHome.map(({ title, meta, description, image, imageAlt, siteHref, study }) => (
+						<article class="group flex h-full w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm sm:w-[70%] md:w-[44%] lg:w-auto lg:shrink">
 							<a
-								href={href}
-								target="_blank"
-								rel="noopener noreferrer"
+								href={study?.href ?? siteHref}
+								target={study ? undefined : '_blank'}
+								rel={study ? undefined : 'noopener noreferrer'}
 								class="block overflow-hidden border-b border-border bg-surface"
-								aria-label={`Visiter le site de ${title}, nouvel onglet`}
+								aria-hidden="true"
+								tabindex="-1"
 							>
 								<Image
 									src={image}
@@ -98,16 +100,37 @@ const projectsForHome = [
 							<div class="flex grow flex-col p-6">
 								<p class="type-label-mono text-muted">{meta}</p>
 								<h3 class="mt-2 font-heading text-xl font-semibold text-foreground">{title}</h3>
-								<p class="mt-3 grow text-pretty text-base leading-relaxed text-muted">{description}</p>
-								<a
-									href={href}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-primary-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
-								>
-									Visiter le site
-									<ArrowUpRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
-								</a>
+								<p class="mt-3 text-pretty text-base leading-relaxed text-muted">{description}</p>
+								{study?.metric && (
+									<p class="mt-4 border-t border-border pt-4">
+										<span class="block font-heading text-3xl font-semibold tabular-nums leading-none text-foreground">{study.metric.value}</span>
+										<span class="mt-1.5 block text-sm leading-snug text-foreground">{study.metric.label}</span>
+										<span class="mt-0.5 block text-xs text-muted">{study.period} · données Google</span>
+									</p>
+								)}
+								<div class="mt-auto flex flex-wrap items-center gap-x-5 pt-3">
+									{study && (
+										<a
+											href={study.href}
+											class="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
+										>
+											Lire l’étude de cas
+											<ArrowRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
+										</a>
+									)}
+									<a
+										href={siteHref}
+										target="_blank"
+										rel="noopener noreferrer"
+										class:list={[
+											'inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4 transition-colors hover:text-primary',
+											study ? 'text-sm text-muted decoration-border' : 'font-semibold text-foreground decoration-primary/40',
+										]}
+									>
+										Visiter le site<span class="sr-only"> de {title} (nouvel onglet)</span>
+										<ArrowUpRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
+									</a>
+								</div>
 							</div>
 						</article>
 					))
@@ -127,18 +150,11 @@ const projectsForHome = [
 					<ArrowLeft class="h-5 w-5" stroke-width={1.75} aria-hidden="true" />
 				</button>
 
-				<div class="flex min-w-0 flex-col items-center gap-2 justify-self-center">
-					<p class="text-base font-medium tabular-nums text-foreground sm:text-lg" aria-live="polite">
-						<span data-carousel-current>1</span>
-						<span class="text-muted" aria-hidden="true"> / </span>
-						<span data-carousel-total>{projectsForHome.filter((p) => !p.mobileOnly).length}</span>
+				<div class="flex min-w-0 justify-self-center">
+					<p class="sr-only" aria-live="polite">
+						Réalisation <span data-carousel-current>1</span> sur <span data-carousel-total>{projectsForHome.length}</span>
 					</p>
-					<div class="flex flex-wrap justify-center gap-2" data-carousel-dots role="group" aria-label="Pagination du carrousel"></div>
-					<p
-						data-carousel-swipe-hint
-						class="hidden max-w-[16rem] text-center text-xs italic leading-snug text-muted motion-reduce:transition-none"
-						aria-hidden="true"
-					/>
+					<div class="flex justify-center" data-carousel-dots role="group" aria-label="Choisir une réalisation"></div>
 				</div>
 
 				<button
@@ -152,6 +168,13 @@ const projectsForHome = [
 			</div>
 		</div>
 
+		<p class="mt-8 max-w-2xl text-pretty text-base leading-relaxed text-muted">
+			{caseStudies.length} études de cas détaillent le travail mené et les résultats observés dans Google, chiffres à l’appui.{' '}
+			<a
+				href="/etudes-de-cas/"
+				class="font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
+			>Voir les études de cas</a>
+		</p>
 	</div>
 </section>
 
@@ -168,7 +191,6 @@ const projectsForHome = [
 		const currentLabel = carouselRoot?.querySelector<HTMLElement>('[data-carousel-current]');
 		const totalLabel = carouselRoot?.querySelector<HTMLElement>('[data-carousel-total]');
 		const dotsContainer = carouselRoot?.querySelector<HTMLElement>('[data-carousel-dots]');
-		const swipeHint = carouselRoot?.querySelector<HTMLElement>('[data-carousel-swipe-hint]');
 
 		if (
 			!carouselRoot ||
@@ -229,8 +251,8 @@ const projectsForHome = [
 				const btn = document.createElement('button');
 				btn.type = 'button';
 				btn.className =
-					'h-6 w-6 p-1.5 [background-clip:content-box] shrink-0 touch-manipulation rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground ' +
-					(i === activePage ? 'bg-primary-foreground scale-110' : 'bg-muted hover:bg-muted/80');
+					'h-11 w-11 p-[17px] [background-clip:content-box] shrink-0 touch-manipulation rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-primary-foreground ' +
+					(i === activePage ? 'bg-primary-foreground' : 'bg-foreground/25 hover:bg-foreground/45');
 				btn.setAttribute('aria-label', `Afficher la réalisation ${i + 1} sur ${pageCount}`);
 				if (i === activePage) btn.setAttribute('aria-current', 'true');
 				btn.addEventListener(
@@ -288,38 +310,12 @@ const projectsForHome = [
 				Array.from(dotsEl.querySelectorAll('button')).forEach((btn, i) => {
 					const on = i === clampedPage;
 					btn.className =
-						'h-6 w-6 p-1.5 [background-clip:content-box] shrink-0 touch-manipulation rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground ' +
-						(on ? 'bg-primary-foreground scale-110' : 'bg-muted hover:bg-muted/80');
+						'h-11 w-11 p-[17px] [background-clip:content-box] shrink-0 touch-manipulation rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-primary-foreground ' +
+						(on ? 'bg-primary-foreground' : 'bg-foreground/25 hover:bg-foreground/45');
 					if (on) btn.setAttribute('aria-current', 'true');
 					else btn.removeAttribute('aria-current');
 				});
 			}
-		}
-
-		function setupSwipeHint() {
-			const hintMaybe = swipeHint;
-			if (!hintMaybe) return;
-			const swipeHintEl = hintMaybe;
-			const coarse = window.matchMedia('(pointer: coarse)').matches;
-			if (!coarse || sessionStorage.getItem('home-portfolio-carousel-swipe-dismissed')) return;
-
-			swipeHintEl.textContent = '← Glissez pour voir plus →';
-			swipeHintEl.classList.remove('hidden');
-			swipeHintEl.removeAttribute('aria-hidden');
-
-			function hideSwipeHint() {
-				swipeHintEl.classList.add('hidden');
-				swipeHintEl.setAttribute('aria-hidden', 'true');
-				sessionStorage.setItem('home-portfolio-carousel-swipe-dismissed', '1');
-			}
-
-			const onScrollDismiss = () => {
-				if (sessionStorage.getItem('home-portfolio-carousel-swipe-dismissed')) return;
-				if (track.scrollLeft > 12) hideSwipeHint();
-			};
-
-			track.addEventListener('scroll', onScrollDismiss, { passive: true, signal });
-			window.setTimeout(hideSwipeHint, 10000);
 		}
 
 		prevBtn.addEventListener(
@@ -356,7 +352,6 @@ const projectsForHome = [
 		window.addEventListener('resize', scheduleDotRebuild, { signal });
 
 		updateButtons(true);
-		setupSwipeHint();
 
 		homePortfolioCarouselTeardown = () => {
 			ac.abort();

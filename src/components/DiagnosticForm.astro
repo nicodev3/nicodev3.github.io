@@ -1,6 +1,11 @@
 ---
 import ContactWhatsAppOption from './ContactWhatsAppOption.astro';
 import FormField from './FormField.astro';
+import {
+	DIAGNOSTIC_PLACE_PLACEHOLDER,
+	DIAGNOSTIC_SITUATION_PLACEHOLDER,
+	DIAGNOSTIC_SITUATIONS,
+} from '../data/diagnostic';
 
 const formspreeUrl = import.meta.env.PUBLIC_FORMSPREE_DIAGNOSTIC?.trim();
 // Preview CF (branches / PR) n’a souvent pas les secrets Production.
@@ -51,11 +56,8 @@ const startEvent = 'lead_start_diagnostic';
 			required
 			variant="select"
 		>
-			<option value="">Sélectionnez votre situation</option>
-			<option value="pas-de-site">Je n'ai pas encore de site</option>
-			<option value="plateformes-seules">J'ai surtout Google et/ou Doctolib</option>
-			<option value="site-peu-visibilite">J'ai un site, trop peu de demandes</option>
-			<option value="je-ne-sais-pas">Je ne sais pas encore</option>
+			<option value="">{DIAGNOSTIC_SITUATION_PLACEHOLDER}</option>
+			{DIAGNOSTIC_SITUATIONS.map(({ value, label }) => <option value={value}>{label}</option>)}
 		</FormField>
 
 		<FormField
@@ -65,7 +67,7 @@ const startEvent = 'lead_start_diagnostic';
 			type="text"
 			autocomplete="address-level2"
 			required
-			placeholder="Paris 15, ou https://votre-site.fr"
+			placeholder={DIAGNOSTIC_PLACE_PLACEHOLDER}
 		/>
 
 		<FormField id="diagnostic-firstName" name="firstName" label="Prénom *" type="text" autocomplete="given-name" required />

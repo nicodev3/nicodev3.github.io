@@ -2,10 +2,16 @@
 import { ArrowRight, BadgeCheck } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import portraitImage from '../assets/images/nicodev.webp';
-import { portfolioProjects } from '../data/portfolio-projects';
+import { googleTestimonials } from '../data/testimonials';
+import { HOME_HERO_SHOWCASE_TITLE, portfolioProjects } from '../data/portfolio-projects';
 
-/** Le travail à côté de la personne : la réalisation la plus récente du portfolio. */
-const showcase = portfolioProjects[0];
+/** Le travail à côté de la personne : un site de psychologue, cohérent avec le titre. */
+const showcase =
+	portfolioProjects.find((project) => project.title === HOME_HERO_SHOWCASE_TITLE) ?? portfolioProjects[0];
+
+/** Preuve sociale du premier écran, calculée depuis les avis affichés plus bas. */
+const reviewCount = googleTestimonials.length;
+const allFiveStars = googleTestimonials.every((review) => review.rating === 5);
 ---
 
 <section id="site-hero" class="hero-home section-y border-b border-border bg-white overflow-hidden">
@@ -17,15 +23,8 @@ const showcase = portfolioProjects[0];
 						Un site internet qui présente votre pratique avec justesse, conçu par un psychologue
 					</h1>
 					<p class="hero-home__lead text-pretty text-muted">
-						<span class="sm:hidden">
-							Pour les psychologues, psychothérapeutes et psychomotriciens en libéral&nbsp;: site, hébergement et suivi
-							technique compris. Vous validez les textes avant la mise en ligne.
-						</span>
-						<span class="hidden sm:inline">
-							Pour les psychologues, psychothérapeutes et psychomotriciens en libéral. Psychologue en exercice et
-							développeur web, je réalise votre site à partir de votre pratique, puis prends en charge l’hébergement
-							et le suivi technique. Vous validez les textes avant la mise en ligne.
-						</span>
+						Pour les psychologues, psychothérapeutes et psychomotriciens en libéral&nbsp;: site, hébergement et suivi
+						technique compris. Vous validez les textes avant la mise en ligne.
 					</p>
 				</div>
 
@@ -36,13 +35,17 @@ const showcase = portfolioProjects[0];
 							<strong class="font-semibold">0&nbsp;€ de construction</strong>, puis <strong class="font-semibold">29&nbsp;€ ou 49&nbsp;€</strong> par mois{' '}
 							<a
 								href="/tarifs/"
-								class="hero-home__price-link relative font-semibold after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] text-primary-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
+								class="hero-home__price-link relative font-semibold after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
 								data-umami-event="lead_click_tarifs_from_home_hero"
 							>· voir les tarifs</a>
 						</span>
 					</p>
-					<p class="hero-home__years text-sm text-foreground/85">
-						Développeur depuis 20&nbsp;ans · sites de psychologues depuis 2015
+					<p class="text-sm text-foreground/85">
+						<a
+							href="#temoignages"
+							class="relative font-medium text-foreground underline decoration-primary/40 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-primary"
+							data-umami-event="lead_click_reviews_from_home_hero"
+						>{reviewCount} avis Google de psychologues{allFiveStars ? ', tous à 5/5' : ''}</a>
 					</p>
 				</div>
 
@@ -61,7 +64,7 @@ const showcase = portfolioProjects[0];
 							Demander un diagnostic gratuit
 						</a>
 						<p id="hero-diagnostic-detail" class="hero-home__cta-detail text-sm text-muted">
-							4 questions en ligne · retour sous 48&nbsp;h ouvrées · sans engagement
+							4&nbsp;questions en ligne&nbsp;· retour sous 48&nbsp;h ouvrées&nbsp;· sans&nbsp;engagement
 						</p>
 					</div>
 					<a
@@ -112,12 +115,12 @@ const showcase = portfolioProjects[0];
 				<figcaption class="hero-home__identity">
 					<p class="font-heading text-lg font-semibold text-foreground"><span class="psi-mark" aria-hidden="true">Ψ</span> Nicolas Devaux</p>
 					<p class="mt-0.5 text-sm leading-snug text-muted">Psychologue et développeur web</p>
-					<p class="hero-home__identity-years mt-0.5 text-sm leading-snug text-muted">
+					<p class="mt-0.5 text-sm leading-snug text-muted">
 						Développeur depuis 20&nbsp;ans · sites de psychologues depuis 2015
 					</p>
 					<a
 						href="/about/"
-						class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary-foreground underline decoration-primary/40 underline-offset-4 transition-colors duration-150 hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+						class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors duration-150 hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 						data-umami-event="lead_click_about_from_home_hero"
 					>
 						Mon parcours
@@ -252,26 +255,8 @@ const showcase = portfolioProjects[0];
 	}
 
 	/*
-	 * Mobile : accroche réduite à l'essentiel et ancienneté rangée sous le nom,
-	 * pour que le bouton et sa ligne de détail tiennent dans le premier écran.
-	 */
-	.hero-home__years {
-		display: none;
-	}
-
-	@media (min-width: 640px) {
-		.hero-home__years {
-			display: block;
-		}
-
-		.hero-home__identity-years {
-			display: none;
-		}
-	}
-
-	/*
 	 * Mobile : identité compacte en tête (le portfolio suit directement le hero).
-	 * Desktop : la capture d'un site client, et le portrait posé sur son angle.
+	 * Desktop : la capture droite d'un site client, et le portrait posé sur son angle.
 	 */
 	.hero-home__visual {
 		order: -1;
@@ -305,13 +290,12 @@ const showcase = portfolioProjects[0];
 			border-radius: var(--radius-md);
 			background: var(--color-surface);
 			box-shadow: var(--shadow-md);
-			transform: rotate(1.5deg);
 			transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
 		}
 
 		.hero-home__showcase:hover,
 		.hero-home__showcase:focus-visible {
-			transform: rotate(0deg) translateY(-2px);
+			transform: translateY(-2px);
 			box-shadow: var(--shadow-lg);
 		}
 

@@ -1,0 +1,70 @@
+---
+import { Check } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import bureauImage from '../assets/images/home/bureau-relecture-textes.webp';
+
+/**
+ * Démontre « conçu par un psychologue » : trois vérifications concrètes, reprises de la FAQ de l’offre.
+ * Aucune nouvelle promesse : uniquement ce que l’offre comprend déjà.
+ */
+const checks = [
+	{
+		title: 'Votre titre et votre numéro RPPS',
+		text: 'Affichés correctement, pour que la personne qui vous cherche sache à qui elle s’adresse.',
+	},
+	{
+		title: 'Aucune promesse de résultat',
+		text: 'Les textes décrivent votre approche, les personnes que vous recevez et vos modalités, sans promettre de guérison ni de délai.',
+	},
+	{
+		title: 'Les mentions légales et la base RGPD',
+		text: 'Je les mets en place avec le site : vous n’avez pas à les rédiger.',
+	},
+] as const;
+---
+
+<section class="section-y border-b border-border bg-surface" aria-labelledby="home-checks-heading">
+	<div class="shell-layout">
+		<div class="max-w-5xl">
+			<div class="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:gap-12">
+				<header>
+					<h2 id="home-checks-heading" class="text-balance font-heading text-3xl font-semibold text-foreground sm:text-4xl">
+						Ce que je vérifie parce que je suis psychologue
+					</h2>
+					<p class="mt-4 text-pretty text-base leading-relaxed text-muted sm:text-lg">
+						Je connais le métier de l’intérieur&nbsp;: ce qu’une personne cherche avant de prendre rendez-vous, et ce
+						qu’un psychologue peut ou non écrire sur son site.
+					</p>
+				</header>
+				{/* Illustration : un bureau de relecture. Décorative, d’où l’alt vide. */}
+				<Image
+					src={bureauImage}
+					alt=""
+					widths={[400, 640, 900]}
+					sizes="(min-width: 768px) 26rem, 100vw"
+					class="aspect-[3/2] w-full rounded-xl object-cover"
+					loading="lazy"
+					decoding="async"
+				/>
+			</div>
+
+			<ul class="mt-10 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
+				{
+					checks.map(({ title, text }) => (
+						<li class="border-t border-foreground/15 pt-5">
+							<h3 class="flex items-start gap-2.5 text-balance font-heading text-xl font-semibold leading-snug text-foreground">
+								<Check class="mt-1 h-5 w-5 shrink-0 text-primary-foreground" stroke-width={2} aria-hidden="true" />
+								{title}
+							</h3>
+							<p class="mt-2 text-pretty text-base leading-relaxed text-muted">{text}</p>
+						</li>
+					))
+				}
+			</ul>
+
+			<p class="mt-10 text-pretty text-base font-medium text-foreground">
+				Vous validez chaque texte avant la mise en ligne.
+			</p>
+		</div>
+	</div>
+</section>
