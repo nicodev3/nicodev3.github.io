@@ -1,5 +1,6 @@
 ---
 import type { BlogInlineCtaVariant } from '../data/blog-inline-ctas';
+import { FACEBOOK_DIAGNOSTIC_COPY } from '../data/facebook-audience-copy';
 
 interface Props {
   variant: BlogInlineCtaVariant;
@@ -110,6 +111,8 @@ const copy =
     : baseCopy;
 const source = `article-${articleId}-inline`;
 const eventSource = articleId.replaceAll('-', '_');
+/** Variante Facebook : seulement pour l’encart diagnostic complet (voir Layout.astro). */
+const fbCopy = !quiet && copy.trackDiagnostic !== false ? FACEBOOK_DIAGNOSTIC_COPY : undefined;
 ---
 
 <aside
@@ -123,12 +126,15 @@ const eventSource = articleId.replaceAll('-', '_');
   data-before-heading={beforeHeading}
   aria-label={quiet ? copy.title : copy.eyebrow}
 >
-  {!quiet && <p class="type-eyebrow text-primary-700">{copy.eyebrow}</p>}
+  {!quiet && <p class="type-eyebrow text-primary-700" data-fb-text={fbCopy?.eyebrow}>{copy.eyebrow}</p>}
   {
     quiet ? (
       <p class="text-balance text-lg font-medium leading-snug text-foreground">{copy.title}</p>
     ) : (
-      <h2 class="mt-2 text-balance font-heading text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
+      <h2
+        class="mt-2 text-balance font-heading text-2xl font-semibold leading-tight text-foreground sm:text-3xl"
+        data-fb-text={fbCopy?.title}
+      >
         {copy.title}
       </h2>
     )
@@ -138,6 +144,7 @@ const eventSource = articleId.replaceAll('-', '_');
       'max-w-3xl text-pretty leading-relaxed text-muted',
       quiet ? 'mt-2 text-sm' : 'mt-3 text-base',
     ]}
+    data-fb-text={fbCopy?.description}
   >
     {copy.description}
   </p>
@@ -153,6 +160,8 @@ const eventSource = articleId.replaceAll('-', '_');
       data-analytics-event={copy.trackDiagnostic === false ? undefined : 'lead_click_diagnostic'}
       data-analytics-cta={copy.trackDiagnostic === false ? undefined : 'diagnostic'}
       data-analytics-location={`article_${eventSource}_inline`}
+      data-analytics-variant={fbCopy ? 'default' : undefined}
+      data-fb-variant={fbCopy ? '' : undefined}
     >
       {copy.primary}
     </a>

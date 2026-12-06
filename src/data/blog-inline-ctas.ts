@@ -21,7 +21,7 @@ export interface BlogInlineCtaConfig {
  */
 export const BLOG_INLINE_CTAS: Record<string, BlogInlineCtaConfig> = {
   'avis-google-e-reputation-psychologue': {
-    beforeHeading: 'Construire la confiance autrement',
+    beforeHeading: 'Présenter son activité sans solliciter de témoignages',
     variant: 'visibility',
   },
   'combien-coute-site-internet-2026': {
@@ -116,6 +116,10 @@ export const BLOG_INLINE_CTAS: Record<string, BlogInlineCtaConfig> = {
 		beforeHeading: 'Le RGPD au cabinet',
 		variant: 'site',
 	},
+  'installer-psychologue-liberal-100-visio': {
+    beforeHeading: 'Par où commencer',
+    variant: 'site',
+  },
   'installer-liberal-psychologue-par-ou-commencer': {
     beforeHeading: 'Dans quel ordre avancer',
     variant: 'creation',
@@ -143,5 +147,25 @@ export const BLOG_INLINE_CTAS: Record<string, BlogInlineCtaConfig> = {
   'site-internet-psychomotricien': {
     beforeHeading: 'Pour aller plus loin',
     variant: 'psychomotricien',
+  },
+  'analyse-17-sites-psychologues': {
+    beforeHeading: 'Regarder son propre site comme le ferait un futur patient',
+    variant: 'refonte',
+  },
+  'charges-deductibles-psychologue-liberal': {
+    beforeHeading: 'Passer du micro au réel : comment faire ?',
+    variant: 'budget',
+  },
+  'design-ux-site-psychologue': {
+    beforeHeading: 'Faire soi-même, ou se faire accompagner ?',
+    variant: 'site',
+  },
+  'seo-geo-psychologue': {
+    beforeHeading: 'Ce que vous pouvez faire cette semaine',
+    variant: 'visibility',
+  },
+  'site-psychologue-communiquer-clairement-visible': {
+    beforeHeading: 'Savoir-faire et le faire savoir',
+    variant: 'visibility',
   },
 };

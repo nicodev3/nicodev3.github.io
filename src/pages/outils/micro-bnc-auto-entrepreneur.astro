@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import DiagnosticLeadCta from "../../components/DiagnosticLeadCta.astro";
 import microBncShareImage from "../../assets/images/outils/micro-bnc-partage.png";
 
 const contributionRates = {
@@ -123,6 +124,8 @@ const webApplicationSchema = {
           </table>
         </div>
       </div>
+
+      <DiagnosticLeadCta variant="micro-bnc-result" class="mt-6" />
 
       <div class="mt-6 rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm text-slate-600">
         Estimation informative : le calcul ne remplace pas un conseil comptable ou fiscal personnalisé.

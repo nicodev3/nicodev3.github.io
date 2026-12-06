@@ -8,7 +8,9 @@ type DiagnosticLeadCtaVariant =
 	| 'salaire-intro'
 	| 'salaire-final'
 	| 'mentions-legales'
-	| 'visibilite-tool';
+	| 'visibilite-tool'
+	| 'micro-bnc-result'
+	| 'seuil-viabilite-result';
 
 interface Props {
 	variant: DiagnosticLeadCtaVariant;
@@ -109,6 +111,24 @@ const copies: Record<
 			'Ce questionnaire donne des pistes générales. Le diagnostic applique la même logique à votre cas.',
 		primary: 'Demander un diagnostic gratuit',
 		source: 'outil-visibilite-web',
+		href: '/diagnostic-gratuit/',
+	},
+	'micro-bnc-result': {
+		eyebrow: 'Après le calcul',
+		title: 'Votre tarif est posé. Vos futurs patients vous trouvent-ils ?',
+		description:
+			'Fiche Google, annuaires, site éventuel : en quatre questions, je vous dis quoi traiter en premier. Retour sous 48 h ouvrées.',
+		primary: 'Demander un diagnostic gratuit',
+		source: 'outil-micro-bnc-result',
+		href: '/diagnostic-gratuit/',
+	},
+	'seuil-viabilite-result': {
+		eyebrow: 'Après le seuil',
+		title: 'Ces séances supposent que des patients vous trouvent.',
+		description:
+			'En quatre questions, je regarde votre fiche Google, vos annuaires et votre site éventuel, puis je vous indique les priorités pour votre cabinet.',
+		primary: 'Demander un diagnostic gratuit',
+		source: 'outil-seuil-viabilite-result',
 		href: '/diagnostic-gratuit/',
 	},
 };

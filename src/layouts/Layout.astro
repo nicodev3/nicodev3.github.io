@@ -176,6 +176,41 @@ const ahrefsAnalyticsKey =
     </script>
 
     <script is:inline>
+      // Visiteurs venus de Facebook : texte d'encart orienté installation
+      // (src/data/facebook-audience-copy.ts). Le repérage reste dans le navigateur,
+      // pour la session ; seule la variante (cta_variant) part dans Umami au clic.
+      (function () {
+        var key = "nicodevAudience";
+        var audience = "";
+        try {
+          audience = window.sessionStorage.getItem(key) || "";
+        } catch (_) {}
+        if (!audience) {
+          var fromFacebook = false;
+          try {
+            var host = document.referrer ? new URL(document.referrer).hostname : "";
+            fromFacebook = /(^|\.)facebook\.com$/.test(host);
+          } catch (_) {}
+          if (!fromFacebook) fromFacebook = /FBAN|FBAV|FB_IAB/.test(navigator.userAgent || "");
+          audience = fromFacebook ? "facebook" : "default";
+          try {
+            window.sessionStorage.setItem(key, audience);
+          } catch (_) {}
+        }
+        if (audience !== "facebook") return;
+        var texts = document.querySelectorAll("[data-fb-text]");
+        for (var i = 0; i < texts.length; i++) {
+          var text = texts[i].getAttribute("data-fb-text");
+          if (text) texts[i].textContent = text;
+        }
+        var links = document.querySelectorAll("a[data-fb-variant]");
+        for (var j = 0; j < links.length; j++) {
+          links[j].setAttribute("data-analytics-variant", "facebook");
+        }
+      })();
+    </script>
+
+    <script is:inline>
       (function () {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         if (!("IntersectionObserver" in window)) return;

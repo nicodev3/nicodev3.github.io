@@ -1,6 +1,7 @@
 ---
 import pageOgImage from '../../assets/images/blog/salaire-psychologue-liberal.webp';
 import Layout from "../../layouts/Layout.astro";
+import DiagnosticLeadCta from "../../components/DiagnosticLeadCta.astro";
 
 const contributionRates = {
   socialPlusCfp: 0.234,
@@ -200,6 +201,8 @@ const webApplicationSchema = {
           </table>
         </div>
       </div>
+
+      <DiagnosticLeadCta variant="seuil-viabilite-result" class="mt-6" />
 
       <div class="mt-6 rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm text-slate-600">
         Estimation indicative : le calcul ne remplace pas une simulation comptable, fiscale ou une analyse de

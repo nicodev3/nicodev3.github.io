@@ -12,6 +12,7 @@ import EntryOfferNextStep from '../../components/EntryOfferNextStep.astro';
 import BlogInlineCta from '../../components/BlogInlineCta.astro';
 import BlogArticleCover from '../../components/BlogArticleCover.astro';
 import { BLOG_INLINE_CTAS } from '../../data/blog-inline-ctas';
+import { FACEBOOK_DIAGNOSTIC_COPY } from '../../data/facebook-audience-copy';
 import InstallationChapterNav from '../../components/InstallationChapterNav.astro';
 import GuidePdfCta from '../../components/GuidePdfCta.astro';
 import {
@@ -127,6 +128,9 @@ const showArticleToc = showArticleTocEarly;
 const tocMaxDepth = tocMaxDepthEarly;
 const tocItems = tocItemsEarly;
 const quietBottomCta = entry.data.quietBottomCta === true;
+/** Variante Facebook du bandeau bas diagnostic (voir Layout.astro). */
+const bottomFbCopy =
+	!quietBottomCta && !entry.data.salaryGuideHub ? FACEBOOK_DIAGNOSTIC_COPY : undefined;
 /** Articles Read discrets : le CTA inline suffit, pas de bandeau bas identique. */
 const hideQuietBottomLeadSection =
 	quietBottomCta &&
@@ -454,6 +458,7 @@ const installationHowToSchema = entry.data.installationGuideHub
 					'text-balance text-foreground mb-3',
 					quietBottomCta ? 'text-base font-medium' : 'text-xl font-semibold mb-4',
 				]}
+				data-fb-text={bottomFbCopy?.eyebrow}
 			>
 				{entry.data.guidePillarHub
 					? 'Vous voulez transformer cette lecture en actions concrètes ?'
@@ -463,7 +468,10 @@ const installationHowToSchema = entry.data.installationGuideHub
 							? 'Un doute sur votre site ou votre visibilité ?'
 							: 'Un projet de site web ?'}
 			</h2>
-			<p class:list={['text-pretty text-muted', quietBottomCta ? 'text-sm mb-4 max-w-prose' : 'mb-6']}>
+			<p
+				class:list={['text-pretty text-muted', quietBottomCta ? 'text-sm mb-4 max-w-prose' : 'mb-6']}
+				data-fb-text={bottomFbCopy?.description}
+			>
 				{entry.data.salaryGuideHub
 					? 'L’outil reprend votre tarif, vos charges et le rythme de séances que vous visez.'
 					: quietBottomCta
@@ -498,6 +506,8 @@ const installationHowToSchema = entry.data.installationGuideHub
 									? 'guide_installation_bottom'
 									: 'blog_bottom'
 					}
+					data-analytics-variant={bottomFbCopy ? 'default' : undefined}
+					data-fb-variant={bottomFbCopy ? '' : undefined}
 				>
 					{entry.data.salaryGuideHub
 						? 'Calculer le seuil de viabilité'
