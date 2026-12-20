@@ -1,12 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import SkillCard from '../components/SkillCard.astro';
 import CtaSection from '../components/CtaSection.astro';
 import { Image } from 'astro:assets';
 import developmentImage from '../assets/images/nicodev.webp';
 import defaultOgWebp from '../assets/images/nicodev.webp';
-import { INSTAGRAM_HREF, SOCIAL_HANDLE_DISPLAY } from '../data/contact';
+import { ArrowUpRight } from '@lucide/astro';
+import { INSTAGRAM_HREF } from '../data/contact';
+import {
+  GOOGLE_REVIEW_COUNT,
+  GOOGLE_REVIEWS_URL,
+  MALT_PROFILE_URL,
+  googleTestimonialFor,
+} from '../data/testimonials';
 
 const baseUrl = Astro.site ?? Astro.url.origin;
 const aboutUrl = new URL('/about/', baseUrl).toString();
@@ -48,14 +53,51 @@ const personSchema = {
   ],
 };
 
-const aboutNav = [
-  { href: '#about-parcours', label: 'Parcours' },
-  { href: '#references-professionnelles', label: 'Expérience' },
-  { href: '#about-skills', label: 'Compétences' },
-  { href: '#about-philosophie', label: 'Philosophie' },
+const clinicalSiteHref = 'https://nicolas-devaux-psychologue.fr/psychologue-sceaux/';
+/** L'avis qui dit, mot pour mot, ce que cette page raconte. */
+const review = googleTestimonialFor('Camille Perrin');
+
+const inlineLink =
+  'font-medium text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary-foreground hover:decoration-primary-foreground';
+
+const timeline = [
+  {
+    when: 'Depuis 1996',
+    title: 'Psychomotricien, puis psychologue et psychothérapeute',
+    text: 'En cabinet libéral et dans un service de santé pour les étudiants.',
+  },
+  {
+    when: 'Depuis 2005',
+    title: 'Développeur web freelance',
+    text: 'Auprès d’indépendants, de TPE et PME, d’associations et de grands comptes : plus de 50 projets, du site sur mesure au référencement.',
+    malt: true,
+  },
+  {
+    when: '2020 à 2024',
+    title: 'Tech lead front-end, Naxos',
+    text: 'Direction technique de sites et d’applications pour le secteur immobilier.',
+  },
+  {
+    when: '2024',
+    title: 'Tech lead front-end, Le Figaro',
+    text: 'Direction technique de projets pour l’un des plus grands médias français : équipes de développement, architecture, performance.',
+  },
 ];
 
-const maltHref = 'https://www.malt.fr/profile/nicolasdevaux1';
+const pillars = [
+  {
+    title: 'La rencontre avant la vitrine',
+    text: 'Quelqu’un qui visite le site d’un psychologue est souvent en train de chercher de l’aide. Ce moment mérite d’être accueilli avec soin, pas transformé en démarche de vente.',
+  },
+  {
+    title: 'Sobriété et tact',
+    text: 'Pas de design surchargé, pas d’effets de mise en scène, pas de mécanique commerciale importée d’autres secteurs. Votre pratique exige discrétion et sobriété, votre site aussi.',
+  },
+  {
+    title: 'Vous connaître d’abord',
+    text: 'Vous n’êtes pas un profil type. Avant de construire quoi que ce soit, je cherche à comprendre qui vous êtes, votre approche, ce que vous souhaitez transmettre. Le site vient après.',
+  },
+];
 ---
 
 <Layout
@@ -73,468 +115,372 @@ const maltHref = 'https://www.malt.fr/profile/nicolasdevaux1';
       set:html={JSON.stringify(personSchema)}
     />
   </Fragment>
-  <Hero
-    title="À propos de Nicodev"
-    subtitle="Un parcours entre pratique clinique (psychologue, psychomotricien, psychothérapeute) et développement web, au service de confrères qui veulent une présence en ligne juste."
-    breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'À propos' }]}
-  />
 
-  <div class="about-inpage-nav border-b border-border bg-white">
-    <div class="shell-layout py-3 md:py-4">
-      <nav aria-label="Sections de la page">
-        <ul class="flex flex-wrap justify-center gap-x-1 gap-y-2 sm:gap-x-2">
-          {
-            aboutNav.map(({ href, label }) => (
-              <li>
-                <a href={href} class="about-inpage-link rounded-md px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700">
-                  {label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </div>
-  </div>
-
-  <!-- About Section, bloc centré pour alignement avec le hero -->
-  <section
-    id="about-parcours"
-    class="section-y scroll-mt-28 border-b border-border bg-white"
-  >
+  {/* En-tête : la personne d’abord, visage et nom. */}
+  <section class="about-head bg-surface pb-12 pt-8 md:pb-20 md:pt-12">
     <div class="shell-layout">
-      <header class="mx-auto mb-10 max-w-3xl text-center">
-        <p class="type-eyebrow mb-3 text-primary-700">Parcours</p>
-        <h2 class="text-3xl font-bold text-foreground md:text-4xl">Le parcours derrière Nicodev</h2>
-      </header>
+      <nav aria-label="Fil d’Ariane" class="mb-8 md:mb-12">
+        <ol class="flex flex-wrap gap-x-2 text-sm text-muted">
+          <li><a href="/" class="transition-colors hover:text-foreground">Accueil</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-foreground">À propos</li>
+        </ol>
+      </nav>
 
-      <div
-        class="about-parcours-shell mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(220px,280px)] lg:gap-12 lg:items-center"
-      >
-        <div class="shell-prose prose prose-lg min-w-0 text-muted space-y-4">
-          <p>
-            Il m’a fallu du temps pour voir ce que ces deux chemins avaient en commun. Le code
-            et le soin, la technique et l’écoute, deux façons différentes d’être attentif
-            à l’autre.
-          </p>
-          <p>
-            Passionné d’informatique depuis l’enfance, je programmais déjà dans les années 80.
-            Pourtant, c’est vers le soin que je me suis d’abord dirigé : psychomotricien, puis
-            psychologue et psychothérapeute. J’exerce aujourd’hui en cabinet libéral et dans un service de santé pour
-            les étudiants.
-          </p>
-          <p>
-            Dans les années 2000, j’ai commencé à créer des sites web. À partir de 2010, cette
-            activité a pris de plus en plus de place : freelance, développeur, tech lead, en
-            parallèle de mon activité clinique.
-          </p>
-          <p>
-            En 2024, des événements de vie ont changé mes priorités. J’ai quitté mon poste de
-            tech lead pour réorganiser mon activité. Mon activité de psychologue en libéral à Sceaux est présentée sur un site séparé&nbsp;:{' '}
-            <a
-              href="https://nicolas-devaux-psychologue.fr/psychologue-sceaux/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >nicolas-devaux-psychologue.fr</a
-            >. Sur Nicodev, je mets mon expérience web au service de mes confrères psychologues, psychothérapeutes (titre réglementé) et psychomotriciens, pas d’une offre multi-métiers qui diluerait ces titres.
-          </p>
-          <p>
-            Un <a href="/creation-site-internet-psychologue/">site pour un psychologue</a> n’est pas une vitrine commerciale.
-            C’est une invitation, la première étape d’une rencontre possible. Il doit être lisible, sobre, et dégager
-            quelque chose de juste.
-          </p>
-          <p>
-            Je travaille peu de projets à la fois, avec un échange direct et une attention réelle.
-            Vous pouvez consulter mes <a href="/portfolio/">réalisations</a>, mes <a href="/tarifs/">tarifs</a>, ou
-            simplement me <a href="/contact/">contacter</a> (WhatsApp ou Instagram&nbsp;: {SOCIAL_HANDLE_DISPLAY}) pour un premier échange.
-          </p>
-        </div>
-
-        <div class="mx-auto w-full max-w-[280px] lg:mx-0 lg:justify-self-end">
+      <div class="about-head__grid">
+        <div class="about-head__portrait">
           <Image
             src={developmentImage}
-            alt="Nicolas Devaux, psychologue et créateur de sites pour psychologues"
-            class="about-photo mx-auto block h-auto w-full max-w-full object-cover"
-            width={560}
-            height={560}
-            widths={[240, 280, 400, 560]}
-            sizes="(max-width: 768px) min(70vw, 280px), 280px"
+            alt="Portrait de Nicolas Devaux"
+            class="h-full w-full object-cover"
+            width={352}
+            height={352}
+            widths={[176, 264, 352]}
+            sizes="(min-width: 768px) 11rem, 7rem"
+            loading="eager"
+            fetchpriority="high"
           />
         </div>
+        <div class="min-w-0">
+          <h1 class="about-head__title text-foreground">
+            Nicolas Devaux, psychologue et créateur de sites internet
+          </h1>
+          <p class="type-section-lead text-muted">
+            Psychomotricien, puis psychologue et psychothérapeute, avec vingt ans dans le web en parallèle. Je crée et référence les sites de mes confrères en libéral.
+          </p>
+        </div>
       </div>
 
-      <p class="mx-auto mt-10 max-w-5xl rounded-lg border border-primary-200 bg-primary-50 px-6 py-4 text-center text-muted sm:px-8">
-        Vous cherchez mon activité clinique de psychologue à Sceaux ? Elle est volontairement séparée de Nicodev et présentée ici :{' '}
-        <a
-          href="https://nicolas-devaux-psychologue.fr/psychologue-sceaux/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-medium text-primary-700 underline-offset-2 hover:underline"
-        >
-          nicolas-devaux-psychologue.fr
+      <p class="mt-10 max-w-[65ch] text-sm leading-relaxed text-muted md:mt-12">
+        Vous souhaitez consulter&nbsp;? Ma pratique de psychologue est présentée sur un site séparé&nbsp;:{' '}
+        <a href={clinicalSiteHref} target="_blank" rel="noopener noreferrer" class={inlineLink}>
+          nicolas-devaux-psychologue.fr<ArrowUpRight class="ml-0.5 inline h-3.5 w-3.5 align-[-0.1em]" stroke-width={1.75} aria-hidden="true" /><span class="sr-only"> (nouvel onglet)</span>
         </a>
       </p>
+    </div>
+  </section>
 
-      <div class="mx-auto mt-10 max-w-5xl rounded-lg border border-border bg-surface p-6 sm:p-8">
-        <h3 class="text-xl font-semibold text-foreground">Formations</h3>
-        <ul class="mt-5 space-y-4 text-sm text-muted sm:text-base">
-          <li class="border-t border-border pt-4 first:border-t-0 first:pt-0">
-            <span class="block font-semibold text-foreground">Psychomotricité</span>{' '}
-            DE de psychomotricien, ISRP (1996)
-          </li>
-          <li class="border-t border-border pt-4 first:border-t-0 first:pt-0">
-            <span class="block font-semibold text-foreground">Psychologie</span>{' '}
-            Master 2 de psychologie, Université Paris Cité (2007)
-          </li>
-          <li class="border-t border-border pt-4 first:border-t-0 first:pt-0">
-            <span class="block font-semibold text-foreground">Psychothérapie</span>{' '}
-            Titre de psychothérapeute (usage autorisé, inscription RPPS)
-          </li>
-          <li class="border-t border-border pt-4 first:border-t-0 first:pt-0">
-            <span class="block font-semibold text-foreground">Développement web</span>{' '}
-            <a
-              href="https://sfc.unistra.fr/formation-continue-de-luniversite-de-strasbourg/nos-formations/?search=licence%20professionnelle%20developpement%20web%20communication%20et%20apprentissages"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Licence professionnelle Activités et techniques de communication, spécialité
-              Développeur web des systèmes d’information et multimédia
-            </a>, Université de Strasbourg
-            (2014), domaine Sciences humaines et sociales
-          </li>
-        </ul>
+  {/* Parcours : le récit, avec les diplômes à côté. */}
+  <section id="parcours" class="section-y scroll-mt-28 bg-white">
+    <div class="shell-layout">
+      <div class="about-story">
+        <div class="min-w-0">
+          <h2 class="type-section-title text-foreground">Le parcours derrière Nicodev</h2>
+          <div class="about-prose mt-8 text-foreground">
+            <p>
+              Il m’a fallu du temps pour voir ce que ces deux chemins avaient en commun. Le code
+              et le soin&nbsp;: deux façons différentes d’être attentif à l’autre.
+            </p>
+            <p>
+              Passionné d’informatique depuis l’enfance, je programmais déjà dans les années&nbsp;80.
+              Pourtant, c’est vers le soin que je me suis d’abord dirigé&nbsp;: psychomotricien, puis
+              psychologue et psychothérapeute. J’exerce aujourd’hui en cabinet libéral et dans un
+              service de santé pour les étudiants.
+            </p>
+            <p>
+              Dans les années&nbsp;2000, j’ai commencé à créer des sites web. À partir de 2010, cette
+              activité a pris de plus en plus de place&nbsp;: freelance, développeur, tech lead, en
+              parallèle de mon activité clinique.
+            </p>
+            <p>
+              En 2024, des événements de vie ont changé mes priorités. J’ai quitté mon poste de
+              tech lead pour réorganiser mon activité. Ma pratique de psychologue reste à part, sur
+              son propre site. Sur Nicodev, je mets mon expérience du web au service de mes confrères
+              psychologues, psychothérapeutes (titre réglementé) et psychomotriciens, pas d’une offre
+              multi-métiers qui diluerait ces titres.
+            </p>
+            <p>
+              Je connais de l’intérieur la déontologie, les enjeux de confidentialité, et ce que
+              traversent vos patients avant même de pousser votre porte. Un{' '}
+              <a href="/creation-site-internet-psychologue/" class={inlineLink}>site de psychologue</a>{' '}
+              doit être lisible, sobre, et dégager quelque chose de juste.
+            </p>
+            <p>
+              Je travaille sur peu de projets à la fois, en échange direct. Pour savoir ce que je
+              ferais de votre site, le plus simple est le{' '}
+              <a href="/diagnostic-gratuit/" class={inlineLink} data-umami-event="lead_click_diagnostic_from_about_story">diagnostic gratuit</a>.
+              Vous pouvez aussi voir mes <a href="/portfolio/" class={inlineLink}>réalisations</a>.
+            </p>
+          </div>
+        </div>
+
+        <aside class="about-diplomas" aria-labelledby="about-formations-title">
+          <h3 id="about-formations-title" class="font-heading text-xl font-semibold text-foreground">Formations</h3>
+          <dl class="mt-5">
+            <div>
+              <dt>Psychomotricité</dt>
+              <dd>DE de psychomotricien, ISRP&nbsp;(1996)</dd>
+            </div>
+            <div>
+              <dt>Psychologie</dt>
+              <dd>Master&nbsp;2 de psychologie, Université Paris&nbsp;Cité&nbsp;(2007)</dd>
+            </div>
+            <div>
+              <dt>Psychothérapie</dt>
+              <dd>Titre de psychothérapeute (usage autorisé, inscription RPPS)</dd>
+            </div>
+            <div>
+              <dt>Développement web</dt>
+              <dd>
+                Licence professionnelle Activités et techniques de communication, spécialité
+                Développeur web des systèmes d’information et multimédia, Université de Strasbourg&nbsp;(2014)
+              </dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- Experience -->
-  <section
-    id="references-professionnelles"
-    class="section-y scroll-mt-28 border-b border-border bg-surface"
-  >
+  {/* Expérience : le soin et le web, sur une même frise. */}
+  <section id="experience" class="section-y scroll-mt-28 bg-surface">
     <div class="shell-layout">
-      <header class="mx-auto mb-10 max-w-3xl text-center">
-        <p class="type-eyebrow mb-3 text-primary-700">Références</p>
-        <h2 class="text-3xl font-bold text-foreground md:text-4xl">
-          Mon expérience professionnelle
-        </h2>
-      </header>
-
-      <div class="mx-auto max-w-3xl space-y-10">
-        <p class="text-lg leading-relaxed text-foreground">
-          Un parcours partagé entre le soin et l&apos;écran.{' '}
-          <span class="font-heading font-semibold">Depuis 1996</span>, j&apos;exerce dans le soin,
-          d&apos;abord comme psychomotricien puis comme psychologue. J&apos;exerce aujourd&apos;hui en cabinet
-          libéral et dans un service de santé pour les étudiants. Cette pratique clinique informe
-          directement ma façon de concevoir des sites pour cabinets : je connais le cadre, les mots à
-          manier avec prudence et l&apos;importance d&apos;une présence en ligne sobre.
+      <div class="max-w-3xl">
+        <h2 class="type-section-title text-foreground">Mon expérience professionnelle</h2>
+        <p class="type-section-lead text-muted">
+          Ma pratique clinique informe directement ma façon de concevoir des sites pour cabinets&nbsp;:
+          je connais le cadre, les mots à manier avec prudence et l’importance d’une présence en
+          ligne sobre.
         </p>
 
-        <div
-          class="about-trust-row flex flex-wrap items-center justify-center gap-2 sm:gap-3"
-          aria-label="Références professionnelles et avis clients"
-        >
-          <span
-            class="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-foreground shadow-sm"
-            >Le Figaro</span
-          >
-          <span
-            class="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-foreground shadow-sm"
-            >Naxos</span
-          >
-          <span
-            class="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-foreground shadow-sm"
-            >50+ projets web</span
-          >
-          <a
-            href={maltHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-full border border-primary-300 bg-white px-4 py-2 text-sm font-semibold text-primary-700 shadow-sm transition-colors hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
-          >
-            Avis clients · Malt
-          </a>
-          <a
-            href={INSTAGRAM_HREF}
-            target="_blank"
-            rel="me noopener noreferrer"
-            data-umami-event="lead_click_instagram_from_about"
-            class="rounded-full border border-primary-300 bg-white px-4 py-2 text-sm font-semibold text-primary-700 shadow-sm transition-colors hover:bg-primary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-700"
-          >
-            Instagram {SOCIAL_HANDLE_DISPLAY}
-          </a>
-        </div>
-
-        <div>
-          <ol class="about-timeline space-y-0">
-            <li class="about-timeline-item">
-              <div class="about-timeline-grid">
-                <time class="about-timeline-meta">2024, 2025</time>
-                <article>
-                  <h3 class="text-xl font-semibold text-foreground">
-                    Tech Lead front-end, Le Figaro
-                  </h3>
-                  <p class="mt-2 text-muted">
-                    Direction technique de projets d&apos;envergure pour l&apos;un des plus grands médias
-                    français
-                  </p>
-                  <p class="mt-2 text-sm text-muted">
-                    Management d&apos;équipes de développement, architecture de solutions web complexes,
-                    optimisation des performances
-                  </p>
-                </article>
+        <ol class="about-timeline mt-10 md:mt-12">
+          {timeline.map((item) => (
+            <li class="about-timeline__item">
+              <p class="about-timeline__when">{item.when}</p>
+              <div class="min-w-0">
+                <h3 class="font-heading text-xl font-semibold text-foreground">{item.title}</h3>
+                <p class="mt-2 max-w-[60ch] text-muted">
+                  {item.text}
+                  {item.malt && (
+                    <>
+                      {' '}Les avis de ces clients sont sur{' '}
+                      <a href={MALT_PROFILE_URL} target="_blank" rel="noopener noreferrer" class={inlineLink}>
+                        mon profil Malt<ArrowUpRight class="ml-0.5 inline h-3.5 w-3.5 align-[-0.1em]" stroke-width={1.75} aria-hidden="true" /><span class="sr-only"> (nouvel onglet)</span>
+                      </a>.
+                    </>
+                  )}
+                </p>
               </div>
             </li>
-            <li class="about-timeline-item">
-              <div class="about-timeline-grid">
-                <time class="about-timeline-meta">2020, 2024</time>
-                <article>
-                  <h3 class="text-xl font-semibold text-foreground">
-                    Tech Lead front-end, Naxos
-                  </h3>
-                  <p class="mt-2 text-muted">
-                    Direction technique de solutions digitales innovantes pour le secteur immobilier
-                  </p>
-                  <p class="mt-2 text-sm text-muted">
-                    Développement d&apos;applications mobiles, sites web corporate, CRM immobilier,
-                    technologies Python/Django/Angular
-                  </p>
-                </article>
-              </div>
-            </li>
-            <li class="about-timeline-item about-timeline-item--last">
-              <div class="about-timeline-grid">
-                <time class="about-timeline-meta">Depuis 2005</time>
-                <article>
-                  <h3 class="text-xl font-semibold text-foreground">Développeur web freelance</h3>
-                  <p class="mt-2 text-muted">
-                    Plusieurs années d&apos;expérience auprès de clients variés : indépendants,
-                    TPE/PME, associations, grands comptes. Plus de 50 projets réalisés.
-                  </p>
-                  <p class="mt-2 text-sm text-muted">
-                    Création de sites sur mesure, accompagnement digital, référencement, conseil en
-                    identité numérique. Retrouvez les avis de mes clients sur{' '}
-                    <a href={maltHref} target="_blank" rel="noopener noreferrer">mon profil Malt</a>.
-                  </p>
-                </article>
-              </div>
-            </li>
-          </ol>
-        </div>
+          ))}
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- Skills -->
-  <section id="about-skills" class="section-y scroll-mt-28 border-b border-border bg-white">
+  {/* Philosophie */}
+  <section id="philosophie" class="section-y scroll-mt-28 bg-white">
     <div class="shell-layout">
-      <header class="mx-auto mb-10 max-w-3xl text-center">
-        <p class="type-eyebrow mb-3 text-primary-700">Ce que je fais</p>
-        <h2 class="text-3xl font-bold text-foreground md:text-4xl">Mes compétences</h2>
-      </header>
-
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-        <SkillCard
-          title="Création de sites web"
-          description="Sites rapides, modernes et adaptés à tous les écrans : ordinateur, tablette et téléphone."
-        >
-          <svg
-            slot="icon"
-            class="w-8 h-8"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25z"
-            ></path>
-          </svg>
-        </SkillCard>
-        <SkillCard
-          title="Accompagnement de A à Z"
-          description="Je gère l'intégralité du projet, contenu, design, mise en ligne, suivi, pour que vous puissiez vous concentrer sur votre pratique."
-        >
-          <svg
-            slot="icon"
-            class="w-8 h-8"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-            ></path>
-          </svg>
-        </SkillCard>
-        <SkillCard
-          title="Visibilité sur Google"
-          description="Référencement et rapidité optimisés pour que vos futurs patients vous trouvent facilement."
-        >
-          <svg
-            slot="icon"
-            class="w-8 h-8"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M2.25 18L9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0l-5.94-2.281m5.94 2.28l-2.28 5.942"
-            ></path>
-          </svg>
-        </SkillCard>
-        <SkillCard
-          title="Compréhension de votre métier"
-          description="J'ai exercé comme psychologue. Je comprends la déontologie, les enjeux de confidentialité, et ce que traversent vos patients avant même de pousser votre porte."
-        >
-          <svg
-            slot="icon"
-            class="w-8 h-8"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M4.26 10.147a60 60 0 0 0-.491 6.347A48.6 48.6 0 0 1 12 20.904a48.6 48.6 0 0 1 8.232-4.41a61 61 0 0 0-.491-6.347m-15.482 0a51 51 0 0 0-2.658-.813A60 60 0 0 1 12 3.493a60 60 0 0 1 10.399 5.84q-1.345.372-2.658.814m-15.482 0A51 51 0 0 1 12 13.489a50.7 50.7 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m0 0v-3.675A55 55 0 0 1 12 8.443m-7.007 11.55A5.98 5.98 0 0 0 6.75 15.75v-1.5"
-            ></path>
-          </svg>
-        </SkillCard>
+      <h2 class="type-section-title max-w-3xl text-foreground">Ma philosophie</h2>
+      <div class="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-3 md:gap-6">
+        {pillars.map((pillar) => (
+          <article class="rounded-[var(--radius-md)] border border-border bg-white p-7 md:p-8">
+            <h3 class="font-heading text-xl font-semibold text-foreground">{pillar.title}</h3>
+            <p class="mt-4 leading-relaxed text-muted">{pillar.text}</p>
+          </article>
+        ))}
       </div>
+      <p class="mt-10 max-w-[65ch] leading-relaxed text-foreground md:mt-12">
+        Concrètement&nbsp;: 0&nbsp;€ de construction, puis 29&nbsp;€ ou 49&nbsp;€ par mois, hébergement et
+        maintenance compris, et une offre réservée aux psychologues, psychothérapeutes et
+        psychomotriciens. <a href="/tarifs/" class={inlineLink}>Le détail des tarifs</a>
+      </p>
     </div>
   </section>
 
-  <!-- Philosophy, mise en page éditoriale distincte des cartes compétences -->
-  <section id="about-philosophie" class="section-y scroll-mt-28 border-b border-border bg-surface">
-    <div class="shell-layout">
-      <header class="mx-auto mb-12 max-w-3xl text-center">
-        <p class="type-eyebrow mb-3 text-primary-700">Manière de travailler</p>
-        <h2 class="text-3xl font-bold text-foreground md:text-4xl">Ma philosophie</h2>
-      </header>
-
-      <div class="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-        <article class="philosophy-pillar rounded-xl border border-border bg-white p-8 shadow-sm">
-          <h3 class="font-heading text-xl font-semibold text-foreground">La rencontre avant la vitrine</h3>
-          <p class="mt-4 text-base leading-relaxed text-muted">
-            Quelqu'un qui visite le site d'un psychologue est souvent en train de chercher de
-            l'aide. Ce moment mérite d'être accueilli avec soin, pas transformé en démarche
-            de vente.
-          </p>
-        </article>
-        <article class="philosophy-pillar rounded-xl border border-border bg-white p-8 shadow-sm">
-          <h3 class="font-heading text-xl font-semibold text-foreground">Sobriété et tact</h3>
-          <p class="mt-4 text-base leading-relaxed text-muted">
-            Pas de design surchargé, pas d'effets de mise en scène, pas de mécanique commerciale
-            importée d'autres secteurs. Votre pratique exige discrétion et sobriété, votre site
-            aussi.
-          </p>
-        </article>
-        <article class="philosophy-pillar rounded-xl border border-border bg-white p-8 shadow-sm">
-          <h3 class="font-heading text-xl font-semibold text-foreground">Vous connaître d'abord</h3>
-          <p class="mt-4 text-base leading-relaxed text-muted">
-            Vous n'êtes pas un profil type. Avant de construire quoi que ce soit, je cherche à
-            comprendre qui vous êtes, votre approche, ce que vous souhaitez transmettre. Le site
-            vient après.
-          </p>
-        </article>
+  {/* Un avis, mot pour mot. */}
+  {review && (
+    <section class="section-y bg-surface" aria-labelledby="about-review-title">
+      <div class="shell-layout">
+        <h2 id="about-review-title" class="sr-only">Un avis de cliente</h2>
+        <figure class="max-w-4xl">
+          <blockquote>
+            <p class="about-review__quote font-heading text-foreground">«&nbsp;{review.quote}&nbsp;»</p>
+          </blockquote>
+          <figcaption class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-base">
+            <span class="font-semibold text-foreground">{review.short}</span>
+            {review.websiteLabel && <span class="text-muted">{review.websiteLabel}</span>}
+            <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" class={`${inlineLink} text-sm`}>
+              {GOOGLE_REVIEW_COUNT}&nbsp;avis Google, tous à 5/5<ArrowUpRight class="ml-0.5 inline h-3.5 w-3.5 align-[-0.1em]" stroke-width={1.75} aria-hidden="true" /><span class="sr-only"> (nouvel onglet)</span>
+            </a>
+          </figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <CtaSection
-    title="Prêt à créer votre site internet ?"
-    description="Un diagnostic gratuit pour vous orienter, et une page tarifs transparente pour comparer les formules."
-    primaryButton={{ text: 'Demander un diagnostic gratuit', href: '/diagnostic-gratuit/' }}
-    secondaryButton={{ text: 'Voir les tarifs', href: '/tarifs/' }}
-    background="white"
+    variant="accent-band"
+    title="Où en êtes-vous avec votre site ?"
+    description="Installation, premier site, refonte ou manque de visibilité : présentez-moi votre situation. Je vous répondrai sur ce qui me paraît utile, sans vous orienter systématiquement vers la formule la plus complète."
+    primaryButton={{
+      text: 'Demander un diagnostic gratuit',
+      href: '/diagnostic-gratuit/',
+      umamiEvent: 'lead_click_diagnostic_from_about_final',
+      leadSource: 'about-final'
+    }}
+    note="4 questions, puis sous 48 h trois recommandations pour votre site, votre fiche Google et vos profils. Gratuit, sans engagement."
   />
 
   <style>
-    .about-photo {
-      border-radius: 54% 46% 43% 57% / 47% 53% 47% 53%;
-      box-shadow: var(--shadow-md);
+    .about-head__grid {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .about-head__grid {
+        gap: 2.5rem;
+      }
+    }
+
+    /* Portrait en cercle avec un liseré blanc, sans ombre au repos. */
+    .about-head__portrait {
+      width: 5.5rem;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: var(--radius-full);
+      border: 4px solid #fff;
+      background: var(--color-surface-alt);
+      align-self: start;
+    }
+
+    @media (min-width: 768px) {
+      .about-head__portrait {
+        width: 11rem;
+        align-self: center;
+      }
+    }
+
+    .about-head__title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.25rem, 1.45rem + 2.6vw, 3.625rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      max-width: 26ch;
+    }
+
+    /* Sur téléphone, le titre passe sous le portrait pour garder une ligne lisible. */
+    @media (max-width: 639px) {
+      .about-head__grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .about-story {
+      display: grid;
+      gap: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .about-story {
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        gap: 4rem;
+        align-items: start;
+      }
+    }
+
+    .about-prose {
+      max-width: 65ch;
+      font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
+      line-height: 1.7;
+    }
+
+    .about-prose > p + p {
+      margin-top: 1.25em;
+    }
+
+    .about-prose p {
+      text-wrap: pretty;
+    }
+
+    .about-diplomas {
+      border-top: 1px solid var(--color-border);
+      padding-top: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .about-diplomas {
+        position: sticky;
+        top: 7rem;
+        margin-top: 0.75rem;
+      }
+    }
+
+    .about-diplomas dl > div {
+      padding-block: 1rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .about-diplomas dl > div:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .about-diplomas dt {
+      font-weight: 600;
+      color: var(--color-foreground);
+    }
+
+    .about-diplomas dd {
+      margin-top: 0.25rem;
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      color: var(--color-muted);
+      text-wrap: pretty;
     }
 
     .about-timeline {
       list-style: none;
       padding: 0;
-      margin: 0;
-      border-left: 2px solid var(--color-border);
+      border-left: 1px solid var(--color-border);
     }
 
-    .about-timeline-item {
+    .about-timeline__item {
       position: relative;
+      display: grid;
+      gap: 0.375rem 1.5rem;
       padding-left: 1.5rem;
-      padding-bottom: 2.5rem;
+      padding-bottom: 2.25rem;
     }
 
-    .about-timeline-item::before {
+    .about-timeline__item:last-child {
+      padding-bottom: 0;
+    }
+
+    .about-timeline__item::before {
       content: '';
       position: absolute;
-      left: calc(-5px);
-      top: 0.35rem;
+      left: -4.5px;
+      top: 0.5rem;
       width: 8px;
       height: 8px;
       border-radius: var(--radius-full);
       background-color: var(--color-primary-300);
-      border: 2px solid var(--color-background);
-      box-shadow: 0 0 0 1px var(--color-border);
-    }
-
-    .about-timeline-item--last {
-      padding-bottom: 0;
-    }
-
-    .about-timeline-grid {
-      display: grid;
-      gap: 0.75rem 1.25rem;
     }
 
     @media (min-width: 640px) {
-      .about-timeline-grid {
+      .about-timeline__item {
         grid-template-columns: 7.5rem minmax(0, 1fr);
-        align-items: start;
       }
     }
 
-    .about-timeline-meta {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
-        'Courier New', monospace;
+    .about-timeline__when {
+      padding-top: 0.2rem;
       font-size: var(--text-sm);
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--color-muted);
-      letter-spacing: -0.02em;
     }
 
-    .philosophy-pillar {
-      transition:
-        box-shadow 0.2s ease,
-        border-color 0.2s ease,
-        transform 0.2s ease;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .philosophy-pillar:hover {
-        box-shadow: var(--shadow-md);
-        border-color: color-mix(in srgb, var(--color-primary-300) 45%, var(--color-border));
-        transform: translateY(-2px);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .philosophy-pillar:hover {
-        transform: none;
-      }
+    .about-review__quote {
+      font-size: clamp(1.375rem, 1.6vw + 1rem, 2.375rem);
+      line-height: 1.35;
+      text-wrap: pretty;
     }
   </style>
 </Layout>
