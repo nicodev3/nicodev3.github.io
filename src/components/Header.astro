@@ -91,25 +91,12 @@ function navLinkIsActive(href: string): boolean {
 				role="group"
 				aria-label="Double expertise"
 			>
-				<span class="inline-flex h-4 items-center gap-1.5">
-					<span class="text-sm leading-none text-primary-700" aria-hidden="true">Ψ</span>
-					<span>Psychologue</span>
-				</span>
+				{/* Étiquette en texte seul : le logo porte déjà la double casquette. */}
+				<span>Psychologue</span>
 				<span class="text-primary-300" aria-hidden="true">•</span>
-				<span class="inline-flex h-4 items-center gap-1.5">
-					<svg
-						class="hidden h-3.5 w-3.5 text-primary-500 sm:block"
-						viewBox="0 0 16 16"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.5"
-						aria-hidden="true"
-					>
-						<rect x="1.5" y="2" width="13" height="11.5" rx="1.5" />
-						<path d="M2 5.25h12M4 3.6h.01M6 3.6h.01" stroke-linecap="round" />
-					</svg>
-					<span class="sm:hidden">Développeur</span>
-					<span class="hidden sm:inline">Développeur web</span>
+				<span>
+					<span class="sm:hidden">Sites internet</span>
+					<span class="hidden sm:inline">Créateur de sites internet</span>
 				</span>
 			</div>
 		</div>

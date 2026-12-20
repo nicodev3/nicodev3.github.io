@@ -199,7 +199,7 @@ body {
 }
 
 /* Ligne de section / chapô uppercase, sans 12px, tracking intentionnel (≈80‰) */
-/* Signe Ψ : repère de la double casquette psychologue / développeur. */
+/* Signe Ψ : signature unique, en grand sur le bandeau d’appel final de l’accueil. */
 .psi-mark {
     font-family: var(--font-heading);
     font-weight: 400;

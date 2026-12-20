@@ -17,7 +17,7 @@ import {
 /** Nom / description déjà déclarés (WebSite JSON-LD + og:site_name). */
 export const SITE_LLMS_NAME = 'Nicolas Devaux';
 export const SITE_LLMS_DESCRIPTION =
-  'Sites internet pour psychologues, psychothérapeutes et psychomotriciens, conçus par un confrère développeur.';
+  'Sites internet pour psychologues, psychothérapeutes et psychomotriciens, conçus et référencés par un confrère psychologue.';
 
 /**
  * @param {string} dir

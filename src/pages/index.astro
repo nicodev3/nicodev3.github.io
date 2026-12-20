@@ -28,7 +28,7 @@ const businessSchema = {
 	legalName: 'Nicolas Devaux, EI',
 	identifier: { '@type': 'PropertyValue', propertyID: 'SIRET', value: '75103269900033' },
 	description:
-		'Création et référencement de sites internet pour psychologues, psychothérapeutes et psychomotriciens par un psychologue et développeur web. 0 EUR de frais de construction, puis 29 ou 49 EUR par mois tout inclus.',
+		'Création et référencement de sites internet pour psychologues, psychothérapeutes et psychomotriciens par un psychologue en libéral. 0 EUR de frais de construction, puis 29 ou 49 EUR par mois tout inclus.',
 	url: siteRootHref,
 	logo: new URL(nicodevLogo.src, baseUrl).href,
 	telephone: `+${WHATSAPP_PHONE_E164}`,
@@ -47,7 +47,7 @@ const businessSchema = {
 		INSTAGRAM_HREF
 	],
 	areaServed: { '@type': 'Country', name: 'France' },
-	slogan: 'Sites de psychologues, par un psychologue et développeur web',
+	slogan: 'Sites de psychologues, par un psychologue',
 	makesOffer: [
 		{
 			'@type': 'Offer',
@@ -71,7 +71,7 @@ const websiteSchema = {
 	alternateName: 'Nicodev',
 	url: siteRootHref,
 	publisher: { '@id': businessSchema['@id'] },
-	description: 'Sites internet pour psychologues, psychothérapeutes et psychomotriciens, conçus par un psychologue et développeur web.'
+	description: 'Sites internet pour psychologues, psychothérapeutes et psychomotriciens, conçus et référencés par un psychologue.'
 };
 
 const breadcrumbSchema = {
@@ -94,8 +94,8 @@ const faqSchema = {
 ---
 
 <Layout
-	title="Nicodev | Psychologue-développeur, sites pour psychologues"
-	description="Psychologue et développeur web, je conçois les sites des psychologues, psychothérapeutes et psychomotriciens : 0 € de construction, puis 29 € ou 49 €/mois."
+	title="Sites internet pour psychologues, par un psychologue | Nicodev"
+	description="Psychologue en libéral, je crée et référence les sites des psychologues, psychothérapeutes et psychomotriciens : 0 € de construction, puis 29 € ou 49 €/mois."
 	image={portraitImage}
 >
 	<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
