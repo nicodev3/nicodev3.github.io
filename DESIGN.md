@@ -10,11 +10,11 @@ colors:
   terre-cuite-blush: "#ffdbd1"
   terre-cuite-mist: "#fff8f6"
   page-white: "#ffffff"
-  paper: "#faf7f3"
-  paper-deep: "#f2ece5"
+  plaster: "#f4f4f2"
+  plaster-deep: "#eaeae7"
   ink: "#1f1b18"
   taupe: "#5b534d"
-  rose-hairline: "#dbc1ba"
+  hairline: "#d9d7d3"
   input-edge: "#9b8078"
   whatsapp-green: "#087568"
 typography:
@@ -127,15 +127,15 @@ components:
 
 **Creative North Star: "La lettre de confrère" (The Colleague's Letter)**
 
-Nicodev reads like a letter from one practitioner to another: written in a steady hand, on good warm paper, signed by someone who knows the job from the inside. The serif headings carry the voice of that letter, measured, a little literary, never loud. The body text stays in the reader's own system font, so the page feels close and unadorned, the way a colleague writes without a letterhead to impress.
+Nicodev reads like a letter from one practitioner to another: written in a steady hand, on plain good paper, signed by someone who knows the job from the inside. The serif headings carry the voice of that letter, measured, a little literary, never loud. The body text stays in the reader's own system font, so the page feels close and unadorned, the way a colleague writes without a letterhead to impress.
 
-Everything a psychologist might check is in plain view: the title, the RPPS number, the price, the fact that they validate every text. Design never dresses those facts up. Warmth comes from material, not from decoration: white pages, warm paper, a deep ink, and one earthy terracotta used with restraint. Sections are separated by a change of paper rather than by rules or boxes, so the page reads as one continuous letter with clear paragraphs.
+Everything a psychologist might check is in plain view: the title, the RPPS number, the price, the fact that they validate every text. Design never dresses those facts up. Warmth comes from material, not from decoration: white pages, a near-neutral plaster, a deep brown ink, and one earthy terracotta used with restraint. Sections are separated by a change of background rather than by rules or boxes, so the page reads as one continuous letter with clear paragraphs.
 
 The system rejects the marketing-agency register (gradients, hype badges, countdowns, stock smiles), the wellness-coach register (pastel softness, "bienveillance" filler, decorative leaves as a stand-in for substance) and the generic SaaS template (identical icon-card grids, eyebrow labels, metric heroes).
 
 **Key Characteristics:**
 - Serif headings (Source Serif 4) over a system sans body: a written voice on a familiar surface.
-- One terracotta accent family on white, warm paper and deep ink; color marks action and identity, never decoration.
+- One terracotta accent family on white, plaster and deep ink; color marks action and identity, never decoration.
 - Depth through alternating backgrounds, not through shadows.
 - One content column (75rem) shared by the header, every section and the footer.
 - Real artefacts as proof: screenshots of client sites, the actual diagnostic form, verbatim Google reviews.
@@ -143,7 +143,7 @@ The system rejects the marketing-agency register (gradients, hype badges, countd
 
 ## Colors
 
-A warm, low-key palette: white page and paper surfaces, a near-black ink, and a single terracotta family that carries every action and every brand mark.
+A low-key palette: white page and near-neutral plaster surfaces, a warm near-black ink, and a single terracotta family that carries every action and every brand mark.
 
 ### Primary
 - **Terre cuite d'atelier** (#94442e): the brand terracotta. Underline tints, check icons in feature lists, focus rings and the base of the accent family.
@@ -156,11 +156,11 @@ A warm, low-key palette: white page and paper surfaces, a near-black ink, and a 
 
 ### Neutral
 - **Page blanche** (#ffffff): the default page background and the surface of cards, inputs and FAQ items.
-- **Papier chaud** (#faf7f3): alternating section background (portfolio, checks, offers, FAQ) and quiet panels such as the diagnostic form preview.
-- **Papier profond** (#f2ece5): the footer and hover fill of outline buttons.
+- **Plâtre** (#f4f4f2): alternating section background (portfolio, checks, offers, FAQ) and quiet panels such as the diagnostic form preview.
+- **Plâtre profond** (#eaeae7): the footer and hover fill of outline buttons.
 - **Encre** (#1f1b18): all primary text, and the background of the testimonials band.
 - **Taupe** (#5b534d): secondary text, leads, captions, metadata.
-- **Filet rosé** (#dbc1ba): hairlines, card and accordion borders, list dividers.
+- **Filet gris** (#d9d7d3): hairlines, card and accordion borders, list dividers. A barely warm gray, never pink.
 - **Bord de champ** (#9b8078): form input borders, darker than hairlines so fields stay findable.
 
 ### Tertiary
@@ -168,7 +168,7 @@ A warm, low-key palette: white page and paper surfaces, a near-black ink, and a 
 
 ### Named Rules
 
-**The One Clay Rule.** Terracotta is the only hue that acts. If an element is clickable and primary, it is terracotta; if it is not, it is ink, taupe or paper. No second accent color enters the page (the WhatsApp green is a third-party signal, not a brand color).
+**The One Clay Rule.** Terracotta is the only hue that acts. If an element is clickable and primary, it is terracotta; if it is not, it is ink, taupe or plaster. No second accent color enters the page (the WhatsApp green is a third-party signal, not a brand color).
 
 **The Fill Is Not the Ink Rule.** Button fills use Terre cuite de remplissage (#b35c44); terracotta text uses Terre cuite profonde (#79301b). Never set small terracotta text in the fill color: it fails contrast on white.
 
@@ -204,13 +204,13 @@ Breakpoints are Tailwind's defaults (640, 768, 1024, 1280px). The header switche
 
 ### Named Rules
 
-**The Paper Change Rule.** On the home page, a change of background separates sections; no hairline is drawn between sections. Consecutive sections alternate between page white, warm paper, ink and terracotta.
+**The Background Change Rule.** On the home page, a change of background separates sections; no hairline is drawn between sections. Consecutive sections alternate between page white, plaster, ink and terracotta.
 
 **The One Column Rule.** If a section's right edge does not line up with the header's CTA, it is misaligned.
 
 ## Elevation & Depth
 
-The system is flat. Depth comes from tonal layering: white cards on warm paper, a dark ink band for testimonials, a terracotta band for the final call to action. Shadows are short, warm (tinted with ink or terracotta, never neutral gray) and mostly appear in response to interaction.
+The system is flat. Depth comes from tonal layering: white cards on plaster, a dark ink band for testimonials, a terracotta band for the final call to action. Shadows are short, warm (tinted with ink or terracotta, never neutral gray) and mostly appear in response to interaction.
 
 ### Shadow Vocabulary
 - **shadow-sm** (`0 1px 2px ink 7%, 0 4px 14px ink 5%`): quiet lift for small floating elements and outline buttons on hover.
@@ -225,23 +225,23 @@ The system is flat. Depth comes from tonal layering: white cards on warm paper, 
 
 ## Shapes
 
-Three radii, no more: 8px for controls (inputs, focus rings, small chips), 14px for every surface (cards, buttons, panels, FAQ items, images), and full rounding for avatars, badges and carousel dots. 12px and 16px are deliberately absent. Borders are 1px hairlines in Filet rosé; the portrait in the hero is a circle with a 4px white rim. Photographs and illustrations keep the 14px radius and an inner 1px outline (`.content-image`) so pale screenshots don't bleed into white.
+Three radii, no more: 8px for controls (inputs, focus rings, small chips), 14px for every surface (cards, buttons, panels, FAQ items, images), and full rounding for avatars, badges and carousel dots. 12px and 16px are deliberately absent. Borders are 1px hairlines in Filet gris; the portrait in the hero is a circle with a 4px white rim. Photographs and illustrations keep the 14px radius and an inner 1px outline (`.content-image`) so pale screenshots don't bleed into white.
 
 ## Components
 
 ### Buttons
 Firm, warm and singular: one terracotta button per view states the next step.
 - **Primary** (`.btn-primary-solid`): Terre cuite de remplissage fill, white 600-weight text, 14px radius, 16px 32px padding (8px 16px in the header). Hover: fill turns Terre cuite encre and lifts 2px; active: scale 0.96; focus: 2px outline in Terre cuite encre, offset 3px.
-- **Header CTA, quiet state:** when another diagnostic button is on screen, the header button stays in place but becomes an outline (transparent fill, ink text, inset 1px ring at ink 28%); hover fills with warm paper and rings in Terre cuite profonde.
-- **Outline** (`.btn-outline-terracotta`): transparent fill, 1px Filet rosé border, ink text; hover fills Papier profond with shadow-sm.
+- **Header CTA, quiet state:** when another diagnostic button is on screen, the header button stays in place but becomes an outline (transparent fill, ink text, inset 1px ring at ink 28%); hover fills with plaster and rings in Terre cuite profonde.
+- **Outline** (`.btn-outline-terracotta`): transparent fill, 1px Filet gris border, ink text; hover fills Plâtre profond with shadow-sm.
 - **On band:** white fill and Terre cuite profonde text, used only on the terracotta call-to-action band.
 
 ### Text links
 Links carry the action as often as buttons do: ink or Terre cuite profonde text, underline at 4px offset tinted terracotta at 40%, solid on hover. Directional links end with a Lucide arrow (→ to navigate, ↗ for a new tab, ↓ for an in-page anchor). Every link and control keeps a 44px minimum hit area.
 
 ### Cards
-- **Work card** (home portfolio): white, 14px radius, ring shadow, screenshot on top (16:10, object-top) over a warm-paper well, then name (Title), place and year in taupe, description, and links. An optional metric (serif numeral, tabular figures) sits above a hairline.
-- **Offer card:** white, 14px radius, Filet rosé border, 40px padding from 640px; name, serif price with a sans "/mois", an italic serif audience line, then a list with circle-check icons in Terre cuite profonde.
+- **Work card** (home portfolio): white, 14px radius, ring shadow, screenshot on top (16:10, object-top) over a plaster well, then name (Title), place and year in taupe, description, and links. An optional metric (serif numeral, tabular figures) sits above a hairline.
+- **Offer card:** white, 14px radius, Filet gris border, 40px padding from 640px; name, serif price with a sans "/mois", an italic serif audience line, then a list with circle-check icons in Terre cuite profonde.
 
 ### Inputs
 White fields, 8px radius, 1px Bord de champ border, 12px 16px padding, taupe placeholder at 70%. Focus: border vanishes behind a 2px terracotta ring with 2px offset. Labels sit above in 14px sans, medium weight.
@@ -262,7 +262,7 @@ On the ink band, one featured review set as a large serif quote (max 34ch), sign
 
 ### Do:
 - **Do** align every section on the 75rem `.shell-layout` column and constrain text with `max-width` in ch.
-- **Do** separate home sections by alternating page white (#ffffff), warm paper (#faf7f3), ink (#1f1b18) and terracotta (#79301b) backgrounds.
+- **Do** separate home sections by alternating page white (#ffffff), plaster (#f4f4f2), ink (#1f1b18) and terracotta (#79301b) backgrounds.
 - **Do** use `.type-section-title` and `.type-section-lead` for every section header on the home page.
 - **Do** set button fills in #b35c44 and terracotta text in #79301b.
 - **Do** keep radii to 8px (controls), 14px (surfaces) and full (avatars, badges).
@@ -272,6 +272,7 @@ On the ink band, one featured review set as a large serif quote (max 34ch), sign
 ### Don't:
 - **Don't** put an eyebrow or kicker label above a heading; put metadata after the name, in taupe sentence case.
 - **Don't** draw hairlines between sections that already change background.
+- **Don't** bring back cream, beige or pink-tinted surfaces and hairlines: with the serif and the terracotta, they read as the generic AI-generated look.
 - **Don't** introduce a second accent color, gradients, or gradient text.
 - **Don't** give cards or panels a shadow at rest; reserve shadows for floating elements and hover.
 - **Don't** set buttons, labels or form text in the serif.

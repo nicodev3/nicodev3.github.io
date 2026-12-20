@@ -32,19 +32,22 @@
     --color-whatsapp-hover: #065f55;
     --color-neutral-0: #ffffff;
     /* Neutres chauds (blanc cassé, gris taupe) accordés à la terracotta. */
-    --color-neutral-50: #faf7f3;
+    --color-neutral-50: #f4f4f2;
     --color-neutral-600: #5b534d;
     --color-neutral-900: #1f1b18;
     /* Variables sémantiques (alias) */
     --color-on-primary: var(--color-neutral-0);
-    /* Page blanche ; le papier chaud reste sur --color-surface (cartes, encarts, bandeaux). */
+    /*
+     * Page blanche ; --color-surface est un plâtre presque neutre (cartes, encarts, sections alternées).
+     * Pas de crème ni de filet rosé : la chaleur vient de l'encre brune et de la terre cuite seules.
+     */
     --color-background: var(--color-neutral-0);
     --color-surface: var(--color-neutral-50);
     --color-foreground: var(--color-neutral-900);
     --color-on-foreground: var(--color-neutral-50);
     --color-muted: var(--color-neutral-600);
-    --color-surface-alt: #f2ece5;
-    --color-border: #dbc1ba;
+    --color-surface-alt: #eaeae7;
+    --color-border: #d9d7d3;
     /* Liens textuels = terracotta (charte), pas de bleu hors-marque */
     --color-link: var(--color-primary-700);
     --color-link-hover: var(--color-primary-900);
