@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 import { fileURLToPath } from 'node:url';
 import { dirname, relative, resolve } from 'node:path';
 import accessibleTables from '../integrations/accessible-tables.mjs';
+import frenchHeadingTypography from '../integrations/french-heading-typography.mjs';
 
 type BlogMarkdownProcessor = Awaited<ReturnType<typeof createSatteriMarkdownProcessor>>;
 
@@ -11,7 +12,7 @@ let processorPromise: Promise<BlogMarkdownProcessor> | null = null;
 
 function getBlogMarkdownProcessor(): Promise<BlogMarkdownProcessor> {
   processorPromise ??= createSatteriMarkdownProcessor({
-    hastPlugins: [accessibleTables],
+    hastPlugins: [accessibleTables, frenchHeadingTypography],
   });
   return processorPromise;
 }

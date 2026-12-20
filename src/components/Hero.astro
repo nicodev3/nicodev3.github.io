@@ -60,6 +60,9 @@ const subtitleClass = variant === 'full'
 	? `text-pretty text-xl md:text-2xl max-w-3xl mx-auto text-muted tracking-wide ${usesHeaderCard ? 'mb-5' : 'mb-8'}`
 	: `text-pretty text-xl text-muted max-w-3xl mx-auto tracking-wide ${usesHeaderCard ? 'mb-5' : ''}`;
 
+/** Typographie française : espace insécable avant « : » et fine insécable avant « ; ! ? ». */
+const displayTitle = title.replace(/ :/g, '\u00a0:').replace(/ ([;!?])/g, '\u202f$1');
+
 const maxWidthClass = { '4xl': 'max-w-4xl', '6xl': 'max-w-6xl', '7xl': 'max-w-7xl' }[maxWidth];
 ---
 
@@ -153,7 +156,7 @@ const maxWidthClass = { '4xl': 'max-w-4xl', '6xl': 'max-w-6xl', '7xl': 'max-w-7x
 			)}
 			<slot name="before" />
 			<h1 class={titleClass}>
-				{title}
+				{displayTitle}
 			</h1>
 			<div class="flex justify-center mb-6">
 				<div class="h-1 w-16 rounded-full bg-primary" aria-hidden="true" />

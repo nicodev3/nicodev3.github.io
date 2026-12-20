@@ -1,9 +1,9 @@
 ---
 title: "Ouvrir un cabinet de psychologue : s’installer en libéral"
-seoTitle: "Ouvrir un cabinet de psychologue : s’installer en libéral"
-description: "S’installer en libéral comme psychologue : par où commencer, dans quel ordre enchaîner les démarches, le statut, le local et la visibilité, sans se disperser."
+seoTitle: "Guide d’installation en libéral : ouvrir son cabinet de psychologue"
+description: "Guide d’installation en libéral pour psychologue : dans quel ordre ouvrir son cabinet (projet, RPPS, INPI, statut, local, visibilité), étape par étape."
 pubDate: "2026-04-11"
-updatedDate: "2026-09-10"
+updatedDate: "2026-12-20"
 author: "Nicolas Devaux"
 image: "../../assets/images/blog/psychologue-liberal-installation.webp"
 tags: ["site web cabinet", "référencement local cabinet", "installation en libéral"]
@@ -36,15 +36,22 @@ faq:
 
 *Temps de lecture : environ 16 minutes, plus des articles détaillés sur chaque étape*
 
-Ce guide n’est **pas un document officiel**. Il ne constitue ni un avis juridique, ni un conseil comptable ou fiscal. C’est une carte pour te repérer. Les règles évoluent : seules les sources officielles et, si besoin, l’avis d’un professionnel du chiffre ou du droit font foi.
-
 ## S’installer en libéral comme psychologue : par où commencer
 
 S’installer en libéral, ce n’est pas seulement trouver un local. C’est aligner cadre clinique, formalités et organisation. Derrière « s’installer en libéral » ou « ouvrir un cabinet », la question est souvent la même : par quoi commencer, sans tout faire en même temps ?
 
-Quand je me suis installé il y a plus de 15 ans, j’ai découvert tout ce que mon employeur gérait à ma place : patients, agenda, cotisations, trésorerie. Ce texte reprend ce parcours dans un ordre qui évite de te disperser. Le détail de chaque étape est dans les articles liés.
+Pour ouvrir ton cabinet, avance dans cet ordre :
 
-En pratique, on enchaîne plutôt ainsi : clarifier le projet, sécuriser le titre (ARS / RPPS), déclarer l’activité, choisir statut et fiscalité, puis le lieu et la visibilité. Ce n’est pas une course.
+1. clarifier ton projet clinique : public, cadre, rythme, seuil de viabilité ;
+2. sécuriser ton titre et ton enregistrement RPPS auprès de l’ARS ;
+3. déclarer l’activité sur le guichet unique de l’INPI ;
+4. choisir ton statut et ton régime fiscal ;
+5. préparer ton lieu d’exercice : cabinet, sous-location ou visio ;
+6. te rendre visible, puis accueillir tes premiers patients.
+
+Ce n’est pas une course. Quand je me suis installé il y a plus de 15 ans, j’ai découvert tout ce que mon employeur gérait à ma place : patients, agenda, cotisations, trésorerie. Ce guide reprend ce parcours dans un ordre qui évite de te disperser. Le détail de chaque étape est dans les articles liés.
+
+Ce guide n’est **pas un document officiel**. Il ne constitue ni un avis juridique, ni un conseil comptable ou fiscal. C’est une carte pour te repérer. Les règles évoluent : seules les sources officielles et, si besoin, l’avis d’un professionnel du chiffre ou du droit font foi.
 
 ![Checklist des démarches pour ouvrir un cabinet de psychologue](../../assets/images/guides/frise-checklist-demarches-installation.svg)
 

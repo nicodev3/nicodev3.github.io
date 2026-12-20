@@ -20,8 +20,9 @@ export interface BlogInlineCtaConfig {
  * compris le problème et avant la partie décisionnelle ou opérationnelle.
  */
 export const BLOG_INLINE_CTAS: Record<string, BlogInlineCtaConfig> = {
+  // Lu surtout sur mobile, depuis Facebook : l’encart vient juste après l’introduction.
   'avis-google-e-reputation-psychologue': {
-    beforeHeading: 'Présenter son activité sans solliciter de témoignages',
+    beforeHeading: 'Un cadre de réflexion, sans règle spécifique aux avis Google',
     variant: 'visibility',
   },
   'combien-coute-site-internet-2026': {
@@ -120,9 +121,10 @@ export const BLOG_INLINE_CTAS: Record<string, BlogInlineCtaConfig> = {
     beforeHeading: 'Par où commencer',
     variant: 'site',
   },
+  // L’offre de création est déjà en tête d’article : ici, le diagnostic, tôt dans la lecture.
   'installer-liberal-psychologue-par-ou-commencer': {
-    beforeHeading: 'Dans quel ordre avancer',
-    variant: 'creation',
+    beforeHeading: 'Clarifier ton projet avant les démarches',
+    variant: 'visibility',
   },
   'guide-complet-visibilite-en-ligne-psychologues': {
     beforeHeading: 'Par où commencer selon votre situation',
