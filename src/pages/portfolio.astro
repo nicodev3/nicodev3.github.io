@@ -11,6 +11,7 @@ import {
   type PortfolioProject,
 } from "../data/portfolio-projects";
 import { GOOGLE_REVIEWS_URL, googleTestimonialFor } from "../data/testimonials";
+import { portfolioAnchorId } from "../data/portfolio-projects";
 
 const baseUrl = Astro.site ?? Astro.url.origin;
 
@@ -40,8 +41,10 @@ const projects = portfolioProjects.map((p) => ({
   ...p,
   professionLabel: professionLabels[p.profession],
   archiveTier: archiveTier(p),
+  /** Ancre visée depuis les cartes de l’accueil. */
+  anchorId: portfolioAnchorId(p.title),
   /** Avis Google laissé par ce ou cette collègue, cité tel quel sous son site. */
-  review: googleTestimonialFor(p.title),
+  review: googleTestimonialFor(p.title) ?? (p.googleReviewer ? googleTestimonialFor(p.googleReviewer) : undefined),
 }));
 
 const conceptionYears = portfolioProjects.map((p) => p.year);
@@ -99,7 +102,8 @@ const portfolioHeroSubtitle =
         {
           projects.map((project) => (
             <article
-              class="portfolio-ref-card group flex flex-col overflow-hidden bg-white"
+              id={project.anchorId}
+              class="portfolio-ref-card group flex scroll-mt-28 flex-col overflow-hidden bg-white"
               data-portfolio-item
               data-portfolio-archive={project.archiveTier ? "true" : "false"}
               hidden={project.archiveTier}

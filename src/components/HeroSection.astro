@@ -52,7 +52,7 @@ const showcase =
 							Demander un diagnostic gratuit
 						</a>
 						<p id="hero-diagnostic-detail" class="hero-home__cta-detail text-sm text-muted">
-							4&nbsp;questions en ligne&nbsp;· retour sous 48&nbsp;h&nbsp;· sans&nbsp;engagement
+							4&nbsp;questions, puis sous 48&nbsp;h trois recommandations pour votre site, votre fiche Google et vos profils. Gratuit, sans&nbsp;engagement.
 						</p>
 					</div>
 					<a
@@ -138,7 +138,7 @@ const showcase =
 		overflow: hidden;
 	}
 
-	/* Mobile : identité (portrait + nom) en tête, puis texte aligné à gauche. */
+	/* Mobile : texte puis identité (portrait + nom), alignés à gauche. */
 	.hero-home__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -238,8 +238,10 @@ const showcase =
 		max-width: 100%;
 	}
 
+	/* Ce que le diagnostic apporte, sous le bouton : sur la largeur du bouton, pas plus. */
 	.hero-home__cta-detail {
-		line-height: 1.4;
+		max-width: 22rem;
+		line-height: 1.45;
 	}
 
 	.hero-home__actions a {
@@ -252,11 +254,10 @@ const showcase =
 	}
 
 	/*
-	 * Mobile : identité compacte en tête (le portfolio suit directement le hero).
+	 * Mobile : le titre d’abord, l’identité compacte sous les boutons.
 	 * Desktop : la capture droite d'un site client, et le portrait posé sur son angle.
 	 */
 	.hero-home__visual {
-		order: -1;
 		display: flex;
 		align-items: center;
 		gap: 1rem;
@@ -342,9 +343,10 @@ const showcase =
 		overflow: hidden;
 		border-radius: 9999px;
 		background: var(--color-surface);
+		/* Ombre teintée de l’encre brune, pas de noir pur. */
 		box-shadow:
-			0 1px 2px oklch(0 0 0 / 0.04),
-			0 8px 20px oklch(0 0 0 / 0.08);
+			0 1px 2px color-mix(in srgb, var(--color-foreground) 6%, transparent),
+			0 8px 20px color-mix(in srgb, var(--color-foreground) 10%, transparent);
 	}
 
 	@media (min-width: 768px) {

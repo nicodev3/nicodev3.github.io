@@ -54,6 +54,8 @@ export type PortfolioProject = {
 	description?: string;
 	/** Étude de cas détaillée publiée sur Nicodev. */
 	caseStudySlug?: string;
+	/** Nom affiché sur l’avis Google quand il diffère du titre (nom d’usage, nom de naissance…). */
+	googleReviewer?: string;
 };
 
 /**
@@ -122,6 +124,7 @@ export const portfolioProjects: PortfolioProject[] = [
 	},
 	{
 		title: 'Stéphanie Moyniez',
+		googleReviewer: 'Stéphanie Franquelin',
 		image: stephanieMoyniezImage,
 		url: 'https://stephanie-moyniez-psychologue.fr/',
 		location: 'Longuenesse',
@@ -331,7 +334,16 @@ export const portfolioProjects: PortfolioProject[] = [
 
 /** Les N réalisations les plus récentes (ordre du tableau portfolio). */
 /** Réalisation montrée dans le hero de l’accueil : un site de psychologue, pour tenir la promesse du titre. */
-export const HOME_HERO_SHOWCASE_TITLE = 'Marina Martin';
+export const HOME_HERO_SHOWCASE_TITLE = 'Marie Mayaux';
+
+/** Ancre de la carte d’un projet sur /portfolio/ (« Séverine Reisser » → « site-severine-reisser »). */
+export const portfolioAnchorId = (title: string): string =>
+	`site-${title
+		.normalize('NFD')
+		.replace(/\p{M}/gu, '')
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '')}`;
 
 export const getRecentPortfolioProjects = (count = 3): PortfolioProject[] =>
 	portfolioProjects.slice(0, count);

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/astro';
 import {
 	HOME_HERO_SHOWCASE_TITLE,
+	portfolioAnchorId,
 	portfolioProjects,
 	type PortfolioProject,
 } from '../data/portfolio-projects';
@@ -23,6 +24,7 @@ const toCard = (project: PortfolioProject) => {
 		? caseStudies.find((entry) => entry.slug === project.caseStudySlug)
 		: undefined;
 	const visits = study?.metrics.find((metric) => metric.label === 'visites reçues depuis Google');
+	const impressions = study?.metrics.find((metric) => metric.label === 'affichages dans Google');
 	return {
 		title: project.title,
 		// Lieu et année : une information propre à chaque projet (le métier est déjà dans le titre de section).
@@ -33,9 +35,12 @@ const toCard = (project: PortfolioProject) => {
 		image: project.image,
 		imageAlt: project.imageAlt ?? `Page d’accueil du site de ${project.title}`,
 		siteHref: project.url,
+		/** Page interne de la réalisation : l’étude de cas, sinon sa fiche sur /portfolio/. */
+		innerHref: study ? `/etudes-de-cas/${study.slug}/` : `/portfolio/#${portfolioAnchorId(project.title)}`,
 		study: study && {
 			href: `/etudes-de-cas/${study.slug}/`,
 			metric: visits,
+			impressions,
 			period: study.dataPeriod,
 		},
 	};
@@ -77,12 +82,10 @@ const projectsForHome = HOME_PROJECT_TITLES.flatMap((title) => {
 				aria-label="Réalisations"
 			>
 				{
-					projectsForHome.map(({ title, meta, description, image, imageAlt, siteHref, study }) => (
+					projectsForHome.map(({ title, meta, description, image, imageAlt, siteHref, innerHref, study }) => (
 						<article class="home-work-card group flex h-full w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white sm:w-[70%] md:w-[44%] lg:w-auto lg:shrink">
 							<a
-								href={study?.href ?? siteHref}
-								target={study ? undefined : '_blank'}
-								rel={study ? undefined : 'noopener noreferrer'}
+								href={innerHref}
 								class="block overflow-hidden border-b border-foreground/8 bg-surface"
 								aria-hidden="true"
 								tabindex="-1"
@@ -105,27 +108,25 @@ const projectsForHome = HOME_PROJECT_TITLES.flatMap((title) => {
 									<p class="mt-4 border-t border-border pt-4">
 										<span class="block font-heading text-3xl font-semibold tabular-nums leading-none text-foreground">{study.metric.value}</span>
 										<span class="mt-1.5 block text-sm leading-snug text-foreground">{study.metric.label}</span>
-										<span class="mt-0.5 block text-xs text-muted">{study.period} · données Google</span>
+										<span class="mt-0.5 block text-xs text-muted">
+											{study.period}{study.impressions && <>, pour {study.impressions.value}&nbsp;affichages</>} · données Google
+										</span>
 									</p>
 								)}
 								<div class="mt-auto flex flex-wrap items-center gap-x-5 pt-3">
-									{study && (
-										<a
-											href={study.href}
-											class="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
-										>
-											Lire l’étude de cas
-											<ArrowRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
-										</a>
-									)}
+									<a
+										href={innerHref}
+										class="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
+									>
+										{study ? 'Lire l’étude de cas' : 'Voir la réalisation'}
+										<span class="sr-only"> : {title}</span>
+										<ArrowRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
+									</a>
 									<a
 										href={siteHref}
 										target="_blank"
 										rel="noopener noreferrer"
-										class:list={[
-											'inline-flex min-h-11 items-center gap-1.5 underline underline-offset-4 transition-colors hover:text-primary',
-											study ? 'text-sm text-muted decoration-border' : 'font-semibold text-foreground decoration-primary/40',
-										]}
+										class="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted underline decoration-border underline-offset-4 transition-colors hover:text-primary"
 									>
 										Visiter le site<span class="sr-only"> de {title} (nouvel onglet)</span>
 										<ArrowUpRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />

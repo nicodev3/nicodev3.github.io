@@ -156,7 +156,7 @@ A low-key palette: white page and near-neutral plaster surfaces, a warm near-bla
 
 ### Neutral
 - **Page blanche** (#ffffff): the default page background and the surface of cards, inputs and FAQ items.
-- **Plâtre** (#f4f4f2): alternating section background (portfolio, checks, offers, FAQ) and quiet panels such as the diagnostic form preview.
+- **Plâtre** (#f4f4f2): alternating section background (portfolio, checks, offers) and quiet panels.
 - **Plâtre profond** (#eaeae7): the footer and hover fill of outline buttons.
 - **Encre** (#1f1b18): all primary text, and the background of the testimonials band.
 - **Taupe** (#5b534d): secondary text, leads, captions, metadata.
@@ -187,8 +187,11 @@ The serif is the letter's handwriting: headings, prices, quotes, the audience li
 - **Lead** (400, fluid 16 to 19px, line-height 1.6, max 60ch, taupe): the paragraph under a section title (`.type-section-lead`).
 - **Body** (400, 16px, line-height 1.625, 60 to 68ch): running text, card descriptions, FAQ answers.
 - **Label** (600, 12px, tracking 0.06 to 0.08em, uppercase): footer column headings and small metadata only (`.type-label-mono`, `.type-eyebrow`); never above a heading.
+- **Numerals** (serif 600, lining tabular figures, terracotta or ink): the display figures that sit outside the text scale on purpose. Process step numbers (44px, 64px from 768px, 72px from 1024px, line-height 0.9, Terre cuite profonde), the case-study metric on work cards (30px, ink), the Ψ mark on the call-to-action band (40px) and the numbered markers of an annotated capture (15px in a 28px Terre cuite d'atelier disc, white). They count or mark; they never carry a sentence.
 
 ### Named Rules
+
+**The Numeral Exception.** The fixed display sizes above are the only type outside the fluid scale; a new figure joins this list or uses a scale step.
 
 **The Two Voices Rule.** Serif speaks (titles, quotes, prices), sans informs (body, labels, controls). A button, a form label or a caption is never set in the serif.
 
@@ -254,6 +257,9 @@ White items with a 14px radius and hairline border; the open item's summary take
 
 ### Signature: the call-to-action band
 A full-bleed Terre cuite profonde band closing the home page: the Ψ mark in Rose de terre cuite, a centered headline, the lead in white, one white button and a short note on format and delay.
+
+### Signature: the annotated capture
+A real client page, cropped to the area that proves the point, with the proof circled: a 2px Terre cuite d'atelier outline (4px radius) around each zone and a numbered disc on its corner, repeated in front of the matching item of the list beside it. Used for "Ce que je vérifie" instead of an illustration; the alt text says what the page shows.
 
 ### Signature: the testimonials letter
 On the ink band, one featured review set as a large serif quote (max 34ch), signed with name, profession and a link to the reviewer's own site; two supporting reviews follow in sans, under a translucent hairline.

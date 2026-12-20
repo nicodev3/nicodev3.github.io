@@ -45,11 +45,11 @@ const serenityFeatures = [
 const serenityHomeFeatures = [
 	'Création ou refonte du site, textes clarifiés avec vous, mentions légales et base RGPD',
 	'Hébergement, nom de domaine, fiche Google et référencement Google optimisé inclus',
-	'Modifications de contenu à volonté',
+	'Modifications à volonté : vous me les demandez, ou vous les faites dans l’interface d’administration',
 ];
 
 const visibilityHomeFeatures = [
-	'Tout Sérénité, et vous corrigez un texte en cliquant dessus, sans interface d’administration',
+	'Tout Sérénité, et vous corrigez un texte directement sur la page, en cliquant dessus',
 	'Vos demandes traitées en priorité, et une aide pour rédiger vos textes',
 	'Un suivi plus poussé de votre visibilité dans Google et dans les réponses des assistants IA, et chaque année, je revois le design et la technique du site',
 ];
@@ -92,7 +92,7 @@ const visibilityFeatures = [
 				{
 					isHome ? (
 						<>
-							29&nbsp;€ ou 49&nbsp;€ par mois, soit 348&nbsp;€ ou 588&nbsp;€ par an, sans facture de construction.{' '}
+							29&nbsp;€ ou 49&nbsp;€ par mois, soit 348&nbsp;€ ou 588&nbsp;€ par an, sans facture de construction, et rien n’est facturé avant la mise en ligne.{' '}
 							<strong class="font-semibold text-foreground">Sans engagement de durée</strong>&nbsp;: vous pouvez résilier à
 							tout moment, avec effet à la fin du mois déjà payé, et le site et le nom de domaine vous sont remis.
 						</>
@@ -145,7 +145,7 @@ const visibilityFeatures = [
 				setupPrice={isHome ? undefined : SETUP_FEE_AMOUNT}
 				setupLabel={SETUP_FEE_LABEL}
 				description={isHome ? undefined : 'Pour créer ou refaire le site de votre cabinet, y placer votre bouton de rendez-vous (Doctolib, Perfactive ou autre) et déléguer la technique.'}
-				audience={isHome ? 'Si vous voulez un site juste et stable, que vous modifiez rarement.' : undefined}
+				audience={isHome ? 'Pour un site juste et tenu à jour, sans vous occuper de la technique.' : undefined}
 				anchorId="offre-serenite"
 				summary={isHome ? undefined : 'Site + hébergement + suivi technique + fiche Google'}
 				features={isHome ? serenityHomeFeatures : serenityFeatures}
@@ -163,7 +163,7 @@ const visibilityFeatures = [
 				setupPrice={isHome ? undefined : SETUP_FEE_AMOUNT}
 				setupLabel={SETUP_FEE_LABEL}
 				description={isHome ? undefined : 'Pour faire évoluer votre site avec davantage de soutien : modifications plus fréquentes, aide à la rédaction et travail approfondi sur votre visibilité dans Google et les réponses des assistants IA.'}
-				audience={isHome ? 'Si vous comptez publier, modifier souvent ou travailler votre visibilité.' : undefined}
+				audience={isHome ? 'Pour aller plus loin : écrire avec de l’aide, publier, travailler votre visibilité.' : undefined}
 				anchorId="offre-visibilite"
 				summary={isHome ? undefined : 'Édition sur la page + support prioritaire + aide à la rédaction'}
 				features={isHome ? visibilityHomeFeatures : visibilityFeatures}
@@ -204,7 +204,7 @@ const visibilityFeatures = [
 								class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
 								data-umami-event="lead_click_tarifs_from_home_offers"
 							>
-								Comparer les offres en détail
+								Tout le détail des tarifs
 								<ArrowRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
 							</a>
 						</div>
@@ -220,7 +220,7 @@ const visibilityFeatures = [
 							>
 								Demander un diagnostic gratuit
 							</a>
-							<p class="text-sm text-muted">4&nbsp;questions en ligne&nbsp;· retour sous 48&nbsp;h&nbsp;· sans&nbsp;engagement</p>
+							<p class="max-w-[22rem] text-sm leading-snug text-muted">4&nbsp;questions, puis sous 48&nbsp;h trois recommandations pour votre site, votre fiche Google et vos profils. Gratuit, sans&nbsp;engagement.</p>
 						</div>
 					</div>
 				</div>

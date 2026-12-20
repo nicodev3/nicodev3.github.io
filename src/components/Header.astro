@@ -219,7 +219,7 @@ function navLinkIsActive(href: string): boolean {
 				data-lead-source="header"
 				class="site-nav-cta-mobile btn-primary-solid min-h-11 shrink-0 touch-manipulation items-center justify-center rounded-xl px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
 			>
-				Diagnostic
+				Diagnostic<span class="site-nav-cta-mobile-more">&nbsp;gratuit</span>
 			</a>
 
 			<button
@@ -685,9 +685,14 @@ function navLinkIsActive(href: string): boolean {
 	.site-nav-desktop, .site-nav-cta, .site-nav-cta-long { display: none; }
 	/* Mobile : un accès court au diagnostic à côté du menu (le tiroir garde la version longue). */
 	.site-nav-cta-mobile { display: none; }
+	.site-nav-cta-mobile-more { display: none; }
 	/* En dessous (~368px), la place manque à côté de la signature : le tiroir garde l'accès. */
 	@container site-header (min-width: 23em) {
 		.site-nav-cta-mobile { display: inline-flex; }
+	}
+	/* « Diagnostic gratuit » dès que la place le permet : « Diagnostic » seul sonne clinique. */
+	@container site-header (min-width: 26em) {
+		.site-nav-cta-mobile-more { display: inline; }
 	}
 	@container site-header (min-width: 48em) {
 		.site-nav-desktop { display: flex; }

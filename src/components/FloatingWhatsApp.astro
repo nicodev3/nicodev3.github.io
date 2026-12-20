@@ -24,8 +24,8 @@ const waHref = WHATSAPP_HREF;
     bottom: max(1rem, env(safe-area-inset-bottom, 0px));
     right: max(1rem, env(safe-area-inset-right, 0px));
     box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.06),
-      0 8px 20px -6px rgba(15, 42, 42, 0.14);
+      0 1px 2px color-mix(in srgb, var(--color-foreground) 8%, transparent),
+      0 8px 20px -6px color-mix(in srgb, var(--color-foreground) 18%, transparent);
   }
 
   /* Rien ne flotte sur le premier écran : le bouton apparaît une fois l'introduction passée. */
@@ -36,8 +36,9 @@ const waHref = WHATSAPP_HREF;
     transform: translateY(0.75rem) scale(0.92);
   }
 
+  /* Pleine opacité : à 0,52 le vert ne tenait plus le contraste de l'icône blanche. */
   .whatsapp-fab[data-scrolled="true"] {
-    opacity: 0.52;
+    opacity: 1;
     transform: scale(0.94);
     pointer-events: auto;
   }
@@ -65,7 +66,7 @@ const waHref = WHATSAPP_HREF;
     }
 
     .whatsapp-fab[data-scrolled="true"] {
-      opacity: 0.75;
+      opacity: 1;
       transform: none;
     }
 

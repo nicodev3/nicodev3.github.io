@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight, Star } from '@lucide/astro';
-import { GOOGLE_ALL_FIVE_STARS, GOOGLE_REVIEWS_URL, googleTestimonials } from '../data/testimonials';
+import { GOOGLE_ALL_FIVE_STARS, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEWS_URL, googleTestimonials } from '../data/testimonials';
 
 /**
  * Trois avis Google, choisis pour ce qu’ils disent du travail avec un confrère :
@@ -40,6 +40,7 @@ const isHome = align === 'start';
 	id="temoignages"
 	class="testimonials section-y scroll-mt-28 bg-foreground text-on-foreground"
 	aria-labelledby="temoignages-heading"
+	data-suppress-whatsapp-when-visible
 >
 	<div class="shell-layout">
 		<div class:list={[!isHome && 'max-w-5xl', align === 'center' && 'mx-auto']}>
@@ -51,7 +52,7 @@ const isHome = align === 'start';
 						isHome ? 'type-section-title max-w-3xl' : 'text-balance font-heading text-2xl font-semibold sm:text-3xl',
 					]}
 				>
-					Ce qu’en disent les psychologues accompagnés
+					Ce qu’en disent les psychologues dont j’ai réalisé le site
 				</h2>
 				<p class="testimonials__source flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
 					{GOOGLE_ALL_FIVE_STARS && (
@@ -67,7 +68,7 @@ const isHome = align === 'start';
 						rel="noopener noreferrer"
 						class="testimonials__link inline-flex min-h-11 items-center gap-1 underline underline-offset-4"
 					>
-						{GOOGLE_ALL_FIVE_STARS ? 'Avis Google : tous à 5/5' : 'Lire les avis Google'}
+						{GOOGLE_ALL_FIVE_STARS ? `${GOOGLE_REVIEW_COUNT} avis Google, tous à 5/5` : 'Lire les avis Google'}
 						<span class="sr-only">(nouvel onglet)</span>
 						<ArrowUpRight class="h-4 w-4 shrink-0" stroke-width={1.75} aria-hidden="true" />
 					</a>

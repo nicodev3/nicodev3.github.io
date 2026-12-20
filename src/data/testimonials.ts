@@ -8,11 +8,14 @@ export const GOOGLE_REVIEWS_URL = 'https://g.page/r/CUpeZarxtINyEBM';
 export const GOOGLE_WRITE_REVIEW_URL = `${GOOGLE_REVIEWS_URL}/review`;
 
 /**
- * Tous les avis de la fiche Google sont à 5 étoiles (vérifié le 5 décembre 2026 : 12 avis, tous à 5/5).
+ * Tous les avis de la fiche Google sont à 5 étoiles (vérifié le 20 décembre 2026 : 13 avis, tous à 5/5).
  * Le site n’en reprend qu’une partie : ne pas déduire le nombre d’avis de googleTestimonials.
  * À repasser à false si un avis plus bas arrive.
  */
 export const GOOGLE_ALL_FIVE_STARS = true;
+
+/** Nombre d’avis de la fiche Google au dernier relevé (20 décembre 2026). À mettre à jour avec GOOGLE_ALL_FIVE_STARS. */
+export const GOOGLE_REVIEW_COUNT = 13;
 
 export const maltTestimonials = [
 	{
@@ -120,8 +123,9 @@ export const googleTestimonials: readonly GoogleTestimonial[] = [
 		websiteLabel: 'Psychologue à Andrézieux-Bouthéon',
 	},
 	/*
-	 * Avis repris de la fiche Google le 5 décembre 2026, texte tel que publié.
-	 * Le 12e avis (Carole Millot, 9 juin 2026) est une note 5/5 sans texte : rien à citer.
+	 * Avis repris de la fiche Google le 5 décembre 2026 (Lauren Just : le 20 décembre 2026), texte tel que publié.
+	 * L’avis de Carole Millot (9 juin 2026) est une note 5/5 sans texte : rien à citer.
+	 * Nicolas Théron et Marie Juncy n’ont pas de site dans le portfolio : leurs avis restent sans carte associée.
 	 * Sans métier connu, l’auteur n’a pas de « , Métier » : ne pas le mettre en avant
 	 * dans TestimonialsSection tant que ce n’est pas complété (roleOf y affiche « Psychologue » par défaut).
 	 */
@@ -162,9 +166,11 @@ export const googleTestimonials: readonly GoogleTestimonial[] = [
 	{
 		quote:
 			'Travail très professionnel et sérieux, Nicolas est très réactif et a à cœur de fournir un travail bien fait. Ne pas hésiter à passer par lui pour la création de votre site.',
-		author: 'Stéphanie Franquelin',
+		author: 'Stéphanie Franquelin, Psychologue',
 		short: 'Stéphanie Franquelin',
 		rating: 5,
+		websiteUrl: 'https://stephanie-moyniez-psychologue.fr/',
+		websiteLabel: 'Psychologue à Longuenesse',
 	},
 	{
 		quote:
@@ -172,6 +178,15 @@ export const googleTestimonials: readonly GoogleTestimonial[] = [
 		author: 'Marie Juncy, Psychologue',
 		short: 'Marie Juncy',
 		rating: 5,
+	},
+	{
+		quote:
+			'À l’heure de la triste déshumanisation avec le tout IA, je trouve très précieux de pouvoir œuvrer avec une personne comme Nicolas. Il a une forte expertise du travail des psychologues, des psychomotriciens et il connaît parfaitement son travail de Web Designer. C’est totalement différent d’un service uniquement tourné vers la communication. Son travail est précis, rigoureux, à l’écoute et avec un sens de l’adaptation. Nicolas prend soin de mon site mais il fait aussi en sorte que ma légitimité de thérapeute s’exprime le mieux du monde au travers de ce qui constitue « ma vitrine web ». Je recommande à 100%. Et merci Nicolas pour tes conseils!',
+		author: 'Lauren Just, Psychomotricienne',
+		short: 'Lauren Just',
+		rating: 5,
+		websiteUrl: 'https://lauren-just.fr/',
+		websiteLabel: 'Psychomotricienne, en visio',
 	},
 ];
 

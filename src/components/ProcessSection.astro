@@ -1,17 +1,14 @@
 ---
-import { ArrowRight, ArrowUpRight, ChevronDown } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import { Image } from 'astro:assets';
-import {
-	DIAGNOSTIC_PLACE_PLACEHOLDER,
-	DIAGNOSTIC_SITUATION_PLACEHOLDER,
-	DIAGNOSTIC_SITUATIONS,
-} from '../data/diagnostic';
+import { DIAGNOSTIC_SITUATIONS } from '../data/diagnostic';
 import { portfolioProjects } from '../data/portfolio-projects';
 
 export interface ProcessStep {
 	title: string;
 	description: string;
-	link?: { href: string; label: string };
+	/** `diagnostic` : lien suivi comme une entrée vers le diagnostic gratuit. */
+	link?: { href: string; label: string; diagnostic?: boolean };
 	/** Élément réel montré à côté de l’étape : un extrait du formulaire, ou un site mis en ligne. */
 	artefact?: 'diagnostic-form' | 'live-site';
 }
@@ -22,13 +19,14 @@ const steps: ProcessStep[] = [
 		title: 'Vous demandez un diagnostic gratuit',
 		description:
 			'Vous répondez en ligne à 4 questions. Sous 48 h, je vous dis ce qui me paraît utile pour votre cabinet, ou non. Si vous souhaitez aller plus loin, nous échangeons sur votre pratique et vos attentes.',
-		link: { href: '/diagnostic-gratuit/', label: 'Demander le diagnostic' },
+		link: { href: '/diagnostic-gratuit/', label: 'Demander le diagnostic', diagnostic: true },
 		artefact: 'diagnostic-form',
 	},
 	{
 		title: 'Vous me transmettez les informations essentielles',
 		description:
-			'Un questionnaire vous guide sur votre parcours, votre approche et vos modalités. Je structure les pages, reformule les textes et réalise le site.',
+			'Un questionnaire vous guide sur votre parcours, votre approche et vos modalités. Je structure les pages, reformule les textes et réalise le site, à partir d’un modèle que vous choisissez ou d’un design entièrement personnalisé, dans le même délai.',
+		link: { href: '/modeles/', label: 'Voir les modèles' },
 	},
 	{
 		title: 'Vous relisez, je mets en ligne',
@@ -39,7 +37,7 @@ const steps: ProcessStep[] = [
 ];
 
 /** Un site en ligne qui n’apparaît pas déjà plus haut sur l’accueil (hero, portfolio). */
-const liveSite = portfolioProjects.find((project) => project.title === 'Marie Mayaux');
+const liveSite = portfolioProjects.find((project) => project.title === 'Marina Martin');
 const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./, '') : '';
 ---
 
@@ -69,10 +67,10 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 								<a
 									href={step.link.href}
 									class="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
-									data-analytics-event="lead_click_diagnostic"
-									data-analytics-cta="diagnostic"
-									data-analytics-location="home_process"
-									data-lead-source="home-process"
+									data-analytics-event={step.link.diagnostic ? 'lead_click_diagnostic' : undefined}
+									data-analytics-cta={step.link.diagnostic ? 'diagnostic' : undefined}
+									data-analytics-location={step.link.diagnostic ? 'home_process' : undefined}
+									data-lead-source={step.link.diagnostic ? 'home-process' : undefined}
 								>
 									{step.link.label}
 									<ArrowRight class="h-4 w-4 shrink-0" stroke-width={1.75} aria-hidden="true" />
@@ -82,26 +80,23 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 
 						{step.artefact === 'diagnostic-form' && (
 							<figure class="process-row__artefact">
-								<div class="rounded-xl bg-surface p-5 sm:p-6">
-									<p class="text-sm font-semibold text-foreground">Votre situation *</p>
-									<div class="mt-2 overflow-hidden rounded-lg border border-border bg-white text-sm">
-										<p class="flex items-center justify-between gap-3 border-b border-border px-3 py-2.5 text-muted">
-											{DIAGNOSTIC_SITUATION_PLACEHOLDER}
-											<ChevronDown class="h-4 w-4 shrink-0" stroke-width={1.75} aria-hidden="true" />
+								{/* Les questions en texte, pas des champs imités : rien ici ne doit sembler cliquable. */}
+								<ul class="divide-y divide-border border-y border-border text-sm">
+									<li class="py-3">
+										<p class="font-semibold text-foreground">Votre situation</p>
+										<p class="mt-1 text-pretty leading-relaxed text-muted">
+											{DIAGNOSTIC_SITUATIONS.map(({ label }) => label).join('\u00a0· ')}
 										</p>
-										<ul class="divide-y divide-border text-foreground">
-											{DIAGNOSTIC_SITUATIONS.map(({ label }) => (
-												<li class="px-3 py-2.5">{label}</li>
-											))}
-										</ul>
-									</div>
-									<p class="mt-5 text-sm font-semibold text-foreground">Ville ou site web *</p>
-									<p class="mt-2 rounded-lg border border-border bg-white px-3 py-2.5 text-sm text-muted">
-										{DIAGNOSTIC_PLACE_PLACEHOLDER}
-									</p>
-								</div>
+									</li>
+									<li class="py-3">
+										<p class="font-semibold text-foreground">Votre ville ou votre site web</p>
+									</li>
+									<li class="py-3">
+										<p class="font-semibold text-foreground">Votre prénom et votre email</p>
+									</li>
+								</ul>
 								<figcaption class="mt-3 text-sm text-muted">
-									Les deux premières questions du formulaire, telles qu’elles s’affichent. Les deux autres&nbsp;: prénom et email.
+									Les questions du formulaire, et rien d’autre.
 								</figcaption>
 							</figure>
 						)}
@@ -133,7 +128,7 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 										href={liveSite.url}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="inline-flex items-center gap-1 font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
+										class="relative inline-flex items-center gap-1 font-medium text-foreground underline decoration-primary/40 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-primary"
 									>
 										Voir le site<span class="sr-only"> (nouvel onglet)</span>
 										<ArrowUpRight class="h-3.5 w-3.5" stroke-width={1.75} aria-hidden="true" />
@@ -145,10 +140,6 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 				))}
 			</ol>
 
-			<p class="mt-12 max-w-2xl text-pretty text-muted sm:text-lg md:mt-14">
-				Vous partez d’un modèle que vous choisissez ou d’un design entièrement personnalisé, dans le même délai.{' '}
-				<a href="/modeles/" class="font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary">Voir les modèles</a>
-			</p>
 		</div>
 	</div>
 </section>

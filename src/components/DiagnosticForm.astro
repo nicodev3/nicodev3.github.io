@@ -123,6 +123,14 @@ const startEvent = 'lead_start_diagnostic';
 			sourceParamInput.value = /^[a-z0-9_-]{1,80}$/i.test(source) ? source : '';
 		}
 
+		// Situation déjà choisie sur l'accueil (?situation=…) : la première question est pré-remplie.
+		const situationSelect = form.querySelector('select[name="visibilityStatus"]');
+		const urlSituation = new URLSearchParams(window.location.search).get('situation');
+		if (situationSelect instanceof HTMLSelectElement && urlSituation) {
+			const match = Array.from(situationSelect.options).some((option) => option.value === urlSituation);
+			if (match) situationSelect.value = urlSituation;
+		}
+
 		let started = false;
 		const trackStart = () => {
 			if (started) return;
