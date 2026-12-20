@@ -1,0 +1,135 @@
+---
+/**
+ * Logo texte « nicodev. » : la contraction de « nicolas devaux. ».
+ * Le « dev » du développeur est aussi le début du nom : l’animation déplie le mot
+ * en glissant « las » après « nico » et « aux » après « dev ».
+ *
+ * - Survol et focus clavier : le nom se déplie (appareils à pointeur fin seulement).
+ * - Ouverture : une fois par visite, sur l’accueil seulement (`introOnLoad`).
+ * - Réduction des animations : pas de dépliage à l’ouverture, survol sans transition.
+ *
+ * Performance : le mot entier est posé une fois pour toutes ; le logo réserve la largeur
+ * de « nicodev. » et le nom déplié déborde par-dessus. L’animation ne touche que
+ * transform et opacity : aucun recalcul de mise en page, aucun décalage (CLS) dans l’en-tête.
+ * Graisse 600, déjà préchargée pour les titres : pas de fichier de police en plus.
+ */
+export interface Props {
+	/** Déplie le nom au survol et au focus. */
+	interactive?: boolean;
+	/** Déplie le nom une fois par visite au chargement (accueil). */
+	introOnLoad?: boolean;
+	class?: string;
+}
+
+const { interactive = false, introOnLoad = false, class: className } = Astro.props;
+---
+
+<span
+	class:list={['brand-wordmark font-heading', interactive && 'brand-wordmark--interactive', className]}
+	data-brand-wordmark-intro={introOnLoad ? '' : undefined}
+	aria-hidden="true"
+><span>nico</span><span class="brand-wordmark__las">las&nbsp;</span><span class="brand-wordmark__dev">dev</span><span
+		class="brand-wordmark__aux">aux</span><span class="brand-wordmark__dot">.</span></span>
+
+<style is:global>
+	/*
+	 * Largeurs des ajouts en Source Serif 4 600, mesurées une fois (en em, elles suivent la taille).
+	 * « nico » 2,105 · « las  » 1,586 · « dev » 1,737 · « aux » 1,776 · « . » 0,307.
+	 */
+	.brand-wordmark {
+		--bw-las: 1.586em;
+		--bw-aux: 1.776em;
+		--bw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+		display: inline-flex;
+		align-items: baseline;
+		/* Largeur de « nicodev. » : le nom déplié déborde sans pousser l’en-tête. */
+		width: 4.15em;
+		overflow: visible;
+		white-space: nowrap;
+		font-weight: 600;
+		line-height: 1;
+		color: var(--color-foreground);
+	}
+
+	.brand-wordmark > span {
+		flex: none;
+		transition:
+			transform 520ms var(--bw-ease),
+			opacity 260ms ease-out;
+	}
+
+	.brand-wordmark__dot {
+		color: var(--color-accent-solid);
+	}
+
+	/* Replié : les ajouts sont transparents, « dev » et le point reculent par-dessus. */
+	.brand-wordmark__las,
+	.brand-wordmark__aux {
+		opacity: 0;
+	}
+
+	.brand-wordmark__dev,
+	.brand-wordmark__aux {
+		transform: translateX(calc(-1 * var(--bw-las)));
+	}
+
+	.brand-wordmark__dot {
+		transform: translateX(calc(-1 * (var(--bw-las) + var(--bw-aux))));
+	}
+
+	/* Déplié : tout revient à sa place, les ajouts apparaissent après le début du glissement. */
+	.brand-wordmark[data-open='true'] > span {
+		transform: none;
+		opacity: 1;
+		transition:
+			transform 520ms var(--bw-ease),
+			opacity 360ms ease-out 140ms;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		a:hover > .brand-wordmark--interactive > span,
+		a:focus-visible > .brand-wordmark--interactive > span {
+			transform: none;
+			opacity: 1;
+			transition:
+				transform 520ms var(--bw-ease),
+				opacity 360ms ease-out 140ms;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.brand-wordmark > span,
+		.brand-wordmark[data-open='true'] > span,
+		a:hover > .brand-wordmark--interactive > span,
+		a:focus-visible > .brand-wordmark--interactive > span {
+			transition: none !important;
+		}
+	}
+</style>
+
+<script>
+	/*
+	 * Intro de l’accueil : une fois par visite, sans mesure ni lecture de mise en page.
+	 * Rien ne s’exécute sur les pages sans data-brand-wordmark-intro.
+	 */
+	const INTRO_KEY = 'nicodevWordmarkIntroSeen';
+	const wordmark = document.querySelector<HTMLElement>('[data-brand-wordmark-intro]');
+
+	const alreadySeen = () => {
+		try {
+			if (sessionStorage.getItem(INTRO_KEY)) return true;
+			sessionStorage.setItem(INTRO_KEY, '1');
+		} catch {
+			/* Stockage indisponible : l’intro joue quand même. */
+		}
+		return false;
+	};
+
+	if (wordmark && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !alreadySeen()) {
+		window.setTimeout(() => {
+			wordmark.dataset.open = 'true';
+			window.setTimeout(() => delete wordmark.dataset.open, 2200);
+		}, 450);
+	}
+</script>

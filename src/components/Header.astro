@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import nicodevLogo from '../assets/images/nicodev-logo.png';
+import BrandWordmark from './BrandWordmark.astro';
 
 export interface NavLink {
 	href: string;
@@ -80,19 +79,11 @@ function navLinkIsActive(href: string): boolean {
 			<a
 				href="/"
 				data-site-wordmark
-				class="site-header__brand max-w-full transition-opacity hover:opacity-90"
+				class="site-header__brand max-w-full rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground"
 				aria-current={currentPath === '/' ? 'page' : undefined}
-				aria-label="nicodev., retour à l’accueil"
+				aria-label="nicodev, Nicolas Devaux, retour à l’accueil"
 			>
-				<Image
-					src={nicodevLogo}
-					alt="nicodev."
-					class="h-8 w-auto object-contain sm:h-10"
-					width={280}
-					height={80}
-					loading="eager"
-					decoding="async"
-				/>
+				<BrandWordmark interactive introOnLoad={currentPath === '/'} class="text-[1.375rem] sm:text-[1.75rem]" />
 			</a>
 
 			<div
@@ -256,16 +247,8 @@ function navLinkIsActive(href: string): boolean {
 		hidden
 	>
 		<div class="flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3">
-			<a href="/" class="site-header__brand shrink-0" data-mobile-nav-close-wordmark aria-label="nicodev., retour à l’accueil">
-				<Image
-					src={nicodevLogo}
-					alt="nicodev."
-					class="h-8 w-auto object-contain"
-					width={224}
-					height={64}
-					loading="eager"
-					decoding="async"
-				/>
+			<a href="/" class="site-header__brand shrink-0" data-mobile-nav-close-wordmark aria-label="nicodev, Nicolas Devaux, retour à l’accueil">
+				<BrandWordmark class="text-[1.375rem]" />
 			</a>
 			<button
 				type="button"
