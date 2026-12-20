@@ -29,18 +29,17 @@ const showcase =
 					<p class="hero-home__price flex items-start gap-2 text-foreground">
 						<BadgeCheck class="mt-0.5 h-5 w-5 shrink-0 text-primary-foreground" stroke-width={1.75} aria-hidden="true" />
 						<span>
-							<strong class="font-semibold">0&nbsp;€ de construction</strong>, puis <strong class="font-semibold">29&nbsp;€ ou 49&nbsp;€</strong> par mois{' '}
-							<a
+							<strong class="font-semibold">0&nbsp;€ de construction</strong>, puis <strong class="font-semibold">29&nbsp;€ ou 49&nbsp;€</strong> par mois<span class="hero-home__price-link">{' '}<span aria-hidden="true">·</span>{' '}<a
 								href="/tarifs/"
-								class="hero-home__price-link relative font-semibold after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
+								class="relative whitespace-nowrap font-semibold after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
 								data-umami-event="lead_click_tarifs_from_home_hero"
-							>· voir les tarifs</a>
+							>voir les tarifs</a></span>
 						</span>
 					</p>
 					<p class="text-sm text-foreground/85">
 						<a
 							href="#temoignages"
-							class="relative font-medium text-foreground underline decoration-primary/40 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] hover:text-primary"
+							class="relative font-medium text-foreground underline decoration-primary/40 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] hover:text-primary"
 							data-umami-event="lead_click_reviews_from_home_hero"
 						>{GOOGLE_ALL_FIVE_STARS ? 'Avis Google : tous à 5/5' : 'Lire les avis Google'}</a>
 					</p>
@@ -256,11 +255,22 @@ const showcase =
 		max-width: 100%;
 	}
 
+	/*
+	 * Prix et avis sont deux informations distinctes : un vrai intervalle entre elles.
+	 * Sur mobile, les deux lignes portent chacune un lien souligné : 16 px les séparent
+	 * et leurs zones de tap (8 px au-dessus et en dessous du texte) ne se chevauchent pas.
+	 */
 	.hero-home__meta {
 		display: flex;
 		flex-direction: column;
-		gap: 0.375rem;
+		gap: 1rem;
 		max-width: 36rem;
+	}
+
+	@media (min-width: 640px) {
+		.hero-home__meta {
+			gap: 0.75rem;
+		}
 	}
 
 	/*
