@@ -2,7 +2,6 @@
 import { ArrowRight, BadgeCheck } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import portraitImage from '../assets/images/nicodev.webp';
-import { GOOGLE_ALL_FIVE_STARS } from '../data/testimonials';
 import { HOME_HERO_SHOWCASE_TITLE, portfolioProjects } from '../data/portfolio-projects';
 
 /** Le travail à côté de la personne : un site de psychologue, cohérent avec le titre. */
@@ -21,7 +20,7 @@ const showcase =
 					</h1>
 					<p class="hero-home__lead text-pretty text-muted">
 						Pour les psychologues, psychothérapeutes et psychomotriciens en libéral&nbsp;: site, hébergement et suivi
-						technique compris. Vous validez les textes avant la mise en ligne.
+						technique compris, avec une optimisation pour les moteurs de recherche et les réponses des assistants&nbsp;IA.
 					</p>
 				</div>
 
@@ -35,13 +34,6 @@ const showcase =
 								data-umami-event="lead_click_tarifs_from_home_hero"
 							>voir les tarifs</a></span>
 						</span>
-					</p>
-					<p class="text-sm text-foreground/85">
-						<a
-							href="#temoignages"
-							class="relative font-medium text-foreground underline decoration-primary/40 underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] hover:text-primary"
-							data-umami-event="lead_click_reviews_from_home_hero"
-						>{GOOGLE_ALL_FIVE_STARS ? 'Avis Google : tous à 5/5' : 'Lire les avis Google'}</a>
 					</p>
 				</div>
 
@@ -60,7 +52,7 @@ const showcase =
 							Demander un diagnostic gratuit
 						</a>
 						<p id="hero-diagnostic-detail" class="hero-home__cta-detail text-sm text-muted">
-							4&nbsp;questions en ligne&nbsp;· retour sous 48&nbsp;h ouvrées&nbsp;· sans&nbsp;engagement
+							4&nbsp;questions en ligne&nbsp;· retour sous 48&nbsp;h&nbsp;· sans&nbsp;engagement
 						</p>
 					</div>
 					<a
@@ -255,22 +247,8 @@ const showcase =
 		max-width: 100%;
 	}
 
-	/*
-	 * Prix et avis sont deux informations distinctes : un vrai intervalle entre elles.
-	 * Sur mobile, les deux lignes portent chacune un lien souligné : 16 px les séparent
-	 * et leurs zones de tap (8 px au-dessus et en dessous du texte) ne se chevauchent pas.
-	 */
 	.hero-home__meta {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
 		max-width: 36rem;
-	}
-
-	@media (min-width: 640px) {
-		.hero-home__meta {
-			gap: 0.75rem;
-		}
 	}
 
 	/*

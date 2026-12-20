@@ -25,7 +25,7 @@ export const homeFaqItems: HomeFaqItem[] = [
 		id: 'faq-diagnostic',
 		question: 'Comment se passe le diagnostic gratuit ?',
 		answer:
-			'Vous répondez en ligne à 4 questions sur votre cabinet et votre présence actuelle. Je vous fais un retour sous 48 h ouvrées : clarté de vos informations essentielles, visibilité locale (site, fiche Google, profils en ligne) et trois recommandations adaptées à votre situation, avec ou sans site. C’est gratuit et sans engagement.',
+			'Vous répondez en ligne à 4 questions sur votre cabinet et votre présence actuelle. Je vous fais un retour sous 48 h : clarté de vos informations essentielles, visibilité locale (site, fiche Google, profils en ligne) et trois recommandations adaptées à votre situation, avec ou sans site. C’est gratuit et sans engagement.',
 	},
 	{
 		id: 'faq-psychologue',
