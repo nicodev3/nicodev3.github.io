@@ -1,0 +1,63 @@
+/*
+ * Accueil : rythme vertical et colonne commune. Importé seulement par src/pages/index.astro,
+ * donc sans effet sur les autres pages qui partagent ces sections (tarifs, FAQ, CTA…).
+ *
+ * Deux intervalles portent le rythme :
+ *   • --home-space-section : entre deux sections (fluide, 72 → 128 px) ;
+ *   • --home-space-head    : entre l’en-tête d’une section et son contenu (40 → 64 px).
+ * Les sections changent de fond (blanc, papier, sombre, terracotta) : ce changement les sépare,
+ * les filets entre sections sont donc retirés.
+ */
+:root {
+    --home-space-section: clamp(4.5rem, 2.75rem + 5.5vw, 8rem);
+    --home-space-head: clamp(2.5rem, 1.75rem + 2.5vw, 4rem);
+}
+
+main > section.section-y {
+    padding-block: var(--home-space-section);
+    border-block-width: 0;
+}
+
+/* Le hero suit directement l’en-tête fixe : moins d’air au-dessus, la respiration pleine en dessous. */
+main > section#site-hero {
+    padding-top: clamp(2.5rem, 0.75rem + 5vw, 5.5rem);
+}
+
+/*
+ * Cartes de réalisations : blanches sur le fond papier, un filet très fin et une ombre courte.
+ * L’ombre s’approfondit au survol, sans déplacement.
+ */
+.home-work-card {
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--color-foreground) 8%, transparent),
+        0 1px 2px color-mix(in srgb, var(--color-foreground) 5%, transparent);
+    transition: box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+    .home-work-card:hover {
+        box-shadow:
+            0 0 0 1px color-mix(in srgb, var(--color-foreground) 10%, transparent),
+            0 12px 32px color-mix(in srgb, var(--color-foreground) 9%, transparent);
+    }
+}
+
+/* Bouton principal : ombre courte au repos, elle ne s’ouvre qu’au survol. */
+main .btn-primary-solid {
+    box-shadow:
+        0 1px 2px color-mix(in srgb, var(--color-primary-900) 18%, transparent),
+        0 4px 12px color-mix(in srgb, var(--color-primary-900) 12%, transparent);
+}
+
+@media (hover: hover) {
+    main .btn-primary-solid:not(:disabled):not([aria-disabled="true"]):hover {
+        box-shadow:
+            0 2px 4px color-mix(in srgb, var(--color-primary-900) 18%, transparent),
+            0 10px 24px color-mix(in srgb, var(--color-primary-900) 16%, transparent);
+    }
+}
+
+/* Contenu d’une section, placé sous son en-tête. */
+.home-section-body {
+    margin-top: var(--home-space-head);
+}

@@ -79,11 +79,16 @@ const visibilityFeatures = [
 >
 	<span id="offres" class="absolute -mt-28" aria-hidden="true"></span>
 	<div class="shell-layout">
-		<header class:list={[isHome ? 'max-w-5xl' : 'shell-prose mx-auto text-center']}>
-			<h2 class="text-balance font-heading text-3xl font-semibold text-foreground sm:text-4xl">
+		<header class:list={[isHome ? 'max-w-3xl' : 'shell-prose mx-auto text-center']}>
+			<h2
+				class:list={[
+					'text-foreground',
+					isHome ? 'type-section-title' : 'text-balance font-heading text-3xl font-semibold sm:text-4xl',
+				]}
+			>
 				{isHome ? 'Deux formules, tout compris' : PRICING_HEADLINE}
 			</h2>
-			<p class:list={['mt-4 text-pretty text-base text-muted sm:text-lg', isHome && 'max-w-2xl']}>
+			<p class:list={['text-muted', isHome ? 'type-section-lead' : 'mt-4 text-pretty text-base sm:text-lg']}>
 				{
 					isHome ? (
 						<>
@@ -133,7 +138,7 @@ const visibilityFeatures = [
 			)
 		}
 
-		<div class:list={['mt-10 grid grid-cols-1 pt-0 md:grid-cols-2', isHome ? 'max-w-5xl gap-6 lg:gap-8' : 'mx-auto max-w-4xl gap-10 lg:gap-12']}>
+		<div class:list={['grid grid-cols-1 pt-0 md:grid-cols-2', isHome ? 'home-section-body gap-6 lg:gap-8' : 'mx-auto mt-10 max-w-4xl gap-10 lg:gap-12']}>
 			<OfferCard
 				name="Sérénité"
 				price={SERENITE_MONTHLY}
@@ -173,7 +178,7 @@ const visibilityFeatures = [
 
 		{
 			isHome && (
-				<div class="max-w-5xl">
+				<div>
 					<p class="mt-6 max-w-[65ch] text-pretty text-sm leading-relaxed text-muted">
 						Au régime réel ou en société, l’abonnement est une charge professionnelle déductible.{' '}
 						<a
@@ -186,7 +191,7 @@ const visibilityFeatures = [
 					</p>
 
 					<div
-						class="mt-10 flex flex-col gap-6 border-t border-border pt-8 md:flex-row md:items-center md:justify-between md:gap-10"
+						class="mt-12 flex flex-col gap-6 border-t border-border pt-10 md:mt-16 md:flex-row md:items-center md:justify-between md:gap-10"
 						data-suppress-whatsapp-when-visible
 					>
 						<div class="max-w-md">

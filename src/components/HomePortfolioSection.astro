@@ -47,14 +47,14 @@ const projectsForHome = HOME_PROJECT_TITLES.flatMap((title) => {
 });
 ---
 
-<section class="section-y border-b border-border" aria-labelledby="home-portfolio-heading">
+<section class="section-y bg-surface" aria-labelledby="home-portfolio-heading">
 	<div class="shell-layout">
 		<header class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-			<div class="max-w-2xl">
-				<h2 id="home-portfolio-heading" class="text-balance font-heading text-3xl font-semibold text-foreground sm:text-4xl">
+			<div class="max-w-3xl">
+				<h2 id="home-portfolio-heading" class="type-section-title text-foreground">
 					Quelques sites réalisés pour des psychologues et psychothérapeutes
 				</h2>
-				<p class="mt-4 text-pretty text-base leading-relaxed text-muted sm:text-lg">
+				<p class="type-section-lead text-muted">
 					Chaque site part de la pratique : l’approche, les personnes reçues, les modalités de consultation.
 				</p>
 			</div>
@@ -67,7 +67,7 @@ const projectsForHome = HOME_PROJECT_TITLES.flatMap((title) => {
 			</a>
 		</header>
 
-		<div class="relative mt-12 flex flex-col gap-4" data-home-portfolio-carousel>
+		<div class="home-section-body relative flex flex-col gap-4" data-home-portfolio-carousel>
 			<div
 				class="relative flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:snap-none lg:pb-0"
 				data-carousel-track
@@ -78,12 +78,12 @@ const projectsForHome = HOME_PROJECT_TITLES.flatMap((title) => {
 			>
 				{
 					projectsForHome.map(({ title, meta, description, image, imageAlt, siteHref, study }) => (
-						<article class="group flex h-full w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-border bg-white shadow-sm sm:w-[70%] md:w-[44%] lg:w-auto lg:shrink">
+						<article class="home-work-card group flex h-full w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white sm:w-[70%] md:w-[44%] lg:w-auto lg:shrink">
 							<a
 								href={study?.href ?? siteHref}
 								target={study ? undefined : '_blank'}
 								rel={study ? undefined : 'noopener noreferrer'}
-								class="block overflow-hidden border-b border-border bg-surface"
+								class="block overflow-hidden border-b border-foreground/8 bg-surface"
 								aria-hidden="true"
 								tabindex="-1"
 							>
@@ -97,10 +97,10 @@ const projectsForHome = HOME_PROJECT_TITLES.flatMap((title) => {
 									decoding="async"
 								/>
 							</a>
-							<div class="flex grow flex-col p-6">
-								<p class="type-label-mono text-muted">{meta}</p>
-								<h3 class="mt-2 font-heading text-xl font-semibold text-foreground">{title}</h3>
-								<p class="mt-3 text-pretty text-base leading-relaxed text-muted">{description}</p>
+							<div class="flex grow flex-col p-6 lg:p-7">
+								<h3 class="font-heading text-xl font-semibold leading-snug text-foreground">{title}</h3>
+								<p class="mt-1 text-sm text-muted">{meta}</p>
+								<p class="mt-4 text-pretty text-base leading-relaxed text-muted">{description}</p>
 								{study?.metric && (
 									<p class="mt-4 border-t border-border pt-4">
 										<span class="block font-heading text-3xl font-semibold tabular-nums leading-none text-foreground">{study.metric.value}</span>
@@ -168,7 +168,7 @@ const projectsForHome = HOME_PROJECT_TITLES.flatMap((title) => {
 			</div>
 		</div>
 
-		<p class="mt-8 max-w-2xl text-pretty text-base leading-relaxed text-muted">
+		<p class="mt-10 max-w-2xl text-pretty text-base leading-relaxed text-muted">
 			{caseStudies.length} études de cas détaillent le travail mené et les résultats observés dans Google, chiffres à l’appui.{' '}
 			<a
 				href="/etudes-de-cas/"

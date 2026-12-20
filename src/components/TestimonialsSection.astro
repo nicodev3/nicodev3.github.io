@@ -32,6 +32,8 @@ export interface Props {
 }
 
 const { align = 'center' } = Astro.props;
+/** Accueil (« start ») : pleine colonne, titre à l’échelle des autres sections, écart d’en-tête commun. */
+const isHome = align === 'start';
 ---
 
 <section
@@ -40,9 +42,15 @@ const { align = 'center' } = Astro.props;
 	aria-labelledby="temoignages-heading"
 >
 	<div class="shell-layout">
-		<div class:list={['max-w-5xl', align === 'center' && 'mx-auto']}>
+		<div class:list={[!isHome && 'max-w-5xl', align === 'center' && 'mx-auto']}>
 			<div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
-				<h2 id="temoignages-heading" class="text-balance font-heading text-2xl font-semibold text-on-foreground sm:text-3xl">
+				<h2
+					id="temoignages-heading"
+					class:list={[
+						'text-on-foreground',
+						isHome ? 'type-section-title max-w-3xl' : 'text-balance font-heading text-2xl font-semibold sm:text-3xl',
+					]}
+				>
 					Ce qu’en disent les psychologues accompagnés
 				</h2>
 				<p class="testimonials__source flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
@@ -66,7 +74,7 @@ const { align = 'center' } = Astro.props;
 				</p>
 			</div>
 
-			<figure class="mt-10 md:mt-14">
+			<figure class:list={[isHome ? 'home-section-body' : 'mt-10 md:mt-14']}>
 				<blockquote>
 					<p class="testimonials__featured text-pretty font-heading">
 						«&nbsp;{featured.quote}&nbsp;»
@@ -90,7 +98,7 @@ const { align = 'center' } = Astro.props;
 				</figcaption>
 			</figure>
 
-			<div class="testimonials__supporting mt-12 grid gap-10 pt-10 md:mt-16 md:grid-cols-2 md:gap-14">
+			<div class:list={['testimonials__supporting mt-12 grid gap-10 pt-10 md:mt-16 md:grid-cols-2 md:gap-14', isHome && 'lg:gap-24']}>
 				{supporting.map((t) => (
 					<figure class="flex flex-col">
 						<blockquote class="grow">

@@ -58,8 +58,9 @@ const secondaryIsDiagnostic = secondaryButton ? isDiagnosticHref(secondaryButton
 		{isAccentBand && <p class="psi-mark psi-mark--band" aria-hidden="true">Ψ</p>}
 		<h2
 			class:list={[
-				'mb-4 font-heading font-semibold tracking-tight',
-				isAccentBand ? 'text-3xl leading-tight text-on-primary sm:text-4xl' : 'text-3xl sm:text-4xl text-foreground',
+				isAccentBand
+					? 'type-section-title mb-5 text-on-primary'
+					: 'mb-4 font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl',
 			]}
 		>
 			{title}

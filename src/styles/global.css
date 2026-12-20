@@ -159,6 +159,27 @@ body {
 }
 
 /*
+ * Titre et chapô de section (accueil) : une seule échelle, fluide de 30 à 46 px,
+ * interlignage serré et approche légèrement resserrée pour le serif en grand corps.
+ */
+.type-section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.875rem, 1.35rem + 1.9vw, 2.875rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.type-section-lead {
+    margin-top: 1.25rem;
+    max-width: 60ch;
+    font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+/*
  * Icônes Lucide (trait uniforme 1.5) : une seule pastille sur la page marketing.
  */
 .ui-icon-well {

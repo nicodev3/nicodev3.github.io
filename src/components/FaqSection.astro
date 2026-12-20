@@ -19,6 +19,8 @@ export interface Props {
 	headingAlign?: 'left' | 'center';
 	/** Lien vers la liste complète des questions, sous l’accordéon. */
 	moreLink?: { href: string; label: string };
+	/** « split » (accueil) : titre et lien à gauche, questions à droite à partir de 1024 px. */
+	layout?: 'stack' | 'split';
 }
 
 const {
@@ -29,7 +31,10 @@ const {
 	background = 'white',
 	headingAlign = 'left',
 	moreLink,
+	layout = 'stack',
 } = Astro.props;
+
+const isSplit = layout === 'split';
 
 const sectionBgClass = background === 'surface' ? 'bg-surface' : 'bg-white';
 const headingAlignClass = headingAlign === 'center' ? 'text-center' : '';
@@ -41,19 +46,33 @@ const headingAlignClass = headingAlign === 'center' ? 'text-center' : '';
 	aria-labelledby={headingId}
 	data-suppress-whatsapp-when-visible
 >
-	<div class="shell-layout">
-		<h2
-			id={headingId}
-			class:list={[
-				// Même colonne que les questions : le titre s’aligne sur la liste.
-				'mb-12 max-w-3xl text-balance font-heading text-3xl font-semibold text-foreground sm:text-4xl',
-				headingAlign === 'center' && 'mx-auto text-center',
-			]}
-		>
-			{title}
-		</h2>
+	<div class:list={['shell-layout', isSplit && 'faq-split']}>
+		<div class:list={[isSplit && 'faq-split__head']}>
+			<h2
+				id={headingId}
+				class:list={[
+					isSplit
+						? 'type-section-title text-foreground'
+						: // Même colonne que les questions : le titre s’aligne sur la liste.
+							'mb-12 max-w-3xl text-balance font-heading text-3xl font-semibold text-foreground sm:text-4xl',
+					headingAlign === 'center' && 'mx-auto text-center',
+				]}
+			>
+				{title}
+			</h2>
+			{isSplit && moreLink && (
+				<p class="faq-split__more mt-5">
+					<a
+						href={moreLink.href}
+						class="inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
+					>
+						{moreLink.label}
+					</a>
+				</p>
+			)}
+		</div>
 
-		<div class:list={['max-w-3xl space-y-4', headingAlign === 'center' && 'mx-auto']}>
+		<div class:list={['space-y-4', isSplit ? 'faq-split__list' : 'max-w-3xl', headingAlign === 'center' && 'mx-auto']}>
 			{items.map((item, index) => (
 				<details
 					{...(item.id && { id: item.id })}
@@ -87,7 +106,7 @@ const headingAlignClass = headingAlign === 'center' ? 'text-center' : '';
 				</details>
 			))}
 			{moreLink && (
-				<p class:list={['pt-2', headingAlignClass]}>
+				<p class:list={['pt-2', headingAlignClass, isSplit && 'faq-split__more-after']}>
 					<a
 						href={moreLink.href}
 						class="inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
@@ -118,6 +137,44 @@ const headingAlignClass = headingAlign === 'center' ? 'text-center' : '';
 
 	.faq-details:not([open]) .faq-summary {
 		background-color: var(--color-neutral-0);
+	}
+
+	/*
+	 * Variante « split » : sous 1024 px, titre puis questions, le lien complet après la liste ;
+	 * au-delà, le titre reste visible à gauche pendant la lecture des réponses.
+	 */
+	.faq-split__list {
+		margin-top: var(--home-space-head, 3rem);
+	}
+
+	.faq-split__more {
+		display: none;
+	}
+
+	@media (min-width: 1024px) {
+		.faq-split {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: 6rem;
+			align-items: start;
+		}
+
+		.faq-split__head {
+			position: sticky;
+			top: 7rem;
+		}
+
+		.faq-split__list {
+			margin-top: 0;
+		}
+
+		.faq-split__more {
+			display: block;
+		}
+
+		.faq-split__more-after {
+			display: none;
+		}
 	}
 </style>
 

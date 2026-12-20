@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '../styles/home.css';
 import OffersSection from '../components/OffersSection.astro';
 import ProcessSection from '../components/ProcessSection.astro';
 import TestimonialsSection from '../components/TestimonialsSection.astro';
@@ -123,6 +124,7 @@ const faqSchema = {
 		sectionId="faq"
 		headingId="faq-accueil-heading"
 		background="surface"
+		layout="split"
 		moreLink={{ href: '/tarifs/#faq-tarifs', label: 'Toutes les questions sur les offres' }}
 	/>
 

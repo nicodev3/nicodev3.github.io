@@ -43,19 +43,19 @@ const liveSite = portfolioProjects.find((project) => project.title === 'Marie Ma
 const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./, '') : '';
 ---
 
-<section id="comment-ca-marche" class="section-y scroll-mt-28 border-b border-border bg-white">
+<section id="comment-ca-marche" class="section-y scroll-mt-28 bg-white">
 	<div class="shell-layout">
-		<div class="max-w-5xl">
-			<header class="max-w-2xl">
-				<h2 class="text-balance font-heading text-3xl font-semibold text-foreground sm:text-4xl">
+		<div>
+			<header class="max-w-3xl">
+				<h2 class="type-section-title text-foreground">
 					Ce que vous avez à faire, et ce que je prends en charge
 				</h2>
-				<p class="mt-4 text-pretty text-muted sm:text-lg">
+				<p class="type-section-lead text-muted">
 					Trois étapes, du diagnostic gratuit à la mise en ligne. Une fois le brief validé, comptez cinq jours.
 				</p>
 			</header>
 
-			<ol class="mt-10 md:mt-14">
+			<ol class="home-section-body">
 				{steps.map((step, index) => (
 					<li class:list={['process-row', step.artefact ? 'process-row--artefact' : 'process-row--text']}>
 						<span class="process-row__number" aria-hidden="true">{index + 1}</span>
@@ -145,7 +145,7 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 				))}
 			</ol>
 
-			<p class="mt-10 max-w-2xl text-pretty text-muted sm:text-lg">
+			<p class="mt-12 max-w-2xl text-pretty text-muted sm:text-lg md:mt-14">
 				Vous partez d’un modèle que vous choisissez ou d’un design entièrement personnalisé, dans le même délai.{' '}
 				<a href="/modeles/" class="font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary">Voir les modèles</a>
 			</p>
@@ -201,7 +201,7 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 		.process-row {
 			grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.1fr);
 			column-gap: 2.5rem;
-			padding-block: 2.75rem;
+			padding-block: 3rem;
 		}
 
 		.process-row__number {
@@ -217,6 +217,17 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 		/* L’étape sans élément montré garde une rangée plus basse : le rythme change. */
 		.process-row--text {
 			padding-block: 2rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.process-row {
+			grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1.05fr);
+			column-gap: 4rem;
+		}
+
+		.process-row__number {
+			font-size: 4.5rem;
 		}
 	}
 </style>
