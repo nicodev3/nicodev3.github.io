@@ -12,6 +12,9 @@
  * de « nicodev. » et le nom déplié déborde par-dessus. L’animation ne touche que
  * transform et opacity : aucun recalcul de mise en page, aucun décalage (CLS) dans l’en-tête.
  * Graisse 600, déjà préchargée pour les titres : pas de fichier de police en plus.
+ *
+ * Deux couleurs : « nico » (et « las ») à l’encre, « dev. » (et « aux ») en terre cuite.
+ * Déplié, on lit le prénom à l’encre et le nom en terre cuite.
  */
 export interface Props {
 	/** Déplie le nom au survol et au focus. */
@@ -59,8 +62,11 @@ const { interactive = false, introOnLoad = false, class: className } = Astro.pro
 			opacity 260ms ease-out;
 	}
 
+	/* Terre cuite d’atelier : 6,7:1 sur blanc, 5,6:1 sur le plâtre profond du pied de page. */
+	.brand-wordmark__dev,
+	.brand-wordmark__aux,
 	.brand-wordmark__dot {
-		color: var(--color-accent-solid);
+		color: var(--color-primary);
 	}
 
 	/* Replié : les ajouts sont transparents, « dev » et le point reculent par-dessus. */

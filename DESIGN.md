@@ -146,11 +146,11 @@ The system rejects the marketing-agency register (gradients, hype badges, countd
 A low-key palette: white page and near-neutral plaster surfaces, a warm near-black ink, and a single terracotta family that carries every action and every brand mark.
 
 ### Primary
-- **Terre cuite d'atelier** (#94442e): the brand terracotta. Underline tints, check icons in feature lists, focus rings and the base of the accent family.
+- **Terre cuite d'atelier** (#94442e): the brand terracotta. The "dev." of the wordmark, underline tints, check icons in feature lists, focus rings and the base of the accent family.
 - **Terre cuite profonde** (#79301b): terracotta for text. Links, process step numbers, icon strokes, and the background of the final call-to-action band.
 - **Terre cuite encre** (#3b0900): the pressed and hover state of the primary button, link hover, and selection text.
 - **Terre cuite de remplissage** (#b35c44): the fill of primary buttons only; white text sits on it.
-- **Terre cuite douce** (#c46a52): terracotta on dark backgrounds: the "dev." of the footer wordmark, the Google review stars, links in the dark footer.
+- **Terre cuite douce** (#c46a52): terracotta on dark backgrounds: the Google review stars on the ink testimonials band.
 - **Rose de terre cuite** (#ffdbd1): text selection background, and small links on the dark testimonials band where it holds AA contrast.
 - **Brume de terre cuite** (#fff8f6): the lightest tint, reserved for faint highlights.
 
@@ -250,7 +250,7 @@ Links carry the action as often as buttons do: ink or Terre cuite profonde text,
 White fields, 8px radius, 1px Bord de champ border, 12px 16px padding, taupe placeholder at 70%. Focus: border vanishes behind a 2px terracotta ring with 2px offset. Labels sit above in 14px sans, medium weight.
 
 ### Navigation
-A sticky 80px header on page white with a bottom hairline that gains a faint shadow once scrolled. Text wordmark "nicodev." (Source Serif 600, terracotta dot) that unfolds into "nicolas devaux." on hover, keyboard focus and once per visit on the home page, animated with transform and opacity only. Below it, a plain-text signature: Psychologue · Développeur web, with no icons. Dropdown panels are white, 14px radius, shadow-lg. On mobile a full-screen white drawer slides in from the right, with the diagnostic button pinned at its bottom.
+A sticky 80px header on page white with a bottom hairline that gains a faint shadow once scrolled. Text wordmark "nicodev." (Source Serif 600, "nico" in ink, "dev." in Terre cuite d'atelier; the same component closes the footer) that unfolds into "nicolas devaux." on hover, keyboard focus and once per visit on the home page, animated with transform and opacity only. Below it, a plain-text signature: Psychologue · Développeur web, with no icons. Dropdown panels are white, 14px radius, shadow-lg. On mobile a full-screen white drawer slides in from the right, with the diagnostic button pinned at its bottom.
 
 ### FAQ accordion
 White items with a 14px radius and hairline border; the open item's summary takes a 4% ink tint and its chevron turns 180°. On the home page it splits into two columns from 1024px: the title (and the link to all questions) sticky on the left, questions on the right.

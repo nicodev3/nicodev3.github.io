@@ -478,15 +478,6 @@ footer .footer-animated-underline:focus-visible {
     line-height: 0;
 }
 
-/* Mot nicodev. dans le pied de page (fond foncé) */
-.footer-brand-wordmark-nico {
-    color: color-mix(in srgb, var(--color-on-foreground) 94%, transparent);
-}
-
-.footer-brand-wordmark-dev {
-    color: var(--color-primary-300);
-}
-
 /* Liens nav desktop, soulignement border-b (maquette Stitch). */
 .site-nav-link {
     display: inline-flex;
