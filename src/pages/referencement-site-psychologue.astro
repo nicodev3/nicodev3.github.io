@@ -13,6 +13,7 @@ import {
 	WHATSAPP_PHONE_E164
 } from '../data/contact';
 import { googleTestimonials } from '../data/testimonials';
+import { caseStudiesBySlug } from '../data/case-studies';
 import portraitImage from '../assets/images/nicodev.webp';
 import refOgWebp from '../assets/images/blog/seo-google-my-business.webp';
 
@@ -22,6 +23,11 @@ const pageUrl = new URL('/referencement-site-psychologue/', baseUrl).href;
 const proofTestimonials = ['Séverine Reisser', 'Stéphanie Requet-Catinean']
 	.map((short) => googleTestimonials.find((t) => t.short === short))
 	.filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+/** Chiffres repris de case-studies.ts : les deux premiers indicateurs sont les affichages et les visites Google. */
+const proofCaseStudies = ['laure-mesle-yaakoubi', 'isabelle-leboeuf-joie-compassion', 'pierre-dalarun']
+	.map((slug) => caseStudiesBySlug.get(slug))
+	.filter((study): study is NonNullable<typeof study> => Boolean(study));
 
 /** Source unique : accordéon visible et JSON-LD FAQ affichent exactement les mêmes questions. */
 const faqItems: {
@@ -107,11 +113,12 @@ const serviceSchema = {
 		name: 'Nicolas Devaux',
 		url: new URL('/about/', baseUrl).href,
 	},
+	brand: { '@type': 'Brand', name: 'Nicodev' },
 	serviceType: 'Référencement naturel (SEO)',
 	areaServed: { '@type': 'Country', name: 'France' },
 	audience: {
 		'@type': 'Audience',
-		audienceType: 'Psychologues et cabinets de psychologie en libéral',
+		audienceType: 'Psychologues, psychothérapeutes (titre + RPPS) et psychomotriciens en libéral',
 	},
 	offers: {
 		'@type': 'AggregateOffer',
@@ -259,8 +266,9 @@ const inlineLink = 'font-medium text-foreground underline decoration-primary/40 
 					Inclus dès 29&nbsp;€, approfondi à 49&nbsp;€
 				</h2>
 				<p class="mt-4 text-lg leading-relaxed text-muted text-pretty">
-					Le référencement d’un site de psychologue n’est pas un forfait opaque vendu en sus&nbsp;:
-					les fondations sont dans la création de site, dès la formule Sérénité.
+					Je suis Nicolas Devaux, psychologue et développeur web. Avec Nicodev, je crée et référence les sites
+					des psychologues, psychothérapeutes et psychomotriciens en libéral, partout en France.
+					Les fondations du référencement sont comprises dans la création du site, dès la formule Sérénité.
 				</p>
 			</header>
 			<div class="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-2">
@@ -312,9 +320,21 @@ const inlineLink = 'font-medium text-foreground underline decoration-primary/40 
 				</a>
 			</div>
 			<p class="mt-4 text-center text-muted">
-				Pas encore de site&nbsp;?
+				Pas encore de site&nbsp;?{' '}
 				<a href="/creation-site-internet-psychologue/" class={`inline-flex min-h-11 items-center ${inlineLink}`}>Voir la création de site pour psychologue</a>
 			</p>
+			<div class="mx-auto mt-10 max-w-3xl border-t border-border pt-8">
+				<h3 class="font-heading text-2xl font-semibold text-foreground text-balance">
+					Référencement pour thérapeutes&nbsp;: les professions concernées
+				</h3>
+				<p class="mt-3 text-lg leading-relaxed text-muted text-pretty">
+					«&nbsp;Thérapeute&nbsp;» n’est pas un titre protégé et recouvre des pratiques très différentes. Je travaille avec les{' '}
+					<strong class="text-foreground">psychologues</strong>, les{' '}
+					<strong class="text-foreground">psychothérapeutes</strong> autorisés à faire usage du titre (RPPS) et les{' '}
+					<a href="/site-internet-psychomotricien/" class={inlineLink}>psychomotriciens</a>.
+					Les psychopraticiens et les métiers du bien-être ne font pas partie de l’offre.
+				</p>
+			</div>
 		</div>
 	</section>
 
@@ -357,6 +377,34 @@ const inlineLink = 'font-medium text-foreground underline decoration-primary/40 
 						websiteLabel={t.websiteLabel}
 					/>
 				))}
+			</div>
+			<div class="mx-auto mt-14 max-w-5xl">
+				<h3 class="font-heading text-2xl font-semibold text-foreground text-balance sm:text-3xl">
+					Trois sites suivis, avec leurs chiffres Google
+				</h3>
+				<ul class="mt-6 grid gap-x-8 md:grid-cols-3">
+					{proofCaseStudies.map((study) => (
+						<li class="border-t border-border py-6">
+							<p class="font-heading text-xl font-semibold text-foreground">{study.person}</p>
+							<p class="mt-1 text-muted">{study.profession}, {study.location}</p>
+							<dl class="mt-4 space-y-2">
+								{study.metrics.slice(0, 2).map((metric) => (
+									<div class="flex flex-col-reverse">
+										<dt class="text-muted">{metric.label}</dt>
+										<dd class="font-heading text-3xl font-semibold text-foreground">{metric.value}</dd>
+									</div>
+								))}
+							</dl>
+							<p class="mt-3 text-muted">{study.dataPeriod}</p>
+							<a href={`/etudes-de-cas/${study.slug}/`} class={`mt-1 inline-flex min-h-11 items-center ${inlineLink}`}>
+								Lire l’étude de cas<span class="sr-only"> de {study.person}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+				<p class="max-w-[68ch] text-muted text-pretty">
+					Chiffres fournis par Google. Les périodes, les villes et l’ancienneté des sites diffèrent&nbsp;: ils décrivent ces trois cas et n’annoncent pas un résultat pour votre cabinet.
+				</p>
 			</div>
 			<p class="mt-6 text-center">
 				<a href="/portfolio/" class={`inline-flex min-h-11 items-center ${inlineLink}`}>Voir les sites livrés dans le portfolio</a>
