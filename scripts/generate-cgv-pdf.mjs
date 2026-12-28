@@ -83,7 +83,7 @@ const html = `<!DOCTYPE html>
   <header>
     <div class="brand">Nicolas Devaux — Nicodev</div>
     <h1>Conditions Générales de Vente</h1>
-    <p class="meta">Dernière mise à jour : 21 novembre 2026 · ${siteUrl}/cgv/</p>
+    <p class="meta">Dernière mise à jour : 28 décembre 2026 · ${siteUrl}/cgv/</p>
   </header>
 
   <h2>Article 1 – Objet et champ d'application</h2>
@@ -103,7 +103,7 @@ const html = `<!DOCTYPE html>
   <p>Le prestataire propose deux formules d'abonnement mensuel (détails et périmètre à jour sur la page Tarifs du site) :</p>
   <ul>
     <li>
-      <strong>Offre « Sérénité » (29 € TTC / mois)</strong> : site professionnel, interface d'administration (CMS), référencement Google optimisé, fiche Google, veille de visibilité (détection et correction des problèmes), accompagnement à la rédaction initiale, hébergement et nom de domaine gérés, sécurité et sauvegardes, des modifications de contenu à volonté dans les conditions précisées à l'article 6.
+      <strong>Offre « Sérénité » (29 € TTC / mois)</strong> : site professionnel, interface d'administration (CMS), référencement Google optimisé, fiche Google, veille de visibilité (détection et correction des problèmes), rédaction initiale des textes des pages à partir des réponses du client, soumise à sa validation, hébergement et nom de domaine gérés, sécurité et sauvegardes, des modifications de contenu à volonté dans les conditions précisées à l'article 6.
     </li>
     <li>
       <strong>Offre « Visibilité &amp; Confiance » (49 € TTC / mois)</strong> : inclut les éléments de l'offre Sérénité, avec un support prioritaire, un SEO expert et du GEO (outils de suivi supplémentaires, citabilité pour Google et les IA, sans garantie de citation), une aide à la rédaction (relecture, reformulation, suggestions de contenus), le traitement prioritaire des modifications de contenu et une modernisation annuelle, telles que décrites sur le site.
