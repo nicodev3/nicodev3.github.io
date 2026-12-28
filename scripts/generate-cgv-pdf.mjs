@@ -126,7 +126,7 @@ const html = `<!DOCTYPE html>
 
   <h2>Article 5 – Délais et livraison</h2>
   <p>
-    Le délai de mise en ligne est de <strong>cinq jours maximum</strong> à compter de la validation du brief et de la réception des contenus nécessaires, que le client choisisse un modèle ou un design entièrement personnalisé. Le livrable consiste en un site en ligne, fonctionnel et accessible. Des retards indépendants de la volonté du prestataire (force majeure, retard du client dans la fourniture des éléments) ne donnent pas lieu à pénalités.
+    Le délai de mise en ligne est de <strong>cinq jours</strong> à compter de la validation du brief et de la réception des contenus nécessaires, que le client choisisse un modèle ou un design entièrement personnalisé. Le livrable consiste en un site en ligne, fonctionnel et accessible. Des retards indépendants de la volonté du prestataire (force majeure, retard du client dans la fourniture des éléments) ne donnent pas lieu à pénalités.
   </p>
 
   <h2>Article 6 – Corrections initiales et modifications dans le temps</h2>
@@ -150,7 +150,7 @@ const html = `<!DOCTYPE html>
 
   <h2>Article 8 – Propriété intellectuelle</h2>
   <p>
-    Les droits sur le site livré (contenus fournis par le client, structure et design spécifiques au projet) sont cédés au client à la livraison dans la mesure nécessaire à son exploitation, sa modification et son réhébergement pour l'activité du client. Le prestataire conserve les droits sur les éléments génériques (code réutilisable, briques techniques, frameworks) et les licences de tiers, tout en accordant au client les droits d'utilisation nécessaires au fonctionnement de la copie exploitable remise dans les conditions de l'article 7, sauf restriction imposée par une licence tierce clairement signalée.
+    Les droits sur le site livré (contenus fournis par le client, textes rédigés pour lui par le prestataire, structure et design spécifiques au projet) sont cédés au client à la livraison dans la mesure nécessaire à son exploitation, sa modification et son réhébergement pour l'activité du client. Le prestataire conserve les droits sur les éléments génériques (code réutilisable, briques techniques, frameworks) et les licences de tiers, tout en accordant au client les droits d'utilisation nécessaires au fonctionnement de la copie exploitable remise dans les conditions de l'article 7, sauf restriction imposée par une licence tierce clairement signalée.
   </p>
 
   <h2>Article 9 – Hébergement et nom de domaine</h2>
