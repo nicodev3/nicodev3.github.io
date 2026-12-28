@@ -1,0 +1,96 @@
+---
+/**
+ * WebMCP impératif : outils en lecture seule exposés aux agents IA du navigateur, sur toutes les pages.
+ * Les formulaires (diagnostic, devis, contact) sont exposés à part, en déclaratif (toolname / tooldescription).
+ * Données tirées des sources partagées pour ne pas dupliquer prix ni coordonnées.
+ */
+import { PRICING_HEADLINE, PRICING_LEAD, SERENITE_MONTHLY, VISIBILITE_MONTHLY, SETUP_FEE_AMOUNT } from '../data/pricing';
+import { WHATSAPP_DISPLAY, WHATSAPP_HREF } from '../data/contact';
+
+const origin = 'https://nicodev.fr';
+
+const offers = {
+	resume: PRICING_HEADLINE,
+	detail: PRICING_LEAD,
+	fraisDeCreation: SETUP_FEE_AMOUNT,
+	formules: [
+		{ id: 'serenite', nom: 'Sérénité', prixMensuel: SERENITE_MONTHLY },
+		{ id: 'visibilite-confiance', nom: 'Visibilité & Confiance', prixMensuel: VISIBILITE_MONTHLY },
+	],
+	resiliation: 'Possible à tout moment. Le site, le domaine et les contenus appartiennent au client.',
+	pageTarifs: `${origin}/tarifs/`,
+	pageTarifsMarkdown: `${origin}/tarifs.md`,
+};
+
+const contact = {
+	diagnosticGratuit: `${origin}/diagnostic-gratuit/`,
+	devis: `${origin}/devis/`,
+	contact: `${origin}/contact/`,
+	whatsapp: { numero: WHATSAPP_DISPLAY, lien: WHATSAPP_HREF },
+	delaiDeReponse: '48 h ouvrées',
+};
+---
+
+<script is:inline define:vars={{ offers, contact }}>
+	(() => {
+		const readOnly = { readOnlyHint: true };
+		const emptyInput = { type: 'object', properties: {}, additionalProperties: false };
+		const tools = [
+			{
+				name: 'consulter_offres',
+				title: 'Offres et tarifs',
+				description:
+					'Formules et tarifs des sites internet pour psychologues, psychothérapeutes et psychomotriciens proposés par Nicolas Devaux.',
+				result: offers,
+			},
+			{
+				name: 'obtenir_contact',
+				title: 'Prendre contact',
+				description:
+					'Liens pour demander un diagnostic gratuit, un devis ou écrire à Nicolas Devaux, et numéro WhatsApp.',
+				result: contact,
+			},
+		];
+
+		const toolManager = window.toolManager;
+		const modelContext = document.modelContext || navigator.modelContext;
+
+		for (const tool of tools) {
+			const execute = async () => tool.result;
+			try {
+				if (toolManager?.registerTool) {
+					Promise.resolve(
+						toolManager.registerTool(
+							{
+								name: tool.name,
+								naturalLanguageProperties: {
+									title: tool.title,
+									description: tool.description,
+									inputSchema: emptyInput,
+									outputSchema: { type: 'object' },
+									annotations: readOnly,
+								},
+								execute,
+							},
+						),
+					).catch(() => {});
+				} else if (modelContext?.registerTool) {
+					Promise.resolve(
+						modelContext.registerTool(
+							{
+								name: tool.name,
+								title: tool.title,
+								description: tool.description,
+								inputSchema: emptyInput,
+								annotations: readOnly,
+								execute: async () => JSON.stringify(tool.result),
+							},
+						),
+					).catch(() => {});
+				}
+			} catch (_) {
+				// API WebMCP absente ou incompatible : rien à faire.
+			}
+		}
+	})();
+</script>

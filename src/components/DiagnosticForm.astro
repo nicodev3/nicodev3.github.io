@@ -31,6 +31,8 @@ const startEvent = 'lead_start_diagnostic';
 	<form
 		id="diagnostic-form"
 		name="diagnostic"
+		toolname="demander_diagnostic_gratuit"
+		tooldescription="Demander un diagnostic gratuit de visibilité en ligne pour un cabinet de psychologue, psychothérapeute ou psychomotricien. Retour sous 48 h ouvrées, sans engagement."
 		method="POST"
 		action={formspreeUrl}
 		data-submit-event="lead_submit_diagnostic"
@@ -54,6 +56,7 @@ const startEvent = 'lead_start_diagnostic';
 			name="visibilityStatus"
 			label="Votre situation *"
 			required
+			toolParamDescription="Situation actuelle : pas-de-site, plateformes-seules, site-peu-visibilite ou je-ne-sais-pas."
 			variant="select"
 		>
 			<option value="">{DIAGNOSTIC_SITUATION_PLACEHOLDER}</option>
@@ -64,15 +67,16 @@ const startEvent = 'lead_start_diagnostic';
 			id="diagnostic-cityOrSite"
 			name="cityOrSite"
 			label="Ville ou site web *"
+			toolParamDescription="Ville du cabinet, ou adresse du site existant."
 			type="text"
 			autocomplete="address-level2"
 			required
 			placeholder={DIAGNOSTIC_PLACE_PLACEHOLDER}
 		/>
 
-		<FormField id="diagnostic-firstName" name="firstName" label="Prénom *" type="text" autocomplete="given-name" required />
+		<FormField id="diagnostic-firstName" name="firstName" label="Prénom *" type="text" autocomplete="given-name" required toolParamDescription="Prénom de la personne." />
 
-		<FormField id="diagnostic-email" name="email" label="Email *" type="email" autocomplete="email" required />
+		<FormField id="diagnostic-email" name="email" label="Email *" type="email" autocomplete="email" required toolParamDescription="Adresse email où recevoir le diagnostic." />
 
 		<button
 			type="submit"

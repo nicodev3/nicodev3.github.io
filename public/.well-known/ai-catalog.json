@@ -1,0 +1,46 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Nicolas Devaux, création de sites internet pour psychologues",
+    "identifier": "https://nicodev.fr"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:nicodev.fr:llms",
+      "type": "text/plain",
+      "url": "https://nicodev.fr/llms.txt",
+      "displayName": "Index llms.txt du site nicodev.fr",
+      "description": "Index des pages du site (offres, tarifs, études de cas, articles), chacune disponible en Markdown.",
+      "representativeQueries": [
+        "créer un site internet pour psychologue",
+        "tarif d'un site internet pour psychologue libéral",
+        "site internet pour psychomotricien",
+        "référencement d'un site de psychologue"
+      ]
+    },
+    {
+      "identifier": "urn:air:nicodev.fr:llms-full",
+      "type": "text/plain",
+      "url": "https://nicodev.fr/llms-full.txt",
+      "displayName": "Contenu complet du site nicodev.fr",
+      "description": "Texte intégral des pages publiques du site, en un seul fichier.",
+      "representativeQueries": [
+        "offres de création de site pour psychothérapeute",
+        "que comprend un abonnement de site internet pour psychologue",
+        "diagnostic gratuit de visibilité en ligne pour psychologue"
+      ]
+    },
+    {
+      "identifier": "urn:air:nicodev.fr:tarifs",
+      "type": "text/markdown",
+      "url": "https://nicodev.fr/tarifs.md",
+      "displayName": "Tarifs des sites internet pour psychologues",
+      "description": "Formules Sérénité (29 €/mois) et Visibilité & Confiance (49 €/mois), sans frais de création.",
+      "representativeQueries": [
+        "combien coûte un site internet de psychologue",
+        "abonnement site web psychologue sans frais de création",
+        "comparer formules site internet psychologue"
+      ]
+    }
+  ]
+}

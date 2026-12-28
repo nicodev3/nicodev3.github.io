@@ -29,6 +29,11 @@ if (import.meta.env.PROD && isCloudflareProduction && !formspreeUrl) {
 const redirectUrl = new URL(isDevisMode ? '/merci/devis/' : '/merci/contact/', Astro.url.origin).href;
 
 const formName = isDevisMode ? 'devis' : 'contact';
+// WebMCP déclaratif : expose le formulaire aux agents IA du navigateur (l’envoi reste soumis aux mêmes contrôles).
+const toolName = isDevisMode ? 'demander_devis' : 'envoyer_message';
+const toolDescription = isDevisMode
+	? 'Demander un devis à Nicolas Devaux pour la création d’un site internet de psychologue, psychothérapeute ou psychomotricien. Réponse sous 48 h.'
+	: 'Envoyer un message à Nicolas Devaux, créateur de sites internet pour psychologues, psychothérapeutes et psychomotriciens. Réponse sous 48 h.';
 const submitEvent = isDevisMode ? 'lead_submit_devis' : 'lead_submit_contact';
 const startEvent = isDevisMode ? 'lead_start_devis' : 'lead_start_contact';
 const subject = isDevisMode ? '[nicodev.fr] Demande de devis' : '[nicodev.fr] Message de contact';
@@ -46,6 +51,8 @@ const reassuranceText = isDevisMode
 	<form
 		id="contact-form"
 		name={formName}
+		toolname={toolName}
+		tooldescription={toolDescription}
 		method="POST"
 		action={formspreeUrl}
 		data-submit-event={submitEvent}
@@ -62,14 +69,14 @@ const reassuranceText = isDevisMode
 			<input id="contact-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
 		</p>
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-			<FormField id="contact-firstName" name="firstName" label="Prénom *" type="text" autocomplete="given-name" required />
-			<FormField id="contact-lastName" name="lastName" label="Nom *" type="text" autocomplete="family-name" required />
+			<FormField id="contact-firstName" name="firstName" label="Prénom *" type="text" autocomplete="given-name" required toolParamDescription="Prénom de la personne." />
+			<FormField id="contact-lastName" name="lastName" label="Nom *" type="text" autocomplete="family-name" required toolParamDescription="Nom de famille de la personne." />
 		</div>
 
-		<FormField id="contact-email" name="email" label="Email *" type="email" autocomplete="email" required />
-		<FormField id="contact-phone" name="phone" label="Téléphone" type="tel" autocomplete="tel" />
+		<FormField id="contact-email" name="email" label="Email *" type="email" autocomplete="email" required toolParamDescription="Adresse email où recevoir la réponse." />
+		<FormField id="contact-phone" name="phone" label="Téléphone" type="tel" autocomplete="tel" toolParamDescription="Numéro de téléphone (facultatif)." />
 
-		<FormField id="contact-profession" name="profession" label="Profession *" required variant="select">
+		<FormField id="contact-profession" name="profession" label="Profession *" required variant="select" toolParamDescription="Profession : psychologue, psychomotricien ou psychothérapeute agréé.">
 			<option value="">Sélectionnez votre profession</option>
 			<option value="psychologue">Psychologue</option>
 			<option value="psychomotricien">Psychomotricien</option>
@@ -78,7 +85,7 @@ const reassuranceText = isDevisMode
 
 		{
 			isDevisMode && (
-				<FormField id="contact-formule" name="formule" label="Offre souhaitée *" required variant="select">
+				<FormField id="contact-formule" name="formule" label="Offre souhaitée *" required variant="select" toolParamDescription="Formule : serenite (29 €/mois), visibilite-confiance (49 €/mois) ou indecis.">
 					<option value="">Sélectionnez une offre</option>
 					<option value="serenite">Sérénité, 0 € de création, puis 29 €/mois</option>
 					<option value="visibilite-confiance">Visibilité &amp; Confiance, 0 € de création, puis 49 €/mois</option>
@@ -93,6 +100,7 @@ const reassuranceText = isDevisMode
 			label={messageLabel}
 			required
 			variant="textarea"
+			toolParamDescription={isDevisMode ? 'Description de l’activité, des besoins et des objectifs pour le site.' : 'Contenu du message.'}
 			placeholder={messagePlaceholder}
 			rows={6}
 		/>
