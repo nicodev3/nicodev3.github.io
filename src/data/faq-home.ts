@@ -47,9 +47,9 @@ export const homeFaqItems: HomeFaqItem[] = [
 	},
 	{
 		id: 'faq-modifications',
-		question: 'Que couvrent les modifications incluses dans les offres ?',
+		question: 'Que couvrent les modifications incluses ?',
 		answer:
-			"Dans les deux offres, les modifications de contenu sont à volonté : textes, photos, tarifs, horaires, lien de rendez-vous. Avec Visibilité & Confiance, elles sont traitées en priorité (support prioritaire) et le site est modernisé tous les ans. L’ajout de nouvelles pages est inclus, sans frais. Seule une refonte complète du design reste hors abonnement, sur devis.",
+			"Les modifications de contenu sont à volonté : textes, photos, tarifs, horaires, lien de rendez-vous. L’ajout de nouvelles pages est inclus, sans frais, comme les ajustements courants du design. Une refonte complète du design après la livraison n’est pas comprise.",
 	},
 	{
 		id: 'faq-contenu',
@@ -86,7 +86,7 @@ export const homeFaqItems: HomeFaqItem[] = [
 		id: 'faq-engagement',
 		question: 'Suis-je engagé sur une longue durée ?',
 		answer:
-			'Non. Les offres sont sans engagement de durée : vous pouvez arrêter l’abonnement à tout moment. Vous gardez ainsi de la souplesse si votre situation évolue.',
+			'Non. L’abonnement est sans engagement de durée : vous pouvez l’arrêter à tout moment. Vous gardez ainsi de la souplesse si votre situation évolue.',
 	},
 	{
 		id: 'faq-propriete',
@@ -98,17 +98,11 @@ export const homeFaqItems: HomeFaqItem[] = [
 		question: 'Est-ce adapté si je débute en libéral ?',
 		answer:
 			'Oui. Le site est justement pensé pour vous aider à être visible dès vos débuts, avec des textes clairs pour expliquer votre pratique, vos publics accompagnés et vos modalités d’accueil.',
-	},
-	{
-		question: 'Puis-je changer d’offre plus tard ?',
-		answer:
-			'Oui, vous pouvez passer d’un plan à l’autre selon l’évolution de votre activité.',
-	},
-	{
+	},	{
 		id: 'faq-sortie',
 		question: 'Suis-je engagé, et que se passe-t-il si j’arrête l’abonnement ?',
 		answer:
-			'Non, les offres sont sans engagement de durée : vous pouvez résilier à tout moment. L’hébergement, la maintenance, les modifications et le suivi assurés par Nicodev s’arrêtent à la fin de la période déjà payée. Sur simple demande, je vous transfère le nom de domaine et vous remets une copie exploitable du site, avec ses contenus et les éléments nécessaires à son réhébergement. Vous pouvez donc poursuivre avec le prestataire de votre choix sans repartir de zéro.',
+			'Non, l’abonnement est sans engagement de durée : vous pouvez résilier à tout moment. L’hébergement, la maintenance, les modifications et le suivi assurés par Nicodev s’arrêtent à la fin de la période déjà payée. Sur simple demande, je vous transfère le nom de domaine et vous remets une copie exploitable du site, avec ses contenus et les éléments nécessaires à son réhébergement. Vous pouvez donc poursuivre avec le prestataire de votre choix sans repartir de zéro.',
 	},
 ];
 

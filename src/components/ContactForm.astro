@@ -81,20 +81,7 @@ const reassuranceText = isDevisMode
 			<option value="psychologue">Psychologue</option>
 			<option value="psychomotricien">Psychomotricien</option>
 			<option value="psychotherapeute">Psychothérapeute agréé</option>
-		</FormField>
-
-		{
-			isDevisMode && (
-				<FormField id="contact-formule" name="formule" label="Offre souhaitée *" required variant="select" toolParamDescription="Formule : serenite (29 €/mois), visibilite-confiance (49 €/mois) ou indecis.">
-					<option value="">Sélectionnez une offre</option>
-					<option value="serenite">Sérénité, 0 € de création, puis 29 €/mois</option>
-					<option value="visibilite-confiance">Visibilité &amp; Confiance, 0 € de création, puis 49 €/mois</option>
-					<option value="indecis">Je ne sais pas encore</option>
-				</FormField>
-			)
-		}
-
-		<FormField
+		</FormField>		<FormField
 			id="contact-message"
 			name="message"
 			label={messageLabel}

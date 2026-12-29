@@ -6,11 +6,10 @@ Augmenter les conversions de https://nicodev.fr pour l’offre de création de s
 
 ## Offre actuelle
 
-- Deux formules, et non trois : Sérénité à 29 €/mois et Visibilité & Confiance à 49 €/mois.
-- Aucun frais de construction du site. Les formules incluent la création ou la refonte, puis les services récurrents indiqués sur la page Tarifs.
-- Les deux formules incluent notamment hébergement, nom de domaine, CMS, bases SEO, fiche Google et veille de visibilité.
-- Sérénité comprend une modification simple de contenu par mois.
-- Visibilité & Confiance ajoute le support prioritaire, le SEO expert et le GEO, l’aide à la rédaction, trois modifications simples par mois et une modernisation annuelle.
+- Une seule formule pour les nouveaux clients : 29 €/mois (décidé le 29 décembre 2026). Visibilité & Confiance à 49 €/mois n’est plus proposée ; les abonnements en cours gardent leurs conditions.
+- Aucun frais de construction du site. L’abonnement inclut la création ou la refonte, puis les services récurrents indiqués sur la page Tarifs.
+- L’abonnement inclut notamment hébergement, nom de domaine, CMS, bases SEO, fiche Google et veille de visibilité.
+- Les modifications de contenu, les nouvelles pages et les ajustements courants du design sont compris, à volonté.
 - Résiliation possible à tout moment. Le site, le domaine et les contenus appartiennent au client, avec remise d’une copie exploitable en cas de départ.
 - Se référer à `src/components/OffersSection.astro` et `src/pages/tarifs.astro` pour les inclusions et formulations à jour. En cas d’écart, vérifier ces sources et le site publié avant de modifier le discours commercial.
 

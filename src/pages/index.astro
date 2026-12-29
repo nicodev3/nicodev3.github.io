@@ -28,7 +28,7 @@ const businessSchema = {
 	legalName: 'Nicolas Devaux, EI',
 	identifier: { '@type': 'PropertyValue', propertyID: 'SIRET', value: '75103269900033' },
 	description:
-		'Création et référencement de sites internet pour psychologues, psychothérapeutes et psychomotriciens par un psychologue en libéral. 0 EUR de frais de construction, puis 29 ou 49 EUR par mois tout inclus.',
+		'Création et référencement de sites internet pour psychologues, psychothérapeutes et psychomotriciens par un psychologue en libéral. 0 EUR de frais de construction, puis 29 EUR par mois tout inclus.',
 	url: siteRootHref,
 	logo: new URL(nicodevLogo.src, baseUrl).href,
 	telephone: `+${WHATSAPP_PHONE_E164}`,
@@ -51,16 +51,10 @@ const businessSchema = {
 	makesOffer: [
 		{
 			'@type': 'Offer',
-			name: 'Sérénité',
+			name: 'Site internet tout compris',
 			description: 'Création ou refonte du site, CMS, référencement Google optimisé, fiche Google, veille de visibilité, hébergement et maintenance inclus. 0 EUR de frais de construction.',
 			priceSpecification: compoundMonthlyPriceSpec('29'),
 		},
-		{
-			'@type': 'Offer',
-			name: 'Visibilité & Confiance',
-			description: 'Modifications de contenu à volonté, édition sur la page, support prioritaire, aide à la rédaction, modernisation annuelle et travail approfondi sur la visibilité Google et IA. 0 EUR de frais de construction.',
-			priceSpecification: compoundMonthlyPriceSpec('49'),
-		}
 	]
 };
 
@@ -95,7 +89,7 @@ const faqSchema = {
 
 <Layout
 	title="Sites internet pour psychologues, par un psychologue | Nicodev"
-	description="Psychologue en libéral, je crée et référence les sites des psychologues, psychothérapeutes et psychomotriciens : 0 € de construction, puis 29 € ou 49 €/mois."
+	description="Psychologue en libéral, je crée et référence les sites des psychologues, psychothérapeutes et psychomotriciens : 0 € de construction, puis 29 €/mois."
 	image={portraitImage}
 >
 	<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />

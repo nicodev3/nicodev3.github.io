@@ -1,7 +1,7 @@
 ---
 title: "Wix, WordPress ou Simplébo : le coût d’un site de psychologue"
 seoTitle: "Wix, WordPress ou Simplébo : prix d’un site psy"
-description: "Création et maintenance d’un site de psychologue : Wix, WordPress et Simplébo. Frais de lancement, coût la 1re année, à côté de 29 ou 49 €/mois."
+description: "Création et maintenance d’un site de psychologue : Wix, WordPress et Simplébo. Frais de lancement, coût la 1re année, à côté de 29 €/mois."
 pubDate: "2026-09-24"
 author: "Nicolas Devaux"
 image: "../../assets/images/blog/cout-site-internet.webp"
@@ -9,15 +9,15 @@ tags: ["site web cabinet"]
 
 faq:
   - question: "Wix, WordPress ou Simplébo : que paie un psychologue ?"
-    answer: "Au 24 septembre 2026, ces prix ne couvrent pas le même travail. Wix Light est affiché à 16,80 €/mois en paiement annuel : c’est l’outil, le site se fait soi-même. Un WordPress auto-hébergé se joue surtout sur l’hébergement (souvent 8 à 40 €/mois) et le temps passé. Simplébo Crédibilité affiche 60 € HT/mois plus 400 € HT de frais de lancement pour le pack site ; la fiche Google est une option à part sur leur configurateur. Chez Nicodev : 0 € de construction, puis 29 €/mois (Sérénité : création, référencement Google optimisé, fiche Google, veille) ou 49 €/mois (Visibilité & Confiance : la même base, plus un SEO expert, du GEO et une aide à la rédaction)."
+    answer: "Au 24 septembre 2026, ces prix ne couvrent pas le même travail. Wix Light est affiché à 16,80 €/mois en paiement annuel : c’est l’outil, le site se fait soi-même. Un WordPress auto-hébergé se joue surtout sur l’hébergement (souvent 8 à 40 €/mois) et le temps passé. Simplébo Crédibilité affiche 60 € HT/mois plus 400 € HT de frais de lancement pour le pack site ; la fiche Google est une option à part sur leur configurateur. Chez Nicodev : 0 € de construction, puis 29 €/mois : création, hébergement, référencement Google optimisé, fiche Google, veille et modifications à volonté."
   - question: "Faut-il payer Elementor ou Divi pour un site WordPress de psychologue ?"
     answer: "Non. WordPress fonctionne avec un thème gratuit. Elementor Pro coûte environ 60 $ par an pour un site, Divi 89 $ par an. Ce sont quelques euros par mois. Le poste qui change la facture, c’est l’hébergement, puis, si quelqu’un construit le site, le devis de création et la maintenance."
   - question: "Combien coûte Simplébo pour un psychologue la première année ?"
     answer: "Pour le pack site Crédibilité, relevé le 24 septembre 2026 : 400 € HT de frais de lancement (480 € TTC) et 60 € HT/mois (72 € TTC). La première année en paiement mensuel revient à 1 344 € TTC. En paiement annuel d’avance, l’abonnement passe à 50 € HT/mois et la première année à 1 200 € TTC, frais de lancement compris. Hors parrainage et remises."
   - question: "Wix Light inclut-il le référencement et son suivi ?"
     answer: "Wix Light donne des outils pour régler soi-même les titres, les descriptions et le sitemap, et pour relier Google Search Console. Personne n’optimise le site à votre place, et aucun suivi de visibilité n’est inclus. Les statistiques internes du site sont plutôt dans le forfait supérieur. La fiche Google n’est pas dans l’abonnement."
-  - question: "Un site à 29 ou 49 €/mois inclut-il la création ?"
-    answer: "Oui. 0 € de frais de construction, puis 29 €/mois (Sérénité, 348 € la première année) ou 49 €/mois (Visibilité & Confiance, 588 € la première année). Les deux incluent hébergement, nom de domaine, CMS, référencement Google optimisé, fiche Google et veille de visibilité. L’offre à 49 € ajoute un support prioritaire, un SEO expert et du GEO, une aide à la rédaction et une modernisation annuelle. Les modifications de contenu sont à volonté dans les deux formules. Sans engagement de durée."
+  - question: "Un site à 29 €/mois inclut-il la création ?"
+    answer: "Oui. 0 € de frais de construction, puis 29 €/mois, soit 348 € la première année. Hébergement, nom de domaine, CMS, référencement Google optimisé, fiche Google, veille de visibilité et modifications de contenu à volonté sont compris. Sans engagement de durée."
 ---
 
 *Temps de lecture : 9 minutes*
@@ -34,10 +34,9 @@ Cet article compare ces trois solutions pour un site vitrine (présentation, con
 > | **WordPress** auto-hébergé, fait soi-même | souvent 150 à 400 €, hors temps | l’hébergement et le domaine, à choisir ; le site et le suivi restent à votre charge |
 > | **WordPress** par un freelance | création 1 000 à 3 000 €, plus les abonnements | la création si le devis la prévoit ; hébergement et maintenance souvent en plus |
 > | **Simplébo** Crédibilité, pack site | 1 344 € TTC | le pack site (chef de projet, hébergement) ; la fiche Google est une option à part sur le configurateur |
-> | **Sérénité** (Nicodev) | 348 € | création, hébergement, référencement Google optimisé, fiche Google, veille, modifications de contenu à volonté |
-> | **Visibilité & Confiance** (Nicodev) | 588 € | tout Sérénité, plus SEO expert, GEO, aide à la rédaction, modifications traitées en priorité |
+> | **Nicodev** | 348 € | création, hébergement, référencement Google optimisé, fiche Google, veille, modifications de contenu à volonté |
 
-Les prix Simplébo ci-dessus sont le **prix payé** si vous ne récupérez pas la TVA (60 € HT deviennent 72 € TTC, 400 € HT deviennent 480 € TTC). Wix publie un prix affiché. Mes 29 € et 49 € sont le prix de l’abonnement. Le détail des postes est dans la section « Ce qui est inclus ».
+Les prix Simplébo ci-dessus sont le **prix payé** si vous ne récupérez pas la TVA (60 € HT deviennent 72 € TTC, 400 € HT deviennent 480 € TTC). Wix publie un prix affiché. Mes 29 € sont le prix de l’abonnement. Le détail des postes est dans la section « Ce qui est inclus ».
 
 ## Ce que ces trois noms recouvrent
 
@@ -49,32 +48,32 @@ Elles ne rendent pas le même service.
 - **WordPress** auto-hébergé est aussi un outil, avec un hébergeur à choisir. Un freelance peut le construire à votre place : là, le devis de création devient le frais de lancement.
 - **Simplébo** est une prestation : un chef de projet construit le site, puis un abonnement couvre l’hébergement et le suivi. Les frais de lancement s’ajoutent.
 
-Les offres [Sérénité à 29 €/mois et Visibilité & Confiance à 49 €/mois](/tarifs/) sont dans la même famille que Simplébo : quelqu’un fait le site, puis un abonnement. La différence de départ, c’est l’absence de facture de construction.
+Mon [abonnement à 29 €/mois](/tarifs/) est dans la même famille que Simplébo : quelqu’un fait le site, puis un abonnement. La différence de départ, c’est l’absence de facture de construction.
 
 ## Ce qui est inclus
 
 Pour un cabinet, le travail utile tient en quelques postes : le site est construit, le référencement est optimisé, quelqu’un suit la visibilité, la fiche Google existe, et une modification reste possible après la mise en ligne. Voici ce que chaque option couvre réellement.
 
-| | Wix Light | WordPress seul | Simplébo, pack site | Sérénité, 29 € | Visibilité, 49 € |
-| --- | --- | --- | --- | --- | --- |
-| Qui construit le site | vous | vous | un chef de projet | moi | moi |
-| Hébergement et domaine | inclus (domaine offert la 1ʳᵉ année) | à payer à part | inclus | inclus | inclus |
-| Réglages SEO | outils dans l’abonnement, à utiliser vous-même | extensions à installer vous-même | annoncés par Simplébo, détail au devis | bases posées par moi | bases posées + SEO expert + GEO |
-| Suivi de la visibilité | non inclus dans l’abonnement | non inclus dans l’hébergement | non détaillé sur la page publique du pack site | inclus : je surveille et je corrige | inclus, avec plus d’outils |
-| Fiche Google | non incluse dans l’abonnement | non incluse | option séparée sur le configurateur public | incluse | incluse |
-| Après la mise en ligne | vous | vous, ou un freelance | selon le devis | modifications à volonté | modifications à volonté, prioritaires, aide à la rédaction |
+| | Wix Light | WordPress seul | Simplébo, pack site | Nicodev, 29 € |
+| --- | --- | --- | --- | --- |
+| Qui construit le site | vous | vous | un chef de projet | moi |
+| Hébergement et domaine | inclus (domaine offert la 1ʳᵉ année) | à payer à part | inclus | inclus |
+| Réglages SEO | outils dans l’abonnement, à utiliser vous-même | extensions à installer vous-même | annoncés par Simplébo, détail au devis | réglés par moi |
+| Suivi de la visibilité | non inclus dans l’abonnement | non inclus dans l’hébergement | non détaillé sur la page publique du pack site | inclus : je surveille et je corrige |
+| Fiche Google | non incluse dans l’abonnement | non incluse | option séparée sur le configurateur public | incluse |
+| Après la mise en ligne | vous | vous, ou un freelance | selon le devis | modifications à volonté |
 
 **Wix Light** donne bien des leviers de référencement : titres, descriptions, sitemap, redirections, checklist de démarrage, liaison avec Google Search Console. Ce sont des réglages. Personne ne les fait à votre place, et l’abonnement ne comprend pas de suivi dans le temps. Les statistiques du site dans l’interface Wix arrivent avec le forfait supérieur (Core, ou Essentiel dans la grille française). Search Console, elle, reste un outil Google que vous consultez vous-même. La fiche Google n’est pas dans le forfait.
 
 **WordPress** auto-hébergé est du même ordre : un plugin peut gérer les balises, les mises à jour et la surveillance restent les vôtres, sauf si le devis d’un freelance les prévoit explicitement.
 
-**Simplébo** sépare le pack site (Crédibilité, Performance ou Premium) de la présence locale. Le pack Performance est présenté comme celui qui vise Google et les IA. La page tarifs ne détaille plus, ligne à ligne, le suivi de mots-clés ou les audits : cela passe par le devis. Je ne le mets donc pas en miroir exact de Visibilité & Confiance. Ce qui est public, c’est qu’un chef de projet construit le site, et que la fiche Google est un produit supplémentaire.
+**Simplébo** sépare le pack site (Crédibilité, Performance ou Premium) de la présence locale. Le pack Performance est présenté comme celui qui vise Google et les IA. La page tarifs ne détaille plus, ligne à ligne, le suivi de mots-clés ou les audits : cela passe par le devis. Je ne le mets donc pas en miroir exact de mon offre. Ce qui est public, c’est qu’un chef de projet construit le site, et que la fiche Google est un produit supplémentaire.
 
-**Sérénité** optimise le référencement au moment de la création, crée ou reprend la fiche Google, et inclut une veille : je surveille la visibilité, je détecte les problèmes et je corrige. Les modifications de contenu sont à volonté.
+**Nicodev** optimise le référencement au moment de la création, crée ou reprend la fiche Google, et inclut une veille : je surveille la visibilité, je détecte les problèmes et je corrige. Les modifications de contenu sont à volonté.
 
-**Visibilité & Confiance** reprend cette base et ajoute le SEO expert et le GEO (davantage d’outils, dont Ahrefs ; citabilité Google et IA), l’aide à la rédaction, le traitement prioritaire des modifications et une modernisation annuelle. Aucune des deux formules ne garantit une place dans Google ni une citation dans une IA.
+Rien de tout cela ne garantit une place dans Google ni une citation dans une IA.
 
-Le prix de Wix Light se compare donc au WordPress fait seul. Sérénité se compare à une prestation où le site, un référencement Google optimisé, la fiche Google et le suivi sont déjà dans le mois. Visibilité & Confiance se compare à cette même prestation, avec un travail SEO et éditorial plus poussé.
+Le prix de Wix Light se compare donc au WordPress fait seul. Mon abonnement se compare à une prestation où le site, un référencement Google optimisé, la fiche Google et le suivi sont déjà dans le mois.
 
 ## Les prix, au 24 septembre 2026
 
@@ -141,27 +140,24 @@ Les montants ci-dessous sont des factures. La colonne de droite rappelle le pér
 | WordPress, vous-même, thème gratuit | 0 € | hébergement | souvent autour de 135 à 250 € | hébergement et domaine |
 | WordPress, freelance | 1 000 à 3 000 € | hébergement, maintenance souvent en plus | le devis, plus les abonnements | création selon devis |
 | Simplébo Crédibilité | 480 € TTC | 72 € TTC | 1 344 € TTC | pack site ; fiche Google en option |
-| Sérénité | 0 € | 29 € | 348 € | création, référencement Google optimisé, fiche Google, veille |
-| Visibilité & Confiance | 0 € | 49 € | 588 € | Sérénité, plus SEO expert, GEO et aide à la rédaction |
+| Nicodev | 0 € | 29 € | 348 € | création, référencement Google optimisé, fiche Google, veille |
 
-Sur le seul registre de l’outil utilisé seul, Wix Light et un WordPress auto-hébergé sont les factures les plus basses, parce que la création et le suivi restent au cabinet. Sur le registre d’un site construit par quelqu’un, les totaux publics de la première année sont 1 344 € TTC pour le pack site Simplébo Crédibilité, 348 € pour Sérénité et 588 € pour Visibilité & Confiance. Ces trois lignes ne couvrent pas les mêmes postes : la fiche Google est dans Sérénité et Visibilité & Confiance, et elle est une option séparée du pack site Simplébo. Le pack Performance, que Simplébo présente pour Google et les IA, est à 2 424 € TTC la première année, toujours pour le pack site.
+Sur le seul registre de l’outil utilisé seul, Wix Light et un WordPress auto-hébergé sont les factures les plus basses, parce que la création et le suivi restent au cabinet. Sur le registre d’un site construit par quelqu’un, les totaux publics de la première année sont 1 344 € TTC pour le pack site Simplébo Crédibilité et 348 € pour Nicodev. Ces deux lignes ne couvrent pas les mêmes postes : la fiche Google est comprise chez moi, et c’est une option séparée du pack site Simplébo. Le pack Performance, que Simplébo présente pour Google et les IA, est à 2 424 € TTC la première année, toujours pour le pack site.
 
-## Sérénité à 29 € et Visibilité à 49 €
+## Nicodev à 29 € par mois
 
-Les deux formules partent de **0 € pour construire le site**. L’abonnement est sans engagement de durée : il s’arrête à la fin du mois déjà payé. Le détail est sur la page [tarifs](/tarifs/) et sur [création de site internet pour psychologue](/creation-site-internet-psychologue/).
+Il n’y a qu’une formule, avec **0 € pour construire le site**. L’abonnement est sans engagement de durée : il s’arrête à la fin du mois déjà payé. Le détail est sur la page [tarifs](/tarifs/) et sur [création de site internet pour psychologue](/creation-site-internet-psychologue/).
 
-**Sérénité, 29 €/mois.** La première année, **348 €**. Sur trois ans, **1 044 €**. Création ou refonte, hébergement, nom de domaine, sauvegardes, CMS, référencement Google optimisé, fiche Google, bouton de rendez-vous, veille de visibilité, mentions légales, base RGPD, et **les modifications de contenu à volonté** (texte, photo, tarif, horaires ou lien).
+**29 €/mois.** Création ou refonte, hébergement, nom de domaine, sauvegardes, CMS, référencement Google optimisé, fiche Google, bouton de rendez-vous, veille de visibilité, mentions légales, base RGPD, et **les modifications de contenu à volonté** (texte, photo, tarif, horaires ou lien).
 
-**Visibilité & Confiance, 49 €/mois.** La première année, **588 €**. Sur trois ans, **1 764 €**. Tout Sérénité, plus un support prioritaire, un SEO expert et du GEO (davantage d’outils, dont Ahrefs ; citabilité Google et IA), une aide à la rédaction, **le traitement prioritaire de vos modifications** et une modernisation annuelle du site. Ce n’est pas une garantie de place dans Google ni de citation dans une IA.
-
-Les deux couvrent le site construit, les textes cadrés avec vous, un référencement Google optimisé, la fiche Google et une veille. Wix Light et un WordPress seul laissent ces postes au cabinet : les outils existent, le travail n’est pas fait. Face à Simplébo, la fiche Google est dans les deux formules ; chez eux, elle est un produit à part du pack site.
+Ce n’est pas une garantie de place dans Google ni de citation dans une IA. Wix Light et un WordPress seul laissent ces postes au cabinet : les outils existent, le travail n’est pas fait. Face à Simplébo, la fiche Google est comprise ; chez eux, elle est un produit à part du pack site.
 
 ## Si vous arrêtez
 
 - **Wix** : le nom de domaine peut être transféré. La mise en page reste liée à Wix et se reconstruit ailleurs.
 - **WordPress auto-hébergé** : fichiers, base et nom de domaine vous appartiennent, y compris après un freelance, si le devis le prévoit. À vérifier avant de signer.
 - **Simplébo** : leur FAQ indique que vous conservez le nom de domaine et les contenus, ainsi que la fiche Google et les avis.
-- **Sérénité et Visibilité & Confiance** : je vous remets le nom de domaine et une copie exploitable du site. Pas de frais de sortie de mon côté. Les conditions sont sur les [CGV](/cgv/).
+- **Nicodev** : je vous remets le nom de domaine et une copie exploitable du site. Pas de frais de sortie de mon côté. Les conditions sont sur les [CGV](/cgv/).
 
 ## Questions fréquentes
 
@@ -181,15 +177,15 @@ Seulement si vous voulez ce constructeur. Un thème gratuit fonctionne. La licen
 
 Pour le pack Crédibilité, site seul, au 24 septembre 2026 : **1 344 € TTC** en paiement mensuel, ou **1 200 € TTC** si l’année est payée d’avance. Les frais de lancement de 480 € TTC sont dans ces deux totaux. Les packs Performance et Premium affichent des frais de lancement de 840 € TTC et 2 400 € TTC. La fiche Google est une option séparée du pack site.
 
-### Que devient la comparaison avec 29 ou 49 €/mois ?
+### Que devient la comparaison avec 29 €/mois ?
 
-Sérénité coûte **348 €** la première année, Visibilité & Confiance **588 €**, avec création, référencement Google optimisé, fiche Google et veille, sans frais de lancement et sans engagement de durée. Wix Light est une facture plus basse pour l’outil seul : les réglages SEO et le suivi restent à faire. Le pack site Simplébo Crédibilité est à **1 344 € TTC** la première année au tarif public ; la fiche Google y est une option séparée. Ce ne sont pas trois prix pour la même prestation.
+L’abonnement Nicodev coûte **348 €** la première année, avec création, référencement Google optimisé, fiche Google et veille, sans frais de lancement et sans engagement de durée. Wix Light est une facture plus basse pour l’outil seul : les réglages SEO et le suivi restent à faire. Le pack site Simplébo Crédibilité est à **1 344 € TTC** la première année au tarif public ; la fiche Google y est une option séparée. Ce ne sont pas des prix pour la même prestation.
 
 ## Conclusion
 
 Le bon chiffre n’est pas le prix d’appel du mois. C’est le **prix payé la première année** pour un périmètre équivalent : qui construit le site, qui optimise le référencement, qui suit la visibilité, et si la fiche Google est incluse.
 
-Wix Light et un WordPress seul ont les factures les plus basses, parce que la création, le référencement et le suivi restent au cabinet. Lorsqu’un prestataire construit le site, les totaux publics de la première année diffèrent, et les périmètres aussi : Sérénité et Visibilité & Confiance incluent la fiche Google et une veille ; le pack site Simplébo Crédibilité les présente à part ou sans le même détail public. Le pack Performance, que Simplébo associe à Google et aux IA, est un autre prix, à lire sur le devis pour le contenu exact du suivi.
+Wix Light et un WordPress seul ont les factures les plus basses, parce que la création, le référencement et le suivi restent au cabinet. Lorsqu’un prestataire construit le site, les totaux publics de la première année diffèrent, et les périmètres aussi : mon abonnement inclut la fiche Google et une veille ; le pack site Simplébo Crédibilité les présente à part ou sans le même détail public. Le pack Performance, que Simplébo associe à Google et aux IA, est un autre prix, à lire sur le devis pour le contenu exact du suivi.
 
 Les grilles bougent. Avant de choisir, revérifiez la page tarifs de chaque outil, ou demandez le devis écrit. Pour situer ces offres dans un budget d’installation plus large, le guide [combien coûte un site pour psychologue](/blog/combien-coute-site-internet-2026/) garde les fourchettes freelance et agence.
 
@@ -199,5 +195,5 @@ Les grilles bougent. Avant de choisir, revérifiez la page tarifs de chaque outi
 
 - [Combien coûte un site pour psychologue en 2026 ?](/blog/combien-coute-site-internet-2026/), fourchettes DIY, abonnement, freelance et agence
 - [Faire son site soi-même quand on est psychologue](/blog/faire-son-site-soi-meme-psychologue/), limites de lecture, déontologie et RGPD
-- [Tarifs](/tarifs/), Sérénité à 29 €/mois et Visibilité & Confiance à 49 €/mois
+- [Tarifs](/tarifs/), une seule formule à 29 €/mois
 - [Création de site internet pour psychologue](/creation-site-internet-psychologue/), ce qui est inclus dans l’accompagnement

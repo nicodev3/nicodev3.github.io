@@ -18,7 +18,7 @@ Not users of this product: patients seeking therapy from Nicolas, other trades, 
 
 Nicodev is Nicolas Devaux’s activity: create, host, and maintain websites for those professions, then keep the site findable. This repository is the public marketing site (`nicodev.fr`).
 
-Visitor job on this site: decide whether Nicolas is the right person, then ask for a free diagnostic (4 questions, reply within 48 business hours, no commitment). Economic success is a monthly subscription after delivery: Sérénité (29 €/month) or Visibilité & Confiance (49 €/month). Construction is billed at 0 €; hosting, domain, and maintenance are included.
+Visitor job on this site: decide whether Nicolas is the right person, then ask for a free diagnostic (4 questions, reply within 48 business hours, no commitment). Economic success is a monthly subscription after delivery: a single plan at 29 €/month. Construction is billed at 0 €; hosting, domain, and maintenance are included.
 
 ## Positioning
 
@@ -36,7 +36,7 @@ This site currently offers: home and offer pages, pricing, portfolio and case st
 
 Confirmed commercial frame, to keep as-is unless Nicolas changes it in source:
 
-- 0 € construction, then 29 € or 49 € per month, all included
+- 0 € construction, then 29 € per month, all included
 - Offer reserved to psychologists, psychotherapists (title + RPPS), and psychomotor therapists
 - No sites for other professions
 - Client validates texts before publication

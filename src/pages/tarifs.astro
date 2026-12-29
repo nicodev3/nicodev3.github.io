@@ -8,11 +8,9 @@ import PageSpeedScores from '../components/PageSpeedScores.astro';
 import FaqSection from '../components/FaqSection.astro';
 import tarifsHeroImage from '../assets/images/tarifs-image.webp';
 import { TARIFS_TRUST_SIGNALS } from '../data/tarifs-trust-signals';
-import { PRICING_FAQ, PRICING_LEAD } from '../data/pricing';
-import { maltTestimonials } from '../data/testimonials';
+import { PRICING_FAQ } from '../data/pricing';
 import { BadgeEuro, BadgeCheck, CalendarClock, Wallet } from '@lucide/astro';
 
-const tarifsProof = maltTestimonials[2];
 const tarifsHeroHighlightIcons = [BadgeEuro, Wallet, CalendarClock, BadgeCheck] as const;
 const tarifsHeroHighlights = TARIFS_TRUST_SIGNALS.map((label, index) => ({
 	Icon: tarifsHeroHighlightIcons[index],
@@ -39,7 +37,7 @@ const platformCons = [
 const servicePros = [
 	'Je cadre les pages et je rédige leurs textes à partir de vos réponses ; vous validez avant la mise en ligne',
 	'Je réalise le site et prends en charge sa mise en ligne et son suivi technique',
-	'0 € de frais de construction, puis 29 ou 49 €/mois selon la formule',
+	'0 € de frais de construction, puis 29 €/mois, tout inclus',
 	'Une facture chaque mois, déductible de vos charges au régime réel ou en société',
 	'Hébergement, domaine, maintenance, référencement Google optimisé, fiche Google et bouton de rendez-vous inclus',
 	'Vous échangez directement avec la personne qui réalise votre site',
@@ -55,12 +53,12 @@ const tarifsFaqItems = [
 	{
 		question: "Quels sont les tarifs Nicodev pour un site de psychologue ?",
 		answer:
-			"Aucun coût de base pour la construction : 0 € de frais de création. Ensuite un abonnement tout inclus : 29 €/mois pour l'offre Sérénité ou 49 €/mois pour l'offre Visibilité & Confiance. L'hébergement, le nom de domaine et la maintenance sont intégrés. Pour les fourchettes du marché (DIY, freelance, agence), voir le guide « combien coûte un site pour psychologue »."
+			"Aucun coût de base pour la construction : 0 € de frais de création. Ensuite un abonnement tout inclus : 29 €/mois, une seule formule. L'hébergement, le nom de domaine et la maintenance sont intégrés. Pour les fourchettes du marché (DIY, freelance, agence), voir le guide « combien coûte un site pour psychologue »."
 	},
 	{
 		question: "Que couvre l'abonnement site psychologue ?",
 		answer:
-			"Les deux formules comprennent la création du site, la rédaction des textes de ses pages à partir de vos réponses, l'hébergement, le nom de domaine, un espace pour modifier vos textes et publier des articles, l’optimisation du site pour Google, la fiche Google, une veille de visibilité, la maintenance et le support. Le bouton de rendez-vous est intégré si vous utilisez un outil compatible. Les modifications de contenu sont à volonté dans les deux formules. À 49 €/mois, vous bénéficiez en plus du support prioritaire, d'une aide à la rédaction, d'une modernisation annuelle et d'un travail de visibilité plus approfondi."
+			"Il comprend la création du site, la rédaction des textes de ses pages à partir de vos réponses, l'hébergement, le nom de domaine, un espace pour modifier vos textes et publier des articles, l’optimisation du site pour Google, la fiche Google, une veille de visibilité, la maintenance et le support sur WhatsApp. Le bouton de rendez-vous est intégré si vous utilisez un outil compatible. Les modifications de contenu sont à volonté."
 	},
 	{
 		id: 'faq-deductible',
@@ -69,18 +67,23 @@ const tarifsFaqItems = [
 			"Oui si vous êtes au régime réel (déclaration contrôlée, formulaire 2035) ou en société (SELARL, SASU…) : l'abonnement est une dépense professionnelle. Il se déduit de vos recettes et réduit le bénéfice sur lequel sont calculés l'impôt et les cotisations. Vous recevez une facture chaque mois pour votre comptabilité. En micro-entreprise (micro-BNC), on ne déduit pas ses frais un par un : l'abattement forfaitaire de 34 % appliqué à vos recettes est censé couvrir l'ensemble de vos frais, abonnement compris. Votre expert-comptable peut confirmer selon votre situation."
 	},
 	{
-		question: "Quelle est la différence entre Sérénité (29 €) et Visibilité & Confiance (49 €) ?",
+		question: "Pourquoi un abonnement plutôt qu'un site payé une fois ?",
 		answer:
-			"Sérénité comprend le site, les textes de ses pages rédigés à partir de vos réponses, son hébergement, l’optimisation du site pour Google, la fiche Google, une veille de visibilité et les modifications de contenu à volonté. Visibilité & Confiance ajoute l'édition directement sur la page, le support prioritaire, une aide à la rédaction de vos articles et nouveaux contenus, une modernisation annuelle et des analyses et optimisations plus approfondies pour Google et les réponses des assistants IA. Ce travail ne garantit ni une position dans Google ni une citation dans une réponse IA."
+			"Un site payé une fois, il faut ensuite l'héberger, le mettre à jour et le surveiller. Avec l'abonnement, je m'en occupe, et je continue à l'adapter. C'est d'autant plus utile que la façon dont on trouve un psychologue change vite, entre Google et les assistants IA."
+	},
+	{
+		question: "Je m'installe, est-ce le bon moment ?",
+		answer:
+			"C'est souvent à ce moment-là qu'on fait appel à moi. Vous ne payez rien pour la création, et l'abonnement ne commence qu'après la livraison du site. Vous pouvez aussi attendre d'être installé et revenir vers moi."
 	},
 	{
 		id: 'faq-modifications',
 		question: "Que signifient les modifications de contenu incluses ?",
 		answer:
-			"Dans les deux offres, les modifications de contenu sont à volonté : texte, photo, tarif, horaires ou lien RDV. Avec Visibilité & Confiance, elles sont traitées en priorité (support prioritaire) et le site est modernisé chaque année. L'ajout de nouvelles pages est inclus, sans frais. Seule une refonte complète du design reste hors abonnement et fait l'objet d'un devis."
+			"Les modifications de contenu sont à volonté : texte, photo, tarif, horaires ou lien RDV. L'ajout de nouvelles pages est inclus, sans frais, comme les ajustements courants du design. Une refonte complète du design après la livraison n'est pas comprise."
 	},
 	{
-		question: 'Le bouton de prise de rendez-vous est-il inclus dans Sérénité ?',
+		question: 'Le bouton de prise de rendez-vous est-il inclus ?',
 		answer:
 			"Oui. Si vous utilisez déjà Doctolib, Perfactive, Qare, Maiia, Calendly ou un autre outil compatible, j'intègre le bouton, le lien ou le widget disponible sur votre site. Je n'installe pas un agenda à votre place : l'abonnement à la plateforme de rendez-vous reste séparé.",
 	},
@@ -108,21 +111,21 @@ const tarifsFaqItems = [
 	{
 		question: "La visibilité sur Google est-elle incluse ?",
 		answer:
-			"Les deux offres comprennent l’optimisation du site pour Google, la fiche Google et une veille pour détecter et corriger les problèmes de visibilité. Visibilité & Confiance ajoute des analyses et optimisations plus approfondies pour Google et les réponses des assistants IA. Aucune position ni citation n'est garantie : les résultats dépendent aussi de votre ville, de la concurrence et des contenus publiés. La rédaction mensuelle d'articles à ma charge, les rapports SEO, les pages par ville et la publicité restent hors périmètre."
+			"Oui : l’optimisation du site pour Google, la fiche Google et une veille pour détecter et corriger les problèmes de visibilité sont comprises. Aucune position ni citation n'est garantie : les résultats dépendent aussi de votre ville, de la concurrence et des contenus publiés. La rédaction mensuelle d'articles à ma charge, les rapports SEO, les pages par ville et la publicité restent hors périmètre."
 	}
 ];
 ---
 
 <Layout image={tarifsHeroImage}
-	title="Tarifs Nicodev : 0 € de création, puis 29 ou 49 €/mois"
-	description="Aucun coût de base pour construire votre site psychologue. 0 € de frais de création, puis 29 € (Sérénité) ou 49 € (Visibilité) par mois, tout inclus."
+	title="Tarifs : votre site de psychologue à 29 € par mois"
+	description="0 € de création, puis 29 € par mois tout compris : hébergement, nom de domaine, maintenance et modifications. Sans engagement."
 >
 	<Fragment slot="head">
 		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 	</Fragment>
 	<Hero
-		title="Tarifs : 0 € pour construire le site"
-		subtitle={PRICING_LEAD}
+		title="0 € pour créer votre site, puis 29 € par mois"
+		subtitle="Je crée votre site et je m’en occupe. Vous vous occupez de vos patients."
 		variant="light"
 		breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'Tarifs' }]}
 		coverImage={tarifsHeroImage}
@@ -165,21 +168,24 @@ const tarifsFaqItems = [
 		</Fragment>
 	</Hero>
 
+	<OffersSection background="white" />
+
+
 	<section class="border-b border-border bg-white py-12 md:py-16">
 		<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
 			<h2 class="text-center font-heading text-2xl font-semibold text-foreground sm:text-3xl">
-				Ce que vous payez chaque mois
+				Un site à vous, sans la charge technique
 			</h2>
 			<p class="mx-auto mt-3 max-w-2xl text-center text-muted">
-				Pas une location de site. L’abonnement couvre la construction (0&nbsp;€ de facture de création), puis l’hébergement, la maintenance et le suivi.
+				Le site et le nom de domaine vous appartiennent. L’hébergement, la maintenance et le suivi sont pour moi.
 			</p>
 			<ul class="mt-8 grid gap-4 sm:grid-cols-3">
 				<li class="rounded-xl border border-border bg-surface px-5 py-4 text-sm text-muted">
-					<strong class="block font-semibold text-foreground">Inclus dès 29&nbsp;€</strong>
+					<strong class="block font-semibold text-foreground">Tout inclus à 29&nbsp;€</strong>
 					Site, CMS, fiche Google, référencement Google optimisé, bouton de rendez-vous, modifications de contenu à volonté.
 				</li>
 				<li class="rounded-xl border border-border bg-surface px-5 py-4 text-sm text-muted">
-					<strong class="block font-semibold text-foreground">Sans piège</strong>
+					<strong class="block font-semibold text-foreground">Sans engagement</strong>
 					Résiliation à tout moment. Le site et le nom de domaine vous appartiennent.
 				</li>
 				<li class="rounded-xl border border-border bg-surface px-5 py-4 text-sm text-muted">
@@ -190,16 +196,12 @@ const tarifsFaqItems = [
 			<div id="abonnement-deductible" class="mt-6 scroll-mt-24 rounded-xl border border-border bg-surface px-6 py-5">
 				<h3 class="font-semibold text-foreground">Une charge déductible au régime réel</h3>
 				<p class="mt-2 text-sm leading-relaxed text-muted">
-					Au <strong class="text-foreground">régime réel</strong> (déclaration contrôlée, formulaire 2035) ou en <strong class="text-foreground">société</strong>, l’abonnement est une dépense professionnelle&nbsp;: il se déduit de vos recettes et réduit le bénéfice sur lequel sont calculés l’impôt et les cotisations. À 49&nbsp;€/mois, ce sont 588&nbsp;€ par an en moins dans votre bénéfice. Vous recevez une facture chaque mois pour votre comptabilité.
+					Au <strong class="text-foreground">régime réel</strong> (déclaration contrôlée, formulaire 2035) ou en <strong class="text-foreground">société</strong>, l’abonnement est une dépense professionnelle&nbsp;: il se déduit de vos recettes et réduit le bénéfice sur lequel sont calculés l’impôt et les cotisations. Il vous revient donc moins cher que 29&nbsp;€ par mois. Vous recevez une facture chaque mois pour votre comptabilité.
 				</p>
 				<p class="mt-2 text-sm leading-relaxed text-muted">
 					En <strong class="text-foreground">micro-entreprise</strong>, les frais ne se déduisent pas un par un&nbsp;: l’abattement forfaitaire de 34&nbsp;% est censé les couvrir. Votre expert-comptable peut confirmer selon votre situation.
 				</p>
 			</div>
-			<blockquote class="mt-8 rounded-xl border border-border bg-surface px-6 py-5">
-				<p class="text-sm italic leading-relaxed text-muted">«&nbsp;{tarifsProof.quote}&nbsp;»</p>
-				<footer class="mt-3 text-sm font-medium text-foreground">{tarifsProof.author}</footer>
-			</blockquote>
 			<p class="mt-6 text-center">
 				<a
 					href="/diagnostic-gratuit/"
@@ -209,13 +211,11 @@ const tarifsFaqItems = [
 					data-analytics-location="pricing_reassurance"
 					data-lead-source="pricing-reassurance"
 				>
-					Incertain sur la formule&nbsp;? Demandez d’abord un diagnostic gratuit
+					Pas encore décidé&nbsp;? Demandez d’abord un diagnostic gratuit
 				</a>
 			</p>
 		</div>
 	</section>
-
-	<OffersSection background="white" />
 
 	<section class="section-y border-t border-border bg-white">
 		<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -245,7 +245,7 @@ const tarifsFaqItems = [
 					data-analytics-location="pricing_intro"
 					class="font-semibold text-primary underline underline-offset-4 hover:no-underline"
 				>diagnostic gratuit</a>
-				{' '}avant de choisir une formule.
+				{' '}avant de vous décider.
 			</p>
 			<div class="rounded-lg border border-border bg-muted/10 p-6 sm:p-8">
 				<h2 class="mb-4 text-lg font-semibold text-foreground sm:text-xl">
@@ -269,7 +269,7 @@ const tarifsFaqItems = [
 					</li>
 				</ul>
 				<p class="mt-4 text-sm text-muted sm:text-base">
-					Sérénité comprend un espace pour gérer vos contenus, l’optimisation du site pour Google, la fiche Google, une veille de visibilité et les <strong class="text-foreground">modifications de contenu à volonté</strong>. Visibilité &amp; Confiance ajoute l'édition directement sur la page, le <strong class="text-foreground">support prioritaire</strong>, une <strong class="text-foreground">aide à la rédaction</strong>, une modernisation annuelle et un travail de visibilité plus approfondi. Pour le détail de la réalisation, consultez la page <a href="/creation-site-internet-psychologue/" class="font-semibold text-primary underline underline-offset-4 hover:no-underline">création de site internet pour psychologue</a>. Pour Google, consultez la page <a href="/referencement-site-psychologue/" class="font-semibold text-primary underline underline-offset-4 hover:no-underline">référencement psychologue</a>. Pour les psychomotriciens&nbsp;: <a href="/site-internet-psychomotricien/" class="font-semibold text-primary underline underline-offset-4 hover:no-underline">site internet psychomotricien</a>.
+					L’abonnement comprend aussi un espace pour gérer vos contenus, l’optimisation du site pour Google, la fiche Google, une veille de visibilité et les <strong class="text-foreground">modifications de contenu à volonté</strong>. Pour le détail de la réalisation, consultez la page <a href="/creation-site-internet-psychologue/" class="font-semibold text-primary underline underline-offset-4 hover:no-underline">création de site internet pour psychologue</a>. Pour Google, consultez la page <a href="/referencement-site-psychologue/" class="font-semibold text-primary underline underline-offset-4 hover:no-underline">référencement psychologue</a>. Pour les psychomotriciens&nbsp;: <a href="/site-internet-psychomotricien/" class="font-semibold text-primary underline underline-offset-4 hover:no-underline">site internet psychomotricien</a>.
 				</p>
 			</div>
 		</div>
@@ -284,8 +284,8 @@ const tarifsFaqItems = [
 
 			<div class="prose prose-lg mx-auto text-muted space-y-6">
 				<p>
-					Les prix et le périmètre de chaque formule sont présentés ici pour vous permettre de choisir.
-					Vous savez ce qui est inclus, ce que vous pouvez modifier vous-même et ce qui nécessite un devis complémentaire.
+					Le prix et le contenu de l’abonnement sont présentés ici, sans option cachée.
+					Vous savez ce qui est inclus, ce que vous pouvez modifier vous-même et ce qui n’est pas compris.
 				</p>
 				<p>
 					Je travaille sur peu de projets à la fois, avec une attention réelle portée au contenu, à la
@@ -345,7 +345,7 @@ const tarifsFaqItems = [
 
 			<div class="prose prose-lg mx-auto text-muted mt-10">
 				<p>
-					Les sites s’appuient sur une base professionnelle sobre, puis sont ajustés avec soin selon votre identité, votre pratique et vos besoins. Ils sont optimisés pour tous les appareils et respectent les règles de communication des professions réglementées. La qualité demande du temps, et mes tarifs en sont le reflet exact.
+					Les sites s’appuient sur une base professionnelle sobre, puis sont ajustés avec soin selon votre identité, votre pratique et vos besoins. Ils sont optimisés pour tous les appareils et respectent les règles de communication des professions réglementées. 
 				</p>
 			</div>
 		</div>
@@ -423,7 +423,7 @@ const tarifsFaqItems = [
 						Le budget d’un site créé avec un outil dépend de la solution choisie : abonnement ou hébergement, nom de domaine et éventuelles options. À cela s’ajoute le temps pour choisir la structure, écrire les pages, régler le site, puis le tenir à jour. Avec WordPress auto-hébergé, il faut aussi choisir un hébergeur et suivre les mises à jour. Le périmètre et les coûts varient d’une solution à l’autre.
 					</p>
 					<p class="text-muted mt-3">
-						Nicodev s’adresse aux personnes qui préfèrent déléguer ce travail. L’abonnement regroupe la réalisation du site et les services récurrents de la formule choisie, pour un budget mensuel connu. Si vous aimez créer et gérer votre site, une solution DIY peut tout à fait vous convenir.
+						Nicodev s’adresse aux personnes qui préfèrent déléguer ce travail. L’abonnement regroupe la réalisation du site et les services récurrents, pour un budget mensuel connu. Si vous aimez créer et gérer votre site, une solution DIY peut tout à fait vous convenir.
 					</p>
 				</div>
 			</div>
@@ -440,7 +440,7 @@ const tarifsFaqItems = [
 	/>
 
 	<CtaSection
-		title="Pas sûr de la formule ?"
+		title="Une question avant de commencer ?"
 		description="Quatre questions suffisent pour un premier retour : site, fiche Google, et ce qui mérite d’être traité maintenant."
 		primaryButton={{ text: 'Demander un diagnostic gratuit', href: '/diagnostic-gratuit/', leadSource: 'pricing-final' }}
 		secondaryButton={{ text: 'Voir des sites réalisés', href: '/portfolio/' }}

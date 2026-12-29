@@ -83,7 +83,7 @@ const html = `<!DOCTYPE html>
   <header>
     <div class="brand">Nicolas Devaux — Nicodev</div>
     <h1>Conditions Générales de Vente</h1>
-    <p class="meta">Dernière mise à jour : 28 décembre 2026 · ${siteUrl}/cgv/</p>
+    <p class="meta">Dernière mise à jour : 29 décembre 2026 · ${siteUrl}/cgv/</p>
   </header>
 
   <h2>Article 1 – Objet et champ d'application</h2>
@@ -100,25 +100,23 @@ const html = `<!DOCTYPE html>
   </p>
 
   <h2>Article 3 – Description des prestations</h2>
-  <p>Le prestataire propose deux formules d'abonnement mensuel (détails et périmètre à jour sur la page Tarifs du site) :</p>
+  <p>Le prestataire propose une formule d'abonnement mensuel (détails et périmètre à jour sur la page Tarifs du site) :</p>
   <ul>
     <li>
-      <strong>Offre « Sérénité » (29 € TTC / mois)</strong> : site professionnel, interface d'administration (CMS), référencement Google optimisé, fiche Google, veille de visibilité (détection et correction des problèmes), rédaction initiale des textes des pages à partir des réponses du client, soumise à sa validation, hébergement et nom de domaine gérés, sécurité et sauvegardes, des modifications de contenu à volonté dans les conditions précisées à l'article 6.
-    </li>
-    <li>
-      <strong>Offre « Visibilité &amp; Confiance » (49 € TTC / mois)</strong> : inclut les éléments de l'offre Sérénité, avec un support prioritaire, un SEO expert et du GEO (outils de suivi supplémentaires, citabilité pour Google et les IA, sans garantie de citation), une aide à la rédaction (relecture, reformulation, suggestions de contenus), le traitement prioritaire des modifications de contenu et une modernisation annuelle, telles que décrites sur le site.
+      <strong>Offre « Sérénité » (29 € TTC / mois)</strong> : site professionnel, interface d'administration (CMS), référencement Google optimisé, fiche Google, veille de visibilité sur Google et dans les réponses des assistants IA (détection et correction des problèmes, sans garantie de position ni de citation), rédaction initiale des textes des pages à partir des réponses du client, soumise à sa validation, hébergement et nom de domaine gérés, sécurité et sauvegardes, des modifications de contenu à volonté dans les conditions précisées à l'article 6.
     </li>
   </ul>
-  <p>Dans chacune de ces formules, le client choisit soit l'un des modèles de site présentés sur la page Modèles du site, adapté à sa pratique, soit un design entièrement personnalisé. Le tarif de l'abonnement est le même dans les deux cas.</p>
-  <p>Le prestataire peut en outre proposer, sur invitation, des offres réservées à certains clients, notamment ceux dont le site a été réalisé avant la mise en place des formules ci-dessus. Le prix et le périmètre de ces offres sont précisés sur la page de souscription communiquée au client ; elles sont soumises aux présentes CGV pour tout le reste.</p>
+  <p>L'offre « Visibilité &amp; Confiance » (49 € TTC / mois) n'est plus proposée aux nouveaux clients depuis le 29 décembre 2026. Les abonnements en cours à cette date se poursuivent au prix et dans le périmètre convenus lors de la souscription.</p>
+			<p>Le client choisit soit l'un des modèles de site présentés sur la page Modèles du site, adapté à sa pratique, soit un design entièrement personnalisé. Le tarif de l'abonnement est le même dans les deux cas.</p>
+  <p>Le prestataire peut en outre proposer, sur invitation, des offres réservées à certains clients, notamment ceux dont le site a été réalisé avant la mise en place de la formule ci-dessus. Le prix et le périmètre de ces offres sont précisés sur la page de souscription communiquée au client ; elles sont soumises aux présentes CGV pour tout le reste.</p>
   <p>Les prestations hors périmètre décrit (refonte complète du design, création de fonctionnalités sur mesure non prévues au brief) font l'objet d'un devis séparé, dans les conditions de l'article 6.</p>
 
   <h2>Article 4 – Tarifs et modalités de paiement</h2>
   <p>
-    Les tarifs en vigueur sont ceux affichés sur le site au jour de la souscription : <strong>29 € TTC / mois</strong> pour l'offre Sérénité et <strong>49 € TTC / mois</strong> pour l'offre Visibilité &amp; Confiance. Tous les montants sont exprimés TTC.
+    Les tarifs en vigueur sont ceux affichés sur le site au jour de la souscription : <strong>29 € TTC / mois</strong> pour l'offre Sérénité. Tous les montants sont exprimés TTC.
   </p>
   <p>
-    La création et la mise en ligne initiale du site sont <strong>incluses dans l'abonnement</strong>. Sauf convention écrite contraire, la facturation de l'abonnement prend effet après la livraison du site conformément aux modalités communiquées lors de la souscription (aucun frais d'installation distinct de ces formules n'est facturé dans le cadre standard décrit sur le site).
+    La création et la mise en ligne initiale du site sont <strong>incluses dans l'abonnement</strong>. Sauf convention écrite contraire, la facturation de l'abonnement prend effet après la livraison du site conformément aux modalités communiquées lors de la souscription (aucun frais d'installation distinct de cet abonnement n'est facturé dans le cadre standard décrit sur le site).
   </p>
   <p>
     L'abonnement est facturé mensuellement. Les prestations hors abonnement décrites aux articles 3 et 6 ne sont réalisées qu'après acceptation par le client d'un devis préalable.
@@ -131,10 +129,10 @@ const html = `<!DOCTYPE html>
 
   <h2>Article 6 – Corrections initiales et modifications dans le temps</h2>
   <p>
-    La livraison inclut un cycle de corrections (aller-retour) portant sur les ajustements de textes, sections et style prévus dans le brief initial. Toute demande ultérieure hors du périmètre des offres fait l'objet d'un devis préalable, dans les conditions de l'article 4.
+    La livraison inclut un cycle de corrections (aller-retour) portant sur les ajustements de textes, sections et style prévus dans le brief initial. Toute demande ultérieure hors du périmètre de l'offre fait l'objet d'un devis préalable, dans les conditions de l'article 4.
   </p>
   <p>
-    Les deux abonnements incluent, sans frais supplémentaires, des modifications de contenu à volonté (textes, coordonnées, tarifs, horaires, photos, lien ou widget de rendez-vous) ainsi que l'ajout de nouvelles pages. Seule une refonte complète du design demandée après la livraison reste hors périmètre et fait l'objet d'un devis accepté.
+    L'abonnement inclut, sans frais supplémentaires, des modifications de contenu à volonté (textes, coordonnées, tarifs, horaires, photos, lien ou widget de rendez-vous) ainsi que l'ajout de nouvelles pages. Seule une refonte complète du design demandée après la livraison reste hors périmètre et fait l'objet d'un devis accepté.
   </p>
 
   <h2>Article 7 – Durée et résiliation</h2>
@@ -193,7 +191,7 @@ const html = `<!DOCTYPE html>
 
   <h2>Article 13 – Acceptation</h2>
   <p>
-    L'acceptation des présentes CGV résulte de la commande ou de la souscription à l'une des formules proposées. Elles prévalent sur tout document du client à caractère contradictoire.
+    L'acceptation des présentes CGV résulte de la commande ou de la souscription à l'offre proposée. Elles prévalent sur tout document du client à caractère contradictoire.
   </p>
 
   <footer>

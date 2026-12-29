@@ -131,6 +131,6 @@ Un accompagnement devient utile quand le site doit soutenir une installation, pr
 
 L’objectif n’est pas de produire un site spectaculaire. C’est de permettre à une personne qui ne vous connaît pas de comprendre, sans effort superflu, qui vous êtes et comment entrer en contact avec vous. Mais il faut aussi penser à la suite : un site publiable n’est pas automatiquement trouvable, et une adresse gratuite sur une plateforme n’est pas votre propre domaine. Design, contenus, référencement et choix du nom de domaine se répondent ; les traiter ensemble demande davantage que de remplir un modèle. C’est précisément ce qui rend le projet exigeant : il faut faire des choix, les tester et parfois renoncer à des éléments auxquels on tenait.
 
-Si vous souhaitez comparer les formules et ce qu’elles comprennent, [consultez les tarifs](/tarifs/).
+Si vous souhaitez voir le prix et ce qu’il comprend, [consultez les tarifs](/tarifs/).
 
 Pour aller plus loin, vous pouvez lire [l’analyse de 17 sites de psychologues](/blog/analyse-17-sites-psychologues/) ou l’article sur [les limites du site fait soi-même](/blog/faire-son-site-soi-meme-psychologue/).

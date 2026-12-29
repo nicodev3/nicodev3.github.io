@@ -111,14 +111,14 @@ Prenons une psychologue qui encaisse **40 000 €** par an, avec un cabinet en v
 | Expert-comptable | 1 000 € |
 | Agenda en ligne, visio, téléphone | 1 000 € |
 | Formation et documentation | 600 € |
-| Site internet (abonnement à 49 € / mois) | 588 € |
+| Site internet (abonnement à 29 € / mois) | 348 € |
 | Assurance RC professionnelle | 300 € |
-| **Total des frais réels** | **16 088 €** |
+| **Total des frais réels** | **15 848 €** |
 
 - **En micro-BNC**, l’abattement de 34 % compte **13 600 €** de frais, quels que soient ses frais réels.
-- **Au réel**, elle déduit **16 088 €**, soit près de **2 500 € de plus**. Et ce, avant même la déduction de ses cotisations sociales, qui s’ajoute au réel.
+- **Au réel**, elle déduit **15 848 €**, soit environ **2 250 € de plus**. Et ce, avant même la déduction de ses cotisations sociales, qui s’ajoute au réel.
 
-Avec un cabinet en sous-location à 250 € par mois, le total tomberait autour de 8 300 € : là, le micro resterait plus avantageux. Tout dépend donc de votre loyer.
+Avec un cabinet en sous-location à 250 € par mois, le total tomberait autour de 8 000 € : là, le micro resterait plus avantageux. Tout dépend donc de votre loyer.
 
 Les cotisations sociales ne se calculent pas de la même façon dans les deux régimes. Pour une comparaison complète, regardez les scénarios chiffrés de l’article sur le [salaire du psychologue libéral](/blog/salaire-psychologue-liberal/), puis faites une simulation avec un comptable ou sur le [simulateur de l’URSSAF](https://mon-entreprise.urssaf.fr/simulateurs).
 
@@ -130,7 +130,7 @@ Le site internet est une dépense professionnelle comme une autre : il sert à p
 - **Une création facturée en une fois**, pour un montant important, peut selon les cas être traitée comme un **investissement à amortir** sur plusieurs années. La déduction est alors étalée, et c’est à votre comptable de trancher.
 - **L’hébergement et le nom de domaine** payés à part restent des dépenses courantes, déductibles chaque année.
 
-C’est le modèle retenu par Nicodev : 0 € de construction, puis un abonnement à 29 ou 49 € par mois, avec une facture chaque mois. Au réel ou en société, il entre directement dans vos charges ([détail sur la page tarifs](/tarifs/#abonnement-deductible)).
+C’est le modèle retenu par Nicodev : 0 € de construction, puis un abonnement à 29 € par mois, avec une facture chaque mois. Au réel ou en société, il entre directement dans vos charges ([détail sur la page tarifs](/tarifs/#abonnement-deductible)).
 
 En micro-BNC, en revanche, ni l’abonnement ni l’achat ne se déduisent séparément : l’abattement de 34 % est censé couvrir l’ensemble de vos frais, site compris.
 

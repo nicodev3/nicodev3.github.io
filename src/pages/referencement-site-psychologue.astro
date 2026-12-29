@@ -43,12 +43,12 @@ const faqItems: {
 	{
 		question: 'Faut-il un blog pour référencer un site psychologue ?',
 		answer:
-			"Ce n'est pas obligatoire pour démarrer, mais un blog aide à couvrir des recherches locales et des questions fréquentes (installation, visibilité, fiche Google). Les deux offres incluent un CMS pour publier. L'offre Visibilité & Confiance ajoute une aide à la rédaction et des idées d'articles, sans rédaction mensuelle à ma charge.",
+			"Ce n'est pas obligatoire pour démarrer, mais un blog aide à couvrir des recherches locales et des questions fréquentes (installation, visibilité, fiche Google). L'abonnement inclut un CMS pour publier, sans rédaction mensuelle à ma charge.",
 	},
 	{
 		question: "Combien coûte le référencement d'un site psychologue, et est-il inclus ?",
 		answer:
-			"Les fondations SEO, la fiche Google, le CMS et une veille de visibilité (je détecte et je corrige) sont inclus dans la création de site, dès 29 €/mois. L'offre Visibilité & Confiance à 49 €/mois ajoute un support prioritaire, un SEO expert, du GEO (être cité dans les réponses des IA) et une aide à la rédaction, sans garantie de position ni de citation. Méfiez-vous des forfaits SEO opaques vendus en sus sans périmètre clair.",
+			"Les fondations SEO, la fiche Google, le CMS et une veille de visibilité (je détecte et je corrige) sont inclus dans l'abonnement à 29 €/mois. Aucune position ni citation n'est garantie. Méfiez-vous des forfaits SEO opaques vendus en sus sans périmètre clair.",
 		link: { href: '/tarifs/', label: 'Voir les tarifs' },
 	},
 	{
@@ -107,7 +107,7 @@ const serviceSchema = {
 	'@type': 'Service',
 	name: 'Référencement site psychologue, SEO local et visibilité Google',
 	description:
-		'Référencement d’un site de psychologue : site optimisé pour Google, fiche Google et veille dès 29 €/mois. L’offre à 49 €/mois ajoute le support prioritaire, le SEO expert, le GEO et l’aide à la rédaction, sans garantie de place.',
+		'Référencement d’un site de psychologue : site optimisé pour Google, fiche Google et veille inclus dans l’abonnement à 29 €/mois, sans garantie de place.',
 	provider: {
 		'@type': 'Person',
 		name: 'Nicolas Devaux',
@@ -121,11 +121,9 @@ const serviceSchema = {
 		audienceType: 'Psychologues, psychothérapeutes (titre + RPPS) et psychomotriciens en libéral',
 	},
 	offers: {
-		'@type': 'AggregateOffer',
+		'@type': 'Offer',
 		priceCurrency: 'EUR',
-		lowPrice: '29',
-		highPrice: '49',
-		offerCount: 2,
+		price: '29',
 		url: new URL('/tarifs/', baseUrl).href,
 	},
 	url: pageUrl,
@@ -199,7 +197,7 @@ const inlineLink = 'font-medium text-foreground underline decoration-primary/40 
 
 <Layout
 	title="Référencement site psychologue : SEO local et fiche Google"
-	description="Référencement naturel pour psychologue libéral : site, SEO local et fiche Google. Bases dès 29 €/mois, SEO expert et GEO à 49 €/mois, sans garantie de position."
+	description="Référencement naturel pour psychologue libéral : site, SEO local et fiche Google. Inclus dans l’abonnement à 29 €/mois, sans garantie de position."
 	image={refOgWebp}
 >
 	<Fragment slot="head">
@@ -263,17 +261,17 @@ const inlineLink = 'font-medium text-foreground underline decoration-primary/40 
 		<div class="shell-layout">
 			<header class="mx-auto max-w-3xl text-center">
 				<h2 id="referencement-offre-heading" class="font-heading text-3xl font-semibold text-foreground sm:text-4xl">
-					Inclus dès 29&nbsp;€, approfondi à 49&nbsp;€
+					Inclus dans l’abonnement à 29&nbsp;€
 				</h2>
 				<p class="mt-4 text-lg leading-relaxed text-muted text-pretty">
 					Je suis Nicolas Devaux, psychologue et développeur web. Avec Nicodev, je crée et référence les sites
 					des psychologues, psychothérapeutes et psychomotriciens en libéral, partout en France.
-					Les fondations du référencement sont comprises dans la création du site, dès la formule Sérénité.
+					Les fondations du référencement sont comprises dans la création du site, sans supplément.
 				</p>
 			</header>
-			<div class="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-2">
+			<div class="mx-auto mt-10 max-w-xl">
 				<div class="rounded-xl border border-border bg-white p-6 shadow-sm sm:p-8">
-					<h3 class="font-heading text-xl font-semibold text-foreground">Sérénité</h3>
+					<h3 class="font-heading text-xl font-semibold text-foreground">Site et référencement</h3>
 					<p class="mt-1 font-heading text-4xl font-semibold text-foreground">
 						29&nbsp;€<span class="text-base font-normal text-muted">&nbsp;/mois</span>
 					</p>
@@ -281,23 +279,10 @@ const inlineLink = 'font-medium text-foreground underline decoration-primary/40 
 						<li>Structure SEO du site (titres, performances, données structurées)</li>
 						<li>Fiche Google Business Profile</li>
 						<li>CMS pour publier</li>
-						<li>Veille de visibilité&nbsp;: je détecte et je corrige</li>
+						<li>Veille de visibilité sur Google et dans les assistants IA&nbsp;: je détecte et je corrige</li>
 					</ul>
 				</div>
-				<div class="rounded-xl border-2 border-primary/40 bg-white p-6 shadow-sm sm:p-8">
-					<h3 class="font-heading text-xl font-semibold text-foreground">Visibilité &amp; Confiance</h3>
-					<p class="mt-1 font-heading text-4xl font-semibold text-primary-foreground">
-						49&nbsp;€<span class="text-base font-normal text-muted">&nbsp;/mois</span>
-					</p>
-					<ul class="mt-5 space-y-2 leading-relaxed text-muted">
-						<li>Tout ce qui est inclus dès 29&nbsp;€</li>
-						<li>Support prioritaire</li>
-						<li>SEO expert, plus d’outils d’analyse</li>
-						<li>GEO&nbsp;: être cité dans les réponses des IA</li>
-						<li>Aide à la rédaction&nbsp;: relecture, reformulation, idées d’articles</li>
-					</ul>
 				</div>
-			</div>
 			<p class="mx-auto mt-6 max-w-3xl text-center text-muted text-pretty">
 				Sans garantie de place dans Google. Non inclus&nbsp;: la rédaction mensuelle de vos articles, les pages par ville, la publicité.
 			</p>

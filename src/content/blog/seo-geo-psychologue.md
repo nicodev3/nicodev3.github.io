@@ -140,7 +140,7 @@ Le reste technique (vitesse du site, réglages, ce que Google et les assistants 
 
 **Signe douteux :** « pack GEO », « premier dans ChatGPT », recettes secrètes, textes génériques produits en série « pour les IA ».
 
-**Côté Nicodev**, dans l’offre [Visibilité & Confiance (49 €/mois)](/tarifs/#tarifs-offres), le **SEO expert et le GEO** font partie du même travail : site lisible, textes clairs, suivi de ce que Google et les assistants montrent pour un cabinet. Pour aller plus loin sur le détail, voir [l’article sur les Aperçus IA](/blog/apercus-ia-google-psychologue/) et [le guide local](/blog/psychologue-premier-google-ville/).
+**Côté Nicodev**, l’[abonnement à 29 €/mois](/tarifs/#tarifs-offres) comprend les bases du **SEO et du GEO** : site lisible, textes clairs, veille de ce que Google et les assistants montrent pour un cabinet. Pour aller plus loin sur le détail, voir [l’article sur les Aperçus IA](/blog/apercus-ia-google-psychologue/) et [le guide local](/blog/psychologue-premier-google-ville/).
 
 ## Ce que vous pouvez faire cette semaine
 

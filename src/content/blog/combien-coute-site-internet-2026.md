@@ -1,7 +1,7 @@
 ---
 title: "Combien coûte un site pour psychologue en 2026 ?"
-seoTitle: "Combien coûte un site pour psychologue ? 0 € puis 29 ou 49 €"
-description: "0 € de construction, puis 29 ou 49 €/mois tout inclus. Fourchettes 2026 : DIY, freelance, agence. Comparez avant de choisir."
+seoTitle: "Combien coûte un site pour psychologue ? 0 € puis 29 €"
+description: "0 € de construction, puis 29 €/mois tout inclus. Fourchettes 2026 : DIY, freelance, agence. Comparez avant de choisir."
 pubDate: "2026-02-22"
 updatedDate: "2026-09-24"
 author: "Nicolas Devaux"
@@ -10,11 +10,11 @@ tags: ["site web cabinet", "installation en libéral"]
 
 faq:
   - question: "Combien coûte un site pour psychologue ?"
-    answer: "Selon la méthode : environ 50 à 375 € la première année en DIY, 29 ou 49 €/mois en abonnement tout inclus (Nicodev), ou 1 000 à 3 000 € en prestation classique (freelance/agence). Le coût réel dépend surtout du temps passé, de la maintenance et du niveau d'accompagnement."
+    answer: "Selon la méthode : environ 50 à 375 € la première année en DIY, 29 €/mois en abonnement tout inclus (Nicodev), ou 1 000 à 3 000 € en prestation classique (freelance/agence). Le coût réel dépend surtout du temps passé, de la maintenance et du niveau d'accompagnement."
   - question: "Combien coûte un site internet pour psychologue en 2026 ?"
-    answer: "En 2026, comptez 50 à 375 € la première année en DIY, 348 à 588 €/an en abonnement tout inclus (29 ou 49 €/mois), ou 1 000 à 3 000 € en prestation classique. L'hébergement et la maintenance restent à prévoir hors abonnement."
+    answer: "En 2026, comptez 50 à 375 € la première année en DIY, 348 €/an en abonnement tout inclus (29 €/mois), ou 1 000 à 3 000 € en prestation classique. L'hébergement et la maintenance restent à prévoir hors abonnement."
   - question: "Quel est le prix d'un site internet pour psychologue ?"
-    answer: "Un site vitrine professionnel (4 à 10 pages) coûte en général 900 à 2 500 € en prestation ponctuelle, ou 29 à 49 €/mois en formule tout inclus. Une simple carte de visite en une page se situe plutôt entre 400 et 1 200 €."
+    answer: "Un site vitrine professionnel (4 à 10 pages) coûte en général 900 à 2 500 € en prestation ponctuelle, ou 29 €/mois en formule tout inclus. Une simple carte de visite en une page se situe plutôt entre 400 et 1 200 €."
   - question: "Combien coûte un site web psychologue si on le fait soi-même ?"
     answer: "Comptez environ 10 à 45 €/mois d'abonnement plateforme, 10 à 30 €/an de nom de domaine, et surtout plusieurs jours à plusieurs semaines de travail. Budget financier souvent 120 à 500 € la première année, hors valeur du temps passé."
   - question: "Wix, WordPress ou Simplébo : combien ça coûte pour un psychologue ?"
@@ -24,20 +24,20 @@ faq:
   - question: "Combien coûte la maintenance d'un site pour psychologue ?"
     answer: "En prestation classique, la maintenance technique se facture souvent 30 à 120 €/mois en plus de l'hébergement (8 à 40 €/mois). Certaines formules tout inclus (abonnement mensuel) regroupent hébergement, mises à jour et support dans un tarif unique."
   - question: "Faut-il payer la création en une fois ou par abonnement ?"
-    answer: "Les deux modèles existent. Le paiement unique (1 000 à 3 000 €) donne un site livré, mais l'hébergement et la maintenance restent à prévoir. L'abonnement (ex. 29 ou 49 €/mois) lisse le budget et inclut souvent création, hébergement, domaine et suivi."
+    answer: "Les deux modèles existent. Le paiement unique (1 000 à 3 000 €) donne un site livré, mais l'hébergement et la maintenance restent à prévoir. L'abonnement (ex. 29 €/mois) lisse le budget et inclut souvent création, hébergement, domaine et suivi."
   - question: "Quel budget prévoir pour un site + référencement local ?"
     answer: "Au-delà du site, un accompagnement SEO local peut ajouter 150 à 600 €/mois selon l'intensité. Pour un cabinet standard, commencer avec un site sobre, une fiche Google complète et une cohérence NAP suffit souvent avant d'investir dans du SEO mensuel lourd."
   - question: "Un site à 29 €/mois est-il suffisant pour un psychologue ?"
-    answer: "Pour un site vitrine sobre (présentation, consultations, infos pratiques, contact, CMS, référencement Google optimisé, fiche Google et veille de visibilité), oui. L'offre à 49 €/mois ajoute un support prioritaire, un SEO expert et du GEO avec plus d'outils et une aide à la rédaction, sans garantir une place dans Google ni une citation dans une IA."
+    answer: "Pour un site vitrine sobre (présentation, consultations, infos pratiques, contact, CMS, référencement Google optimisé, fiche Google et veille de visibilité), oui. Aucune place dans Google ni citation dans une IA n'est garantie."
   - question: "Quel budget prévoir pour la création d'un site web de cabinet ?"
-    answer: "Pour un site vitrine standard en libéral, comptez souvent 50 à 500 € la première année en DIY, 29 à 49 €/mois en abonnement tout inclus, ou 1 000 à 3 000 € en prestation classique. Le bon budget dépend du temps que vous acceptez de consacrer après la mise en ligne."
+    answer: "Pour un site vitrine standard en libéral, comptez souvent 50 à 500 € la première année en DIY, 29 €/mois en abonnement tout inclus, ou 1 000 à 3 000 € en prestation classique. Le bon budget dépend du temps que vous acceptez de consacrer après la mise en ligne."
   - question: "Faut-il budgéter le site en même temps que l'installation en libéral ?"
     answer: "Oui, au moins comme poste optionnel. Le site n'est pas obligatoire dès le jour 1, mais dès que vous voulez être trouvé hors bouche-à-oreille, il devient un levier de visibilité. Beaucoup le préparent en parallèle des démarches ARS / INPI, sans le mettre en ligne trop tôt."
 ---
 
 *Temps de lecture : 9 minutes*
 
-> **Chez Nicodev : 0 € pour construire le site, puis 29 ou 49 €/mois tout inclus.**  
+> **Chez Nicodev : 0 € pour construire le site, puis 29 €/mois tout inclus.**  
 > Voir les [tarifs](/tarifs/) et la [création de site internet pour psychologue](/creation-site-internet-psychologue/). *L’article ci-dessous* décrit les **fourchettes du marché** pour situer un budget réaliste en libéral, sans remplacer un devis personnalisé.
 
 Avant d'ouvrir un cabinet ou de refondre sa présence en ligne, beaucoup de psychologues tapent **combien coûte un site pour psychologue**, autrement dit, quel **prix** prévoir pour la **création d’un site web** de cabinet, sans exploser le budget ni découvrir des frais cachés six mois plus tard.
@@ -46,7 +46,7 @@ Avant d'ouvrir un cabinet ou de refondre sa présence en ligne, beaucoup de psyc
 > | Option | Budget indicatif | Ce qu'il faut retenir |
 > | --- | --- | --- |
 > | **DIY** (Wix, WordPress…) | 50 à 375 € la 1ʳᵉ année + beaucoup de temps | Économique sur le papier, risque de rendu générique |
-> | **Abonnement tout inclus** (Nicodev) | 0 € de construction, puis 29 ou 49 €/mois | Création incluse, hébergement, domaine, maintenance |
+> | **Abonnement tout inclus** (Nicodev) | 0 € de construction, puis 29 €/mois | Création incluse, hébergement, domaine, maintenance |
 > | **Freelance / prestation classique** | 1 000 à 3 000 € au lancement | Bon rendu possible, maintenance souvent en plus |
 > | **Agence** | Souvent au-delà de 3 000 € | Pertinent surtout pour des besoins complexes |
 
@@ -73,7 +73,7 @@ En pratique, le **coût d’un site pour psychologue** se répartit en trois gra
 | Méthode | Fourchette 1ʳᵉ année | Temps de votre côté | Visibilité / rendu |
 | --- | --- | --- | --- |
 | Faire soi-même | 50 à 375 € | Élevé (plusieurs jours à semaines) | Variable |
-| Abonnement accompagné | 348 à 588 € (29 ou 49 €/mois) | Faible | Professionnel, pensé psychologues |
+| Abonnement accompagné | 348 € (29 €/mois) | Faible | Professionnel, pensé psychologues |
 | Prestation classique | 1 000 à 3 000 €+ | Faible à modéré | Bon potentiel si bien cadré |
 
 Ces chiffres sont des **ordres de grandeur** pour un site vitrine standard (présentation, consultations, infos pratiques, contact). Ils ne couvrent pas un e-commerce, un blog très volumineux ou une stratégie SEO mensuelle intensive.
@@ -97,10 +97,10 @@ Si vous hésitez encore entre fiche Google, Doctolib et site, le [diagnostic gra
 Si vous cherchez simplement un repère clair, voici la lecture la plus utile pour un cabinet libéral :
 
 - **moins de 500 € la première année** : possible si vous faites beaucoup vous-même, mais le coût réel se déplace vers votre temps, la rédaction et les réglages ;
-- **29 à 49 €/mois** : cohérent si vous voulez un site professionnel accompagné, avec hébergement, maintenance et suivi inclus ;
+- **29 €/mois** : cohérent si vous voulez un site professionnel accompagné, avec hébergement, maintenance et suivi inclus ;
 - **1 000 à 3 000 € au lancement** : classique pour une prestation ponctuelle, à condition de vérifier ce qui est compris après la mise en ligne.
 
-Pour comparer avec mes formules concrètes, vous pouvez consulter la page [tarifs site internet psychologue](/tarifs/). Si vous voulez d'abord comprendre ce qui est inclus dans la création, la structure des pages et l'accompagnement, la page [création de site internet pour psychologue](/creation-site-internet-psychologue/) détaille l'offre.
+Pour comparer avec mon offre, vous pouvez consulter la page [tarifs site internet psychologue](/tarifs/). Si vous voulez d'abord comprendre ce qui est inclus dans la création, la structure des pages et l'accompagnement, la page [création de site internet pour psychologue](/creation-site-internet-psychologue/) détaille l'offre.
 
 Le bon budget n'est donc pas seulement le prix de création. C'est le coût total pour obtenir un site clair, maintenu, crédible sur mobile et capable de soutenir la visibilité de votre cabinet.
 
@@ -190,7 +190,7 @@ Pour un psychologue qui veut faire simple, tous ces postes ne sont pas obligatoi
 
 ## Freelance, agence, plateforme, ou solution accompagnée ?
 
-<div class="not-prose mt-6 rounded-lg border border-border bg-surface p-6"><div class="grid grid-cols-1 gap-4 md:grid-cols-2"><div class="rounded-lg border border-border bg-white/60 p-5"><div class="flex items-start justify-between gap-4"><h3 class="text-base font-semibold text-foreground">Plateforme en autonomie</h3><span class="inline-flex rounded-full bg-muted/10 px-3 py-1 text-xs font-semibold text-muted">à partir d'environ 10 €/mois</span></div><p class="mt-3 text-sm text-muted"><strong class="text-foreground">Temps :</strong> élevé</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Rendu / visibilité :</strong> variable (structure, mobile, réglages SEO à gérer)</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Idéal si :</strong> vous acceptez d'apprendre et de gérer les détails</p></div><div class="rounded-lg border border-border bg-white/60 p-5"><div class="flex items-start justify-between gap-4"><h3 class="text-base font-semibold text-foreground">Freelance / prestation classique</h3><span class="inline-flex rounded-full bg-muted/10 px-3 py-1 text-xs font-semibold text-muted">1000 à 3000&nbsp;€</span></div><p class="mt-3 text-sm text-muted"><strong class="text-foreground">Temps :</strong> faible à modéré</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Rendu / visibilité :</strong> bon potentiel SEO local si la structure et le contenu sont prévus dès le départ (puis suivi à prévoir)</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Idéal si :</strong> vous déléguez avec un cadrage clair</p></div><div class="rounded-md border border-primary/30 bg-primary/5 p-5"><div class="flex items-start justify-between gap-4"><h3 class="text-base font-semibold text-foreground">Mes offres</h3><span class="inline-flex rounded-full bg-primary-foreground text-on-primary px-3 py-1 text-xs font-semibold">29 € / 49 €</span></div><p class="mt-3 text-sm text-muted"><strong class="text-foreground">Offres :</strong> <span class="font-semibold text-foreground">Sérénité</span> (29 € / mois) ou <span class="font-semibold text-foreground">Visibilité &amp; Confiance</span> (49 € / mois)</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Temps :</strong> faible (je m'occupe de l'essentiel)</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Rendu / visibilité :</strong> professionnel, pensé psychologues (hébergement + accompagnement + suivi)</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Idéal si :</strong> vous voulez un budget prévisible et moins de charge mentale</p></div></div></div>
+<div class="not-prose mt-6 rounded-lg border border-border bg-surface p-6"><div class="grid grid-cols-1 gap-4 md:grid-cols-2"><div class="rounded-lg border border-border bg-white/60 p-5"><div class="flex items-start justify-between gap-4"><h3 class="text-base font-semibold text-foreground">Plateforme en autonomie</h3><span class="inline-flex rounded-full bg-muted/10 px-3 py-1 text-xs font-semibold text-muted">à partir d'environ 10 €/mois</span></div><p class="mt-3 text-sm text-muted"><strong class="text-foreground">Temps :</strong> élevé</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Rendu / visibilité :</strong> variable (structure, mobile, réglages SEO à gérer)</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Idéal si :</strong> vous acceptez d'apprendre et de gérer les détails</p></div><div class="rounded-lg border border-border bg-white/60 p-5"><div class="flex items-start justify-between gap-4"><h3 class="text-base font-semibold text-foreground">Freelance / prestation classique</h3><span class="inline-flex rounded-full bg-muted/10 px-3 py-1 text-xs font-semibold text-muted">1000 à 3000&nbsp;€</span></div><p class="mt-3 text-sm text-muted"><strong class="text-foreground">Temps :</strong> faible à modéré</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Rendu / visibilité :</strong> bon potentiel SEO local si la structure et le contenu sont prévus dès le départ (puis suivi à prévoir)</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Idéal si :</strong> vous déléguez avec un cadrage clair</p></div><div class="rounded-md border border-primary/30 bg-primary/5 p-5"><div class="flex items-start justify-between gap-4"><h3 class="text-base font-semibold text-foreground">Mon offre</h3><span class="inline-flex rounded-full bg-primary-foreground text-on-primary px-3 py-1 text-xs font-semibold">29 € / mois</span></div><p class="mt-3 text-sm text-muted"><strong class="text-foreground">Offre :</strong> une seule formule à 29 € / mois, sans frais de création</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Temps :</strong> faible (je m'occupe de l'essentiel)</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Rendu / visibilité :</strong> professionnel, pensé psychologues (hébergement + accompagnement + suivi)</p><p class="mt-1 text-sm text-muted"><strong class="text-foreground">Idéal si :</strong> vous voulez un budget prévisible et moins de charge mentale</p></div></div></div>
 
 > Repère : quel que soit le format, la création n'est pas tout. Si votre objectif est d'être trouvé sur Google, prévoyez un minimum de maintenance technique et (selon la concurrence locale) un peu de SEO éditorial.
 
@@ -226,10 +226,7 @@ En clair, **on paie moins en argent, mais on prend souvent le risque d'obtenir u
 
 Entre le "tout seul" et la prestation classique, il existe une option plus simple : **partir sur une base professionnelle déjà pensée pour les psychologues, avec accompagnement**.
 
-**Dans mes offres**, vous pouvez avoir :
-
-- un **offre Sérénité à 29 € / mois** (site, CMS, référencement Google optimisé, fiche Google, veille de visibilité),
-- un **offre Visibilité & Confiance à 49 € / mois** (support prioritaire, SEO expert et GEO, aide à la rédaction).
+**Mon offre** tient en une seule formule, à **29 € / mois** : site, textes rédigés à partir de vos réponses, CMS, référencement Google optimisé, fiche Google, veille de visibilité et modifications de contenu à volonté.
 
 Concrètement, cela permet de rester dans un budget accessible tout en évitant :
 - de partir d'une page blanche,
@@ -257,13 +254,12 @@ Le vrai coût ici, c'est surtout votre temps, avec un risque supplémentaire : i
 
 ### Option 2 : vous voulez un cadre pro sans gros budget
 
-- offre Sérénité : **29 € / mois**
-- offre Visibilité & Confiance : **49 € / mois**
+- abonnement Nicodev : **29 € / mois**, sans frais de création ni engagement
 
-Selon la formule choisie, vous bénéficiez d'un cadre professionnel avec hébergement, CMS, référencement Google optimisé, fiche Google et veille de visibilité. L'offre à 49 €/mois ajoute un support prioritaire, un SEO expert et du GEO (plus d'outils) et une aide à la rédaction.
+Vous bénéficiez d'un cadre professionnel avec hébergement, CMS, référencement Google optimisé, fiche Google et veille de visibilité.
 Vous gardez un budget prévisible, sans devoir apprendre toute la partie technique, ni porter seul la qualité finale du rendu.
 
-Le détail des deux formules est disponible sur la page [tarifs](/tarifs/). Pour voir comment l'accompagnement se déroule concrètement, ouvrez aussi la page [création site internet psychologue](/creation-site-internet-psychologue/).
+Le détail est disponible sur la page [tarifs](/tarifs/). Pour voir comment l'accompagnement se déroule concrètement, ouvrez aussi la page [création site internet psychologue](/creation-site-internet-psychologue/).
 
 ### Option 3 : vous déléguez une prestation classique
 
@@ -291,11 +287,11 @@ Ces réponses donnent rapidement une enveloppe cohérente.
 
 ### Combien coûte un site internet pour psychologue en 2026 ?
 
-Entre **50 et 375 € la première année** en DIY, **29 ou 49 €/mois** en abonnement tout inclus, ou **1 000 à 3 000 €** en prestation classique. Le bon choix dépend surtout du temps que vous acceptez de consacrer à la technique et à la rédaction.
+Entre **50 et 375 € la première année** en DIY, **29 €/mois** en abonnement tout inclus, ou **1 000 à 3 000 €** en prestation classique. Le bon choix dépend surtout du temps que vous acceptez de consacrer à la technique et à la rédaction.
 
 ### Quel est le prix d'un site vitrine professionnel ?
 
-Pour 4 à 10 pages (accueil, approche, consultations, infos pratiques, contact), comptez **900 à 2 500 €** en prestation ponctuelle, ou **29 à 49 €/mois** si vous préférez un budget lissé avec maintenance incluse.
+Pour 4 à 10 pages (accueil, approche, consultations, infos pratiques, contact), comptez **900 à 2 500 €** en prestation ponctuelle, ou **29 €/mois** si vous préférez un budget lissé avec maintenance incluse.
 
 ### Wix, WordPress ou Simplébo : que paie-t-on vraiment ?
 
@@ -311,7 +307,7 @@ En prestation classique : **30 à 120 €/mois** de maintenance + **8 à 40 €/
 
 ### Quel budget prévoir pour la création d’un site web de cabinet ?
 
-Pour une vitrine standard en libéral : **50 à 500 €** la première année en DIY, **29 à 49 €/mois** en abonnement tout inclus, ou **1 000 à 3 000 €** en prestation classique. Le bon budget dépend surtout du temps que vous acceptez de consacrer après la mise en ligne.
+Pour une vitrine standard en libéral : **50 à 500 €** la première année en DIY, **29 €/mois** en abonnement tout inclus, ou **1 000 à 3 000 €** en prestation classique. Le bon budget dépend surtout du temps que vous acceptez de consacrer après la mise en ligne.
 
 ### Faut-il budgéter le site en même temps que l’installation en libéral ?
 
@@ -331,7 +327,7 @@ En 2026, un site de psychologue peut rester simple, efficace et raisonnable en b
 
 > Pour un psychologue, un site vitrine clair et professionnel devrait en général rester dans un budget mesuré, surtout si le besoin technique est simple.
 
-Si vous cherchez une option simple pour votre cabinet : [tarifs Nicodev](/tarifs/) (0 € puis 29 ou 49 €/mois) et [création de site internet pour psychologue](/creation-site-internet-psychologue/). Le [diagnostic gratuit](/diagnostic-gratuit/) permet de cadrer avant de choisir. Pour la visibilité Google au-delà du site : [référencement site psychologue](/referencement-site-psychologue/).
+Si vous cherchez une option simple pour votre cabinet : [tarifs Nicodev](/tarifs/) (0 € puis 29 €/mois) et [création de site internet pour psychologue](/creation-site-internet-psychologue/). Le [diagnostic gratuit](/diagnostic-gratuit/) permet de cadrer avant de choisir. Pour la visibilité Google au-delà du site : [référencement site psychologue](/referencement-site-psychologue/).
 
 ---
 

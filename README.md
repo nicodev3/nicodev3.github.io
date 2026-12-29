@@ -92,7 +92,7 @@ Le site est entièrement responsive et optimisé pour :
 |----------|-------------|-------------|
 | `PUBLIC_FORMSPREE_*` | En production | URLs des formulaires Formspree |
 | `PUBLIC_STRIPE_PAYMENT_LINK_SERENITE` | Non | Lien Stripe Payment Link — offre Sérénité (29 €/mois) |
-| `PUBLIC_STRIPE_PAYMENT_LINK_VISIBILITE` | Non | Lien Stripe Payment Link — offre Visibilité (49 €/mois) |
+| `PUBLIC_STRIPE_PAYMENT_LINK_VISIBILITE` | Non | Lien Stripe Payment Link — ancienne offre à 49 €/mois, fermée aux nouveaux clients (pages privées `/ton-site/` seulement) |
 
 Sans les liens Stripe, les cartes d’offre affichent uniquement le bouton vers `/devis/`.
 Sur Cloudflare Pages, ajoutez les mêmes variables dans *Settings → Environment variables*.

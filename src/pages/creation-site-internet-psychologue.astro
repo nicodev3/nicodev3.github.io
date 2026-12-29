@@ -26,7 +26,7 @@ const faqSchema = {
 			name: 'Y a-t-il un coût de base pour la construction du site ?',
 			acceptedAnswer: {
 				'@type': 'Answer',
-				text: 'Non. 0 EUR de frais de création : vous ne recevez pas de facture pour construire le site. Vous payez uniquement 29 EUR ou 49 EUR par mois selon la formule, après la livraison.',
+				text: 'Non. 0 EUR de frais de création : vous ne recevez pas de facture pour construire le site. Vous payez uniquement 29 EUR par mois, après la livraison.',
 			},
 		},
 		{
@@ -34,7 +34,7 @@ const faqSchema = {
 			name: "Combien coûte la création d'un site internet pour psychologue ?",
 			acceptedAnswer: {
 				'@type': 'Answer',
-				text: "Aucun coût de base : 0 EUR de frais de création. Ensuite un abonnement tout inclus, 29 EUR/mois (Sérénité : création, hébergement, CMS, référencement Google optimisé, fiche Google, veille de visibilité) ou 49 EUR/mois (Visibilité & Confiance : + support prioritaire, SEO expert, GEO, aide à la rédaction).",
+				text: "Aucun coût de base : 0 EUR de frais de création. Ensuite un abonnement tout inclus, 29 EUR/mois : création, hébergement, CMS, référencement Google optimisé, fiche Google, veille de visibilité et modifications à volonté.",
 			},
 		},
 		{
@@ -106,7 +106,7 @@ const faqSchema = {
 			name: 'Faut-il rédiger tout le contenu soi-même ?',
 			acceptedAnswer: {
 				'@type': 'Answer',
-				text: "Non : vous répondez à un formulaire guidé, puis je rédige les textes des pages en respectant votre ton. Vous validez chaque texte avant la mise en ligne. C'est inclus dans les deux formules.",
+				text: "Non : vous répondez à un formulaire guidé, puis je rédige les textes des pages en respectant votre ton. Vous validez chaque texte avant la mise en ligne. C'est inclus dans l'abonnement.",
 			},
 		},
 		{
@@ -133,7 +133,7 @@ const serviceSchema = {
 	'@type': 'Service',
 	name: 'Création de site internet pour psychologue',
 	description:
-		'Création ou refonte de site internet pour psychologues, psychothérapeutes et psychomotriciens : 0 EUR de frais de construction, puis 29 ou 49 EUR par mois tout inclus (textes rédigés à partir des réponses du praticien, rendez-vous, hébergement, SEO).',
+		'Création ou refonte de site internet pour psychologues, psychothérapeutes et psychomotriciens : 0 EUR de frais de construction, puis 29 EUR par mois tout inclus (textes rédigés à partir des réponses du praticien, rendez-vous, hébergement, SEO).',
 	provider: {
 		'@type': 'Person',
 		name: 'Nicolas Devaux',
@@ -147,11 +147,9 @@ const serviceSchema = {
 		audienceType: 'Psychologues, psychothérapeutes et psychomotriciens en libéral',
 	},
 	offers: {
-		'@type': 'AggregateOffer',
+		'@type': 'Offer',
 		priceCurrency: 'EUR',
-		lowPrice: '29',
-		highPrice: '49',
-		offerCount: 2,
+		price: '29',
 		url: new URL('/tarifs/', baseUrl).href,
 	},
 	url: pageUrl,
@@ -173,8 +171,8 @@ const breadcrumbSchema = {
 ---
 
 <Layout
-	title="Création site internet psychologue : 0 €, puis dès 29 €/mois"
-	description="Création de site internet pour psychologue : 0 € de construction, puis 29 ou 49 €/mois. Textes, hébergement et référencement inclus, en 5 jours."
+	title="Création site internet psychologue : 0 €, puis 29 €/mois"
+	description="Création de site internet pour psychologue : 0 € de construction, puis 29 €/mois. Textes, hébergement et référencement inclus, en 5 jours."
 	image={psychologueImage}
 >
 	<Fragment slot="head">
@@ -185,7 +183,7 @@ const breadcrumbSchema = {
 
 	<Hero
 		title="Création de site internet pour psychologue"
-		subtitle="0 € de construction, puis 29 ou 49 €/mois, en 5 jours. Pour psychologues, psychothérapeutes (RPPS) et psychomotriciens."
+		subtitle="0 € de construction, puis 29 €/mois, en 5 jours. Pour psychologues, psychothérapeutes (RPPS) et psychomotriciens."
 		breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'Création de site internet pour psychologue' }]}
 		coverImage={psychologueImage}
 		coverImageAlt="Exemple de site sobre pour une psychologue en libéral"
@@ -220,7 +218,7 @@ const breadcrumbSchema = {
 				</li>
 				<li>
 					<span class="inline-flex items-center rounded-full border border-border/90 bg-background/70 px-3 py-1.5 text-sm text-muted shadow-sm backdrop-blur-sm">
-						29 ou 49&nbsp;€/mois
+						29&nbsp;€/mois
 					</span>
 				</li>
 				<li>
@@ -281,7 +279,7 @@ const breadcrumbSchema = {
 			<header class="mx-auto max-w-3xl text-center">
 				<p class="type-eyebrow mb-3 text-muted">L’offre</p>
 				<h2 id="creation-offre-heading" class="font-heading text-3xl font-semibold text-foreground sm:text-4xl">
-					0&nbsp;€ de construction, puis 29 ou 49&nbsp;€ par mois
+					0&nbsp;€ de construction, puis 29&nbsp;€ par mois
 				</h2>
 				<p class="mt-4 text-lg leading-relaxed text-muted">
 					Un confrère qui connaît votre cadre plutôt qu’une agence multi-métiers&nbsp;: je suis psychologue,
@@ -289,9 +287,9 @@ const breadcrumbSchema = {
 				</p>
 			</header>
 
-			<div class="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-2">
+			<div class="mx-auto mt-10 max-w-xl">
 				<div class="rounded-xl border border-border bg-white p-6 shadow-sm">
-					<p class="type-label-mono text-muted">Sérénité</p>
+					<p class="type-label-mono text-muted">Tout compris</p>
 					<p class="mt-2 text-3xl font-semibold text-foreground">29&nbsp;€/mois</p>
 					<p class="mt-1 text-sm text-muted">après 0&nbsp;€ de construction</p>
 					<ul class="mt-4 space-y-2 text-sm leading-relaxed text-muted">
@@ -302,23 +300,12 @@ const breadcrumbSchema = {
 						<li>Modifications de contenu à volonté</li>
 					</ul>
 				</div>
-				<div class="rounded-xl border border-primary/30 bg-white p-6 shadow-sm">
-					<p class="type-label-mono text-primary">Visibilité &amp; Confiance</p>
-					<p class="mt-2 text-3xl font-semibold text-foreground">49&nbsp;€/mois</p>
-					<p class="mt-1 text-sm text-muted">après 0&nbsp;€ de construction</p>
-					<ul class="mt-4 space-y-2 text-sm leading-relaxed text-muted">
-						<li>Tout ce qui est inclus dans Sérénité</li>
-						<li>Support prioritaire, SEO expert et GEO</li>
-						<li>Aide à la rédaction&nbsp;: relecture, reformulation, idées</li>
-						<li>Modifications à volonté, traitées en priorité, et modernisation annuelle</li>
-					</ul>
 				</div>
-			</div>
 
 			<p class="mx-auto mt-6 max-w-4xl text-center text-sm leading-relaxed text-muted sm:text-base">
 				Le site, le nom de domaine et les contenus vous appartiennent. Si vous résiliez, je vous remets une copie
 				exploitable. Délai&nbsp;: 5 jours, avec un modèle comme avec un design entièrement personnalisé.
-				Chaque formule inclut la fiche Google, un référencement Google optimisé et une veille de visibilité.
+				L’abonnement inclut la fiche Google, un référencement Google optimisé et une veille de visibilité.
 				Au régime réel ou en société, l’abonnement est une charge professionnelle déductible (<a
 					href="/tarifs/#abonnement-deductible"
 					class="font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
@@ -336,7 +323,7 @@ const breadcrumbSchema = {
 				<div class="rounded-xl border border-border bg-white p-5">
 					<h3 class="font-heading text-xl font-semibold text-foreground">Un design entièrement personnalisé</h3>
 					<p class="mt-3 text-sm leading-relaxed text-muted">
-						Aucun modèle ne vous ressemble&nbsp;? Le design est dessiné pour votre cabinet, sur le même socle technique. Même tarif que les modèles (0&nbsp;€ de construction, puis 29&nbsp;€ ou 49&nbsp;€ par mois) et même délai&nbsp;: 5 jours.
+						Aucun modèle ne vous ressemble&nbsp;? Le design est dessiné pour votre cabinet, sur le même socle technique. Même tarif que les modèles (0&nbsp;€ de construction, puis 29&nbsp;€ par mois) et même délai&nbsp;: 5 jours.
 					</p>
 					<p class="mt-3 text-sm"><a href="/diagnostic-gratuit/" class="font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary">Demander un diagnostic gratuit →</a></p>
 				</div>
@@ -393,7 +380,7 @@ const breadcrumbSchema = {
 					href="/tarifs/"
 					class="btn-outline-accent inline-flex items-center justify-center rounded-xl border-2 border-primary px-6 py-3 text-sm font-semibold text-foreground hover:bg-background"
 				>
-					Comparer les formules
+					Voir les tarifs
 				</a>
 			</div>
 			<p class="mt-4 text-center text-sm text-muted">
@@ -440,7 +427,7 @@ const breadcrumbSchema = {
 
 				<h2>Qui rédige les textes de votre site&nbsp;?</h2>
 				<p>
-					Je rédige les textes des pages à partir de vos réponses, dans les deux formules et sans supplément.
+					Je rédige les textes des pages à partir de vos réponses, sans supplément.
 					Vous n’avez pas à partir d’une page blanche, et rien n’est publié sans votre accord.
 				</p>
 				<ol>
@@ -449,8 +436,8 @@ const breadcrumbSchema = {
 					<li><strong>Vous relisez, vous corrigez, vous validez</strong> chaque texte avant la mise en ligne.</li>
 				</ol>
 				<p>
-					Ensuite, l’offre Visibilité &amp; Confiance ajoute une aide pour vos propres contenus&nbsp;: relecture, reformulation et idées d’articles.
-					La rédaction mensuelle d’articles à votre place n’est incluse dans aucune formule.
+					Ensuite, vous pouvez publier vos propres articles depuis l’interface d’administration.
+					La rédaction mensuelle d’articles à votre place n’est pas incluse.
 				</p>
 
 				<h2>Pourquoi confier la création à un confrère psychologue&nbsp;?</h2>
@@ -555,9 +542,8 @@ const breadcrumbSchema = {
 				<h2>Combien coûte la création d’un site internet pour psychologue&nbsp;?</h2>
 				<p>
 					Chez Nicodev, <strong>il n’y a pas de coût de base</strong> pour construire le site&nbsp;: 0&nbsp;€ de frais de
-					création. Vous payez ensuite un <strong>abonnement mensuel tout inclus</strong>, 29&nbsp;€ (Sérénité) ou
-					49&nbsp;€ (Visibilité &amp; Confiance)&nbsp;: pas de devis opaque ni de facture de maintenance surprise six mois
-					plus tard. Le détail des formules est sur la page <a href="/tarifs/">Tarifs</a>, et l&apos;article <a href="/blog/combien-coute-site-internet-2026/">combien coûte un site en 2026</a> compare avec les autres offres.
+					création. Vous payez ensuite un <strong>abonnement mensuel tout inclus</strong>, 29&nbsp;€&nbsp;: pas de devis opaque ni de facture de maintenance surprise six mois
+					plus tard. Le détail est sur la page <a href="/tarifs/">Tarifs</a>, et l&apos;article <a href="/blog/combien-coute-site-internet-2026/">combien coûte un site en 2026</a> compare avec les autres offres.
 				</p>
 				<div class="not-prose my-6 rounded-xl border border-primary/25 bg-surface p-5">
 					<p class="font-heading text-xl font-semibold text-foreground">Votre site vous appartient</p>
@@ -590,13 +576,13 @@ const breadcrumbSchema = {
 
 				<h2>Référencement et visibilité locale</h2>
 				<p>
-					Chaque site est livré avec un référencement Google optimisé, une fiche Google et une veille de visibilité&nbsp;: titres, descriptions, performances mobiles, données structurées, plan de site, détection et correction des problèmes. L’offre Visibilité &amp; Confiance ajoute un <strong>support prioritaire</strong>, un <strong>SEO expert et du GEO</strong> (plus d’outils, citabilité Google et IA) et une <strong>aide à la rédaction</strong>, sans garantir une place dans Google ni une citation dans une IA. La page{' '}
+					Chaque site est livré avec un référencement Google optimisé, une fiche Google et une veille de visibilité&nbsp;: titres, descriptions, performances mobiles, données structurées, plan de site, détection et correction des problèmes. Aucune place dans Google ni citation dans une IA n’est garantie. La page{' '}
 					<a href="/referencement-site-psychologue/">référencement site psychologue</a> précise le cadre. Les articles <a href="/blog/google-business-profile-psychologue/">fiche Google Business Profile</a> et <a href="/blog/psychologue-premier-google-ville/">visibilité locale sur Google</a> restent les lectures les plus détaillées côté blog.
 				</p>
 
 				<h2>Questions fréquentes</h2>
-				<p><strong>Y a-t-il un coût de base pour la construction du site&nbsp;?</strong> Non. 0&nbsp;€ de frais de création&nbsp;: vous ne recevez pas de facture pour construire le site. Vous payez uniquement 29&nbsp;EUR ou 49&nbsp;EUR par mois selon la formule, après la livraison.</p>
-				<p><strong>Combien coûte la création d’un site internet pour psychologue&nbsp;?</strong> 0&nbsp;€ de construction, puis un abonnement tout inclus&nbsp;: 29&nbsp;EUR/mois (Sérénité&nbsp;: CMS, référencement Google optimisé, fiche Google, veille de visibilité) ou 49&nbsp;EUR/mois (Visibilité &amp; Confiance&nbsp;: support prioritaire, SEO expert, GEO, aide à la rédaction). Détail sur <a href="/tarifs/">Tarifs</a>.</p>
+				<p><strong>Y a-t-il un coût de base pour la construction du site&nbsp;?</strong> Non. 0&nbsp;€ de frais de création&nbsp;: vous ne recevez pas de facture pour construire le site. Vous payez uniquement 29 EUR par mois, après la livraison.</p>
+				<p><strong>Combien coûte la création d’un site internet pour psychologue&nbsp;?</strong> 0&nbsp;€ de construction, puis un abonnement tout inclus&nbsp;: 29&nbsp;EUR/mois (CMS, référencement Google optimisé, fiche Google, veille de visibilité, modifications à volonté). Détail sur <a href="/tarifs/">Tarifs</a>.</p>
 				<p><strong>Que comprend la prestation&nbsp;?</strong> Arborescence adaptée, textes rédigés à partir de vos réponses, design sobre, CMS, intégration RDV, référencement Google optimisé, fiche Google, hébergement, domaine et maintenance, le tout dans l’abonnement.</p>
 				<p><strong>Le site convient-il aussi aux psychothérapeutes et aux psychomotriciens&nbsp;?</strong> Oui&nbsp;: psychologues, psychothérapeutes (titre + RPPS) et psychomotriciens. Les psychopraticiens et praticiens sans titre de psychothérapeute ne font pas partie de l’offre. Page dédiée&nbsp;: <a href="/site-internet-psychomotricien/">psychomotriciens</a>.</p>
 				<p><strong>Combien de temps pour créer un site de psychologue&nbsp;?</strong> 5 jours entre le premier échange et la mise en ligne, avec un modèle comme avec un design entièrement personnalisé.</p>
@@ -605,7 +591,7 @@ const breadcrumbSchema = {
 				<p><strong>Faut-il un site si j’ai déjà Doctolib&nbsp;?</strong> Les deux jouent des rôles complémentaires&nbsp;: Doctolib réserve, le site explique et rassure. Voir le <a href="/blog/site-internet-psychologue-doctolib/">comparatif site internet vs Doctolib</a>.</p>
 				<p><strong>Quelles pages mettre sur un site de psychologue&nbsp;?</strong> Accueil, présentation de votre approche, consultations proposées, informations pratiques et contact, le détail s’adapte à votre cabinet libéral. Le guide <a href="/blog/site-internet-psychologues/">site internet pour psychologue</a> les passe en revue.</p>
 				<p><strong>Est-ce compatible avec la déontologie des psychologues&nbsp;?</strong> Oui&nbsp;: le code de déontologie encadre la manière de se présenter, il n’interdit pas d’avoir un site. Les contenus restent informatifs et sobres, sans affirmation de résultat.</p>
-				<p><strong>Faut-il rédiger tout le contenu soi-même&nbsp;?</strong> Non&nbsp;: vous répondez à un formulaire guidé, puis je rédige les textes des pages en respectant votre ton. Vous validez chaque texte avant la mise en ligne. C’est inclus dans les deux formules.</p>
+				<p><strong>Faut-il rédiger tout le contenu soi-même&nbsp;?</strong> Non&nbsp;: vous répondez à un formulaire guidé, puis je rédige les textes des pages en respectant votre ton. Vous validez chaque texte avant la mise en ligne. C’est inclus dans l'abonnement.</p>
 				<p><strong>Combien de temps avant d’être visible sur Google&nbsp;?</strong> Le site peut être indexé en quelques semaines&nbsp;; une présence locale stable demande souvent plusieurs mois de régularité (fiche Google + site cohérents). Voir le <a href="/blog/guide-complet-visibilite-en-ligne-psychologues/">guide visibilité</a>.</p>
 				<p><strong>Le site appartient-il au psychologue&nbsp;?</strong> Oui. Le site, son nom de domaine et ses contenus vous appartiennent. Si vous résiliez, vous récupérez une copie exploitable pour le faire héberger auprès du prestataire de votre choix.</p>
 			</div>

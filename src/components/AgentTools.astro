@@ -4,7 +4,7 @@
  * Les formulaires (diagnostic, devis, contact) sont exposés à part, en déclaratif (toolname / tooldescription).
  * Données tirées des sources partagées pour ne pas dupliquer prix ni coordonnées.
  */
-import { PRICING_HEADLINE, PRICING_LEAD, SERENITE_MONTHLY, VISIBILITE_MONTHLY, SETUP_FEE_AMOUNT } from '../data/pricing';
+import { PRICING_HEADLINE, PRICING_LEAD, SERENITE_MONTHLY, SETUP_FEE_AMOUNT } from '../data/pricing';
 import { WHATSAPP_DISPLAY, WHATSAPP_HREF } from '../data/contact';
 
 const origin = 'https://nicodev.fr';
@@ -15,8 +15,7 @@ const offers = {
 	fraisDeCreation: SETUP_FEE_AMOUNT,
 	formules: [
 		{ id: 'serenite', nom: 'Sérénité', prixMensuel: SERENITE_MONTHLY },
-		{ id: 'visibilite-confiance', nom: 'Visibilité & Confiance', prixMensuel: VISIBILITE_MONTHLY },
-	],
+		],
 	resiliation: 'Possible à tout moment. Le site, le domaine et les contenus appartiennent au client.',
 	pageTarifs: `${origin}/tarifs/`,
 	pageTarifsMarkdown: `${origin}/tarifs.md`,
@@ -40,7 +39,7 @@ const contact = {
 				name: 'consulter_offres',
 				title: 'Offres et tarifs',
 				description:
-					'Formules et tarifs des sites internet pour psychologues, psychothérapeutes et psychomotriciens proposés par Nicolas Devaux.',
+					'Tarif et contenu de l’abonnement pour les sites internet pour psychologues, psychothérapeutes et psychomotriciens proposés par Nicolas Devaux.',
 				result: offers,
 			},
 			{

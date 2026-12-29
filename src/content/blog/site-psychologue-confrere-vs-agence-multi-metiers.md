@@ -54,4 +54,4 @@ Si vous comparez les budgets, l'article [combien coûte un site internet pour ps
 - [Création de site internet pour psychologue](/creation-site-internet-psychologue/), offre, déroulement, FAQ
 - [Diagnostic gratuit](/diagnostic-gratuit/), priorités sans engagement
 - [Site internet psychomotricien](/site-internet-psychomotricien/), page dédiée
-- [Tarifs](/tarifs/), formules Sérénité et Visibilité & Confiance
+- [Tarifs](/tarifs/), une seule formule à 29 €/mois

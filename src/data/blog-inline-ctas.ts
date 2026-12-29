@@ -30,7 +30,7 @@ export const BLOG_INLINE_CTAS: Record<string, BlogInlineCtaConfig> = {
     variant: 'budget',
   },
   'wix-wordpress-simplebo-psychologue': {
-    beforeHeading: 'Sérénité à 29 € et Visibilité à 49 €',
+    beforeHeading: 'Nicodev à 29 € par mois',
     variant: 'budget',
   },
   'comment-trouver-premiers-patients-psychologue': {
