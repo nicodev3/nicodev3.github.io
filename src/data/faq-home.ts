@@ -23,9 +23,9 @@ export const homeFaqItems: HomeFaqItem[] = [
 	},
 	{
 		id: 'faq-diagnostic',
-		question: 'Comment se passe le diagnostic gratuit ?',
+		question: 'Que se passe-t-il quand je vous parle de mon projet ?',
 		answer:
-			'Vous répondez en ligne à 4 questions sur votre cabinet et votre présence actuelle. Je vous fais un retour sous 48 h : clarté de vos informations essentielles, visibilité locale (site, fiche Google, profils en ligne) et trois recommandations adaptées à votre situation, avec ou sans site. C’est gratuit et sans engagement.',
+			'Vous répondez en ligne à 4 questions, et je vous réponds personnellement sous 48 h ouvrées. Si vous vous installez, je vous dis par quoi commencer et si un site vous est déjà utile. Si vous avez déjà un site, je vous en fais un diagnostic : clarté des informations, visibilité locale, et trois recommandations. C’est gratuit et sans engagement.',
 	},
 	{
 		id: 'faq-psychologue',

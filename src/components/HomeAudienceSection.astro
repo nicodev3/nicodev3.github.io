@@ -1,10 +1,10 @@
 ---
 import { ArrowRight } from '@lucide/astro';
-import { DIAGNOSTIC_SITUATIONS } from '../data/diagnostic';
+import { DIAGNOSTIC_EXISTING_SITE, DIAGNOSTIC_SITUATIONS } from '../data/diagnostic';
 
 /**
  * Les trois situations du formulaire de diagnostic : chacune dit ce que je fais,
- * puis ouvre le diagnostic avec la situation déjà choisie (?situation=…).
+ * puis ouvre le formulaire avec la situation déjà choisie (?situation=…).
  */
 type SituationValue = (typeof DIAGNOSTIC_SITUATIONS)[number]['value'];
 
@@ -85,7 +85,7 @@ const situations: {
 								data-analytics-location={`home_audience_${value}`}
 								data-lead-source="home-audience"
 							>
-								Faire le diagnostic pour cette situation
+								{value === DIAGNOSTIC_EXISTING_SITE ? 'Demander un diagnostic gratuit de mon site' : 'Parler de mon projet'}
 								<span class="sr-only">&nbsp;: {labelOf(value)}</span>
 								<ArrowRight class="h-4 w-4 shrink-0" stroke-width={1.75} aria-hidden="true" />
 							</a>

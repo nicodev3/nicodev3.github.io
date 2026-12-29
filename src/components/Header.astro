@@ -38,8 +38,8 @@ const { links = defaultLinks } = Astro.props;
 
 const projectCta = {
 	href: '/diagnostic-gratuit/',
-	label: 'Demander un diagnostic gratuit',
-	ariaLabel: 'Demander un diagnostic gratuit',
+	label: 'Parler de mon projet',
+	ariaLabel: 'Parler de mon projet',
 };
 
 /** Chemin sans slash final sauf racine. */
@@ -181,8 +181,7 @@ function navLinkIsActive(href: string): boolean {
 					data-lead-source="header"
 					class="site-nav-cta btn-primary-solid shrink-0 touch-manipulation items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
 				>
-					<span class="site-nav-cta-short">Diagnostic gratuit</span>
-					<span class="site-nav-cta-long">{projectCta.label}</span>
+					{projectCta.label}
 				</a>
 			</div>
 
@@ -197,7 +196,8 @@ function navLinkIsActive(href: string): boolean {
 				data-lead-source="header"
 				class="site-nav-cta-mobile btn-primary-solid min-h-11 shrink-0 touch-manipulation items-center justify-center rounded-xl px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
 			>
-				Diagnostic<span class="site-nav-cta-mobile-more">&nbsp;gratuit</span>
+				<span class="site-nav-cta-mobile-short">Mon projet</span>
+				<span class="site-nav-cta-mobile-more">{projectCta.label}</span>
 			</a>
 
 			<button
@@ -652,7 +652,7 @@ function navLinkIsActive(href: string): boolean {
 <style is:global>
 	/* em units follow the header's font size, including enlarged browser text. */
 	.site-header { container: site-header / inline-size; }
-	.site-nav-desktop, .site-nav-cta, .site-nav-cta-long { display: none; }
+	.site-nav-desktop, .site-nav-cta { display: none; }
 	/* Mobile : un accès court au diagnostic à côté du menu (le tiroir garde la version longue). */
 	.site-nav-cta-mobile { display: none; }
 	.site-nav-cta-mobile-more { display: none; }
@@ -660,8 +660,9 @@ function navLinkIsActive(href: string): boolean {
 	@container site-header (min-width: 23em) {
 		.site-nav-cta-mobile { display: inline-flex; }
 	}
-	/* « Diagnostic gratuit » dès que la place le permet : « Diagnostic » seul sonne clinique. */
-	@container site-header (min-width: 26em) {
+	/* Version complète dès que la place le permet. */
+	@container site-header (min-width: 28em) {
+		.site-nav-cta-mobile-short { display: none; }
 		.site-nav-cta-mobile-more { display: inline; }
 	}
 	@container site-header (min-width: 48em) {
@@ -670,10 +671,6 @@ function navLinkIsActive(href: string): boolean {
 	}
 	@container site-header (min-width: 64em) {
 		.site-nav-cta { display: inline-flex; }
-	}
-	@container site-header (min-width: 80em) {
-		.site-nav-cta-short { display: none; }
-		.site-nav-cta-long { display: inline; }
 	}
 
 	.site-nav-group__chevron {

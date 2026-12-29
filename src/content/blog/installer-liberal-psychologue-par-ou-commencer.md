@@ -158,7 +158,7 @@ La cohérence des informations (**nom, adresse, téléphone**) entre ces canaux 
   <h2 class="mt-3 font-heading text-2xl font-semibold leading-tight text-foreground sm:text-3xl">Pas encore de site ? Faites d’abord le point sur votre présence en ligne.</h2>
   <p class="mt-3 max-w-3xl text-base leading-relaxed text-muted">Fiche Google, profil Doctolib, cohérence des informations : je vous indique ce qui mérite d’être revu, avec ou sans projet de site.</p>
   <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-    <a href="/diagnostic-gratuit/" class="btn-primary-solid inline-flex items-center justify-center rounded-lg px-5 py-3 font-semibold" data-lead-source="guide-installation-mid" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="guide_installation_mid">Diagnostic visibilité gratuit</a>
+    <a href="/diagnostic-gratuit/" class="btn-primary-solid inline-flex items-center justify-center rounded-lg px-5 py-3 font-semibold" data-lead-source="guide-installation-mid" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="guide_installation_mid">Parler de mon projet</a>
     <a href="/creation-site-internet-psychologue/" class="btn-outline-accent inline-flex items-center justify-center rounded-lg border-2 border-primary bg-white px-5 py-3 font-semibold text-foreground hover:bg-surface" data-umami-event="lead_click_secondary_from_guide_installation_mid">Création de site psychologue</a>
   </div>
 </div>
@@ -196,7 +196,7 @@ Commence par le cadrage (public, cadre, rythme, charges fixes, simulation de sé
 
 Le site n’est pas une obligation légale. En pratique, c’est souvent le premier point de contact avec les patients, et il structure ensuite la fiche Google, Doctolib, les cartes de visite, les mails. Un site sobre (titre, approche, publics, modalités) suffit largement ; l’intérêt, c’est aussi de ne pas dépendre uniquement des plateformes.
 
-Si tu hésites entre soigner d’abord la fiche Google ou créer un site, un <a href="/diagnostic-gratuit/" data-lead-source="guide-installation-plan" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="guide_installation_plan">diagnostic visibilité</a> permet de prioriser. Voir aussi [création de site psychologue](/creation-site-internet-psychologue/) et les [tarifs](/tarifs/).
+Si tu hésites entre soigner d’abord la fiche Google ou créer un site, <a href="/diagnostic-gratuit/" data-lead-source="guide-installation-plan" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="guide_installation_plan">parle-moi de ton projet</a> : je t’aide à prioriser. Voir aussi [création de site psychologue](/creation-site-internet-psychologue/) et les [tarifs](/tarifs/).
 
 ## Ce qui complique souvent les premiers mois
 

@@ -129,7 +129,7 @@ L’IA peut aider à structurer, mais le texte publié doit rester le vôtre. 58
 
 L’IA ne remplace pas le site du psychologue : elle en fait le lieu où une recommandation se transforme, ou non, en prise de contact. Être trouvé reste nécessaire. Mais ce qui fera la différence, c’est ce que le patient découvre ensuite : un cadre clair, une parole professionnelle, une personne reconnaissable.
 
-Si vous souhaitez un regard extérieur sur votre site actuel, le [diagnostic gratuit](/diagnostic-gratuit/) est un bon point de départ. Et si vous envisagez une création ou une refonte, l’offre est présentée sur la page [création de site pour psychologue](/creation-site-internet-psychologue/) et sur la page [tarifs](/tarifs/).
+Si vous souhaitez un regard extérieur sur votre site actuel, le [diagnostic gratuit](/diagnostic-gratuit/?situation=site-peu-visibilite) est un bon point de départ. Et si vous envisagez une création ou une refonte, l’offre est présentée sur la page [création de site pour psychologue](/creation-site-internet-psychologue/) et sur la page [tarifs](/tarifs/).
 
 ## À lire aussi
 

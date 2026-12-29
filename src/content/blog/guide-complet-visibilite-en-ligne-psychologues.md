@@ -31,7 +31,7 @@ Vous exercez en libéral (ou vous préparez à l’installation) et vous voulez 
 
 Ce texte ne remplace pas une analyse personnalisée de votre situation, mais il vous donne un **cadre** : quoi mettre en place, dans quel ordre, et où lire la suite.
 
-## Quand demander un diagnostic plutôt que tout faire seul ?
+## Quand demander un avis plutôt que tout faire seul ?
 
 Vous pouvez lire ce guide et avancer en autonomie. C’est même une bonne première étape si vous aimez comprendre avant d’agir.
 
@@ -43,7 +43,7 @@ Un regard externe devient utile lorsque :
 - vous démarrez en libéral et voulez éviter de perdre du temps dans les mauvais réglages ;
 - vous voulez un site sobre, rapide et conforme sans gérer la technique.
 
-Dans ce cas, le <a href="/diagnostic-gratuit/" data-lead-source="guide-visibilite-section-diagnostic" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="guide_visibilite_section_diagnostic">diagnostic gratuit</a> sert à distinguer ce qui bloque, ce qui peut attendre et ce qu’il serait pertinent de confier.
+Dans ce cas, <a href="/diagnostic-gratuit/" data-lead-source="guide-visibilite-section-diagnostic" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="guide_visibilite_section_diagnostic">parlez-moi de votre situation</a> : je vous aide à distinguer ce qui bloque, ce qui peut attendre et ce qu’il serait pertinent de confier.
 
 ## Ce que recouvre la « visibilité en ligne » pour un cabinet
 
@@ -158,7 +158,7 @@ Ces articles complètent le guide principal :
 
 Si cette checklist révèle plusieurs points faibles, ne cherchez pas forcément à tout corriger en une fois. Commencez par le maillon qui empêche le plus la prise de contact : fiche Google incomplète, site confus sur mobile, absence de page contact claire, ou message trop vague sur votre pratique.
 
-Je peux vous aider à identifier ce maillon avec un <a href="/diagnostic-gratuit/" data-lead-source="guide-visibilite-checklist" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="guide_visibilite_checklist">diagnostic gratuit de votre visibilité</a>.
+Je peux vous aider à identifier ce maillon : <a href="/diagnostic-gratuit/" data-lead-source="guide-visibilite-checklist" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="guide_visibilite_checklist">parlez-moi de votre situation</a>.
 
 ## Questions fréquentes
 
@@ -181,4 +181,4 @@ Ce n'est pas recommandé : la pratique est en tension avec le secret professionn
 
 La visibilité en ligne d’un psychologue repose sur un **système** : fiche locale, site crédible, cohérence des données, contenu utile, gestion mesurée des avis et patience. Ce guide pilier vous oriente vers dix ressources pour exécuter chaque brique sans vous perdre.
 
-Si vous souhaitez un avis externe sur votre situation concrète, vous pouvez demander un <a href="/diagnostic-gratuit/" data-lead-source="guide-visibilite-conclusion" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="guide_visibilite_conclusion">diagnostic gratuit</a> ou consulter les pages service&nbsp;: [création de site pour psychologue](/creation-site-internet-psychologue/), [référencement site psychologue](/referencement-site-psychologue/) et [webdesigner pour psychologues](/webdesigner-site-psychologue/).
+Si vous souhaitez un avis externe sur votre situation concrète, vous pouvez <a href="/diagnostic-gratuit/" data-lead-source="guide-visibilite-conclusion" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="guide_visibilite_conclusion">me parler de votre projet</a> ou consulter les pages service&nbsp;: [création de site pour psychologue](/creation-site-internet-psychologue/), [référencement site psychologue](/referencement-site-psychologue/) et [webdesigner pour psychologues](/webdesigner-site-psychologue/).

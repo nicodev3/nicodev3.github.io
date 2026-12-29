@@ -103,7 +103,7 @@ const offerHomeFeatures = [
 				anchorId="offre-serenite"
 				features={isHome ? offerHomeFeatures : offerFeatures}
 				showAction={!isHome}
-				buttonLabel="Demander un diagnostic gratuit"
+				buttonLabel="Parler de mon projet"
 				buttonHref="/diagnostic-gratuit/"
 				subscribeHref={stripePaymentLinkSerenite}
 				subscribeLabel="Commencer à 29 € par mois"
@@ -115,7 +115,7 @@ const offerHomeFeatures = [
 					<div data-suppress-whatsapp-when-visible>
 						<p class="font-heading text-2xl font-semibold text-foreground">Une question avant de commencer&nbsp;?</p>
 						<p class="mt-3 max-w-md text-pretty text-base text-muted">
-							Le diagnostic gratuit vous aide à voir ce qui vous serait utile, ou à décider qu’un site ne l’est pas encore.
+							Présentez-moi votre situation. Je vous dis ce qui vous serait utile, même si un site ne l’est pas encore.
 						</p>
 						<a
 							href="/diagnostic-gratuit/"
@@ -126,9 +126,9 @@ const offerHomeFeatures = [
 							data-lead-source={`offres-${source}`}
 							data-suppress-header-diagnostic-when-visible
 						>
-							Demander un diagnostic gratuit
+							Parler de mon projet
 						</a>
-						<p class="mt-2 max-w-[22rem] text-sm leading-snug text-muted">4&nbsp;questions, puis sous 48&nbsp;h trois recommandations pour votre site, votre fiche Google et vos profils. Gratuit, sans&nbsp;engagement.</p>
+						<p class="mt-2 max-w-[22rem] text-sm leading-snug text-muted">4&nbsp;questions, et je vous réponds personnellement sous 48&nbsp;h ouvrées. Gratuit, sans&nbsp;engagement.</p>
 						<a
 							href="/tarifs/"
 							class="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
@@ -196,8 +196,7 @@ const offerHomeFeatures = [
 		{
 			stripePaymentLinkSerenite && !isHome && (
 				<p class="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
-					Le paiement en ligne s’effectue sur une page sécurisée Stripe. Si vous hésitez encore, commencez par un
-					diagnostic gratuit.
+					Le paiement en ligne s’effectue sur une page sécurisée Stripe. Si vous hésitez encore, parlez-moi d’abord de votre projet.
 				</p>
 			)
 		}

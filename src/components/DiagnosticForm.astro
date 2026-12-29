@@ -2,6 +2,8 @@
 import ContactWhatsAppOption from './ContactWhatsAppOption.astro';
 import FormField from './FormField.astro';
 import {
+	DIAGNOSTIC_EXISTING_SITE,
+	DIAGNOSTIC_PATHS,
 	DIAGNOSTIC_PLACE_PLACEHOLDER,
 	DIAGNOSTIC_SITUATION_PLACEHOLDER,
 	DIAGNOSTIC_SITUATIONS,
@@ -32,12 +34,14 @@ const startEvent = 'lead_start_diagnostic';
 		id="diagnostic-form"
 		name="diagnostic"
 		toolname="demander_diagnostic_gratuit"
-		tooldescription="Demander un diagnostic gratuit de visibilité en ligne pour un cabinet de psychologue, psychothérapeute ou psychomotricien. Retour sous 48 h ouvrées, sans engagement."
+		tooldescription="Présenter un projet de site, ou demander le diagnostic gratuit d’un site existant, pour un cabinet de psychologue, psychothérapeute ou psychomotricien. Retour sous 48 h ouvrées, sans engagement."
 		method="POST"
 		action={formspreeUrl}
 		data-submit-event="lead_submit_diagnostic"
 		data-umami-start-event={startEvent}
 		data-success-url={redirectUrl}
+		data-paths={JSON.stringify(DIAGNOSTIC_PATHS)}
+		data-existing-site={DIAGNOSTIC_EXISTING_SITE}
 		data-form-configured={Boolean(formspreeUrl).toString()}
 		class="space-y-6"
 	>
@@ -62,6 +66,7 @@ const startEvent = 'lead_start_diagnostic';
 			<option value="">{DIAGNOSTIC_SITUATION_PLACEHOLDER}</option>
 			{DIAGNOSTIC_SITUATIONS.map(({ value, label }) => <option value={value}>{label}</option>)}
 		</FormField>
+		<p class="!mt-3 hidden text-sm leading-relaxed text-foreground" data-diagnostic-hint aria-live="polite"></p>
 
 		<FormField
 			id="diagnostic-cityOrSite"
@@ -76,7 +81,16 @@ const startEvent = 'lead_start_diagnostic';
 
 		<FormField id="diagnostic-firstName" name="firstName" label="Prénom *" type="text" autocomplete="given-name" required toolParamDescription="Prénom de la personne." />
 
-		<FormField id="diagnostic-email" name="email" label="Email *" type="email" autocomplete="email" required toolParamDescription="Adresse email où recevoir le diagnostic." />
+		<FormField id="diagnostic-email" name="email" label="Email *" type="email" autocomplete="email" required toolParamDescription="Adresse email où recevoir la réponse." />
+
+		<FormField
+			id="diagnostic-message"
+			name="message"
+			label="Un mot sur votre projet (facultatif)"
+			variant="textarea"
+			rows={3}
+			toolParamDescription="Message libre, facultatif : projet, question ou demande du guide d’installation en PDF."
+		/>
 
 		<button
 			type="submit"
@@ -86,7 +100,7 @@ const startEvent = 'lead_start_diagnostic';
 				<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
 				<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.4 0 0 5.4 0 12h4zm2 5.3A8 8 0 014 12H0c0 3 1.1 5.8 3 7.9l3-2.6z"></path>
 			</svg>
-			<span data-diagnostic-submit-text>Recevoir mon diagnostic</span>
+			<span data-diagnostic-submit-text>{DIAGNOSTIC_PATHS.undecided.submit}</span>
 		</button>
 		<p id="diagnostic-form-feedback" class="hidden text-sm font-medium text-red-700" role="alert" aria-live="polite" tabindex="-1"></p>
 		<p class="text-center text-xs text-muted">
@@ -110,7 +124,7 @@ const startEvent = 'lead_start_diagnostic';
 		const submitButton = form.querySelector('button[type="submit"]');
 		const submitLabel = submitButton?.querySelector('[data-diagnostic-submit-text]');
 		const submitSpinner = submitButton?.querySelector('.diagnostic-submit-spinner');
-		const defaultSubmitLabel = submitLabel?.textContent?.trim() || '';
+		let defaultSubmitLabel = submitLabel?.textContent?.trim() || '';
 		const sourcePageInput = form.querySelector('[data-source-page-input]');
 		const sourceParamInput = form.querySelector('[data-source-param-input]');
 
@@ -133,6 +147,55 @@ const startEvent = 'lead_start_diagnostic';
 		if (situationSelect instanceof HTMLSelectElement && urlSituation) {
 			const match = Array.from(situationSelect.options).some((option) => option.value === urlSituation);
 			if (match) situationSelect.value = urlSituation;
+		}
+
+		// Le libellé du champ, l'explication et le bouton suivent la situation choisie.
+		const paths = JSON.parse(form.getAttribute('data-paths') || '{}');
+		const existingSite = form.getAttribute('data-existing-site');
+		const hint = form.querySelector('[data-diagnostic-hint]');
+		const placeInput = form.querySelector('#diagnostic-cityOrSite');
+		const placeLabel = form.querySelector('label[for="diagnostic-cityOrSite"]');
+		// Site existant : une vraie adresse est exigée, avec ou sans https:// (« mon-cabinet.fr » suffit).
+		const siteAddress = /^(https?:\/\/)?([\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+\p{L}{2,}(:\d+)?([/?#]\S*)?$/iu;
+		let needsSiteAddress = false;
+		const checkPlace = () => {
+			if (!(placeInput instanceof HTMLInputElement)) return;
+			const value = placeInput.value.trim();
+			const invalid = needsSiteAddress && !siteAddress.test(value);
+			placeInput.setCustomValidity(invalid ? "Indiquez l'adresse de votre site, par exemple mon-cabinet.fr" : '');
+		};
+		placeInput?.addEventListener('input', checkPlace);
+		const applyPath = () => {
+			const situation = situationSelect instanceof HTMLSelectElement ? situationSelect.value : '';
+			const key = situation === existingSite ? 'site' : situation && situation !== 'je-ne-sais-pas' ? 'project' : 'undecided';
+			const path = paths[key];
+			if (!path) return;
+			if (hint) {
+				hint.textContent = path.hint;
+				hint.classList.toggle('hidden', !path.hint);
+			}
+			if (placeLabel) placeLabel.textContent = path.placeLabel;
+			if (placeInput instanceof HTMLInputElement) {
+				placeInput.placeholder = path.placePlaceholder;
+				placeInput.autocomplete = key === 'site' ? 'url' : 'address-level2';
+				placeInput.inputMode = key === 'site' ? 'url' : 'text';
+			}
+			needsSiteAddress = key === 'site';
+			checkPlace();
+			defaultSubmitLabel = path.submit;
+			if (submitLabel) submitLabel.textContent = path.submit;
+		};
+		situationSelect?.addEventListener('change', applyPath);
+		applyPath();
+
+		// Demande du guide PDF (?sujet=guide-installation) : le message est déjà commencé.
+		const messageField = form.querySelector('#diagnostic-message');
+		if (
+			new URLSearchParams(window.location.search).get('sujet') === 'guide-installation' &&
+			messageField instanceof HTMLTextAreaElement &&
+			!messageField.value.trim()
+		) {
+			messageField.value = "Je souhaite recevoir le guide d'installation en libéral en PDF.\nMon contexte : ";
 		}
 
 		let started = false;

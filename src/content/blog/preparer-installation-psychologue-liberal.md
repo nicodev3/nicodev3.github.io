@@ -309,4 +309,4 @@ Si ces points sont suffisamment clairs, les démarches à venir seront plus simp
 - fixe une date de démarrage réaliste ;
 - prépare un budget de sécurité pour les premiers mois.
 
-Ces 3 lignes sur ta pratique te serviront aussi pour ta page d’accueil, ta fiche Google et tes premiers mails aux prescripteurs. Si tu veux un regard extérieur sur la façon dont tu apparais déjà en ligne, même sans site, le [diagnostic visibilité gratuit](/diagnostic-gratuit/) sert exactement à ça.
+Ces 3 lignes sur ta pratique te serviront aussi pour ta page d’accueil, ta fiche Google et tes premiers mails aux prescripteurs. Si tu veux un regard extérieur sur la façon dont tu apparais déjà en ligne, même sans site, tu peux [me parler de ton projet](/diagnostic-gratuit/) : c’est gratuit et je te réponds moi-même.

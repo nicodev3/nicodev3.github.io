@@ -13,13 +13,13 @@ export interface ProcessStep {
 	artefact?: 'diagnostic-form' | 'live-site';
 }
 
-/** Le diagnostic gratuit est la porte d’entrée : il ouvre la séquence, avec son lien. */
+/** Le formulaire en 4 questions est la porte d’entrée : il ouvre la séquence, avec son lien. */
 const steps: ProcessStep[] = [
 	{
-		title: 'Vous demandez un diagnostic gratuit',
+		title: 'Vous me parlez de votre projet',
 		description:
-			'Vous répondez en ligne à 4 questions. Sous 48 h, je vous dis ce qui me paraît utile pour votre cabinet, ou non. Si vous souhaitez aller plus loin, nous échangeons sur votre pratique et vos attentes.',
-		link: { href: '/diagnostic-gratuit/', label: 'Demander le diagnostic', diagnostic: true },
+			'Vous répondez en ligne à 4 questions. Si vous avez déjà un site, je vous en fais un diagnostic gratuit. Sous 48 h ouvrées, je vous dis ce qui me paraît utile pour votre cabinet, ou non. Si vous souhaitez aller plus loin, nous échangeons sur votre pratique et vos attentes.',
+		link: { href: '/diagnostic-gratuit/', label: 'Parler de mon projet', diagnostic: true },
 		artefact: 'diagnostic-form',
 	},
 	{
@@ -49,7 +49,7 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 					Ce que vous avez à faire, et ce que je prends en charge
 				</h2>
 				<p class="type-section-lead text-muted">
-					Trois étapes, du diagnostic gratuit à la mise en ligne. Une fois le brief validé, comptez cinq jours.
+					Trois étapes, du premier échange à la mise en ligne. Une fois le brief validé, comptez cinq jours.
 				</p>
 			</header>
 
@@ -96,7 +96,7 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 									</li>
 								</ul>
 								<figcaption class="mt-3 text-sm text-muted">
-									Les questions du formulaire, et rien d’autre.
+									Les questions du formulaire. Vous pouvez ajouter un mot sur votre projet.
 								</figcaption>
 							</figure>
 						)}

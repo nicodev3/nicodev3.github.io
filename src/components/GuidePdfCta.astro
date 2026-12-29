@@ -20,16 +20,15 @@ const { class: className, compact = false } = Astro.props;
 	</h2>
 	<p class="mt-3 max-w-3xl text-base leading-relaxed text-muted">
 		Tout le contenu du guide est déjà publié ici. Si tu veux une version PDF à annoter (pièces à préparer, points de
-		vigilance des premiers mois, ordre des démarches), écris via{' '}
-		<a href="/contact/?sujet=guide-installation" class="font-semibold text-foreground underline-offset-2 hover:underline"
-			>la page contact</a
+		vigilance des premiers mois, ordre des démarches), demande-la avec{' '}
+		<a href="/diagnostic-gratuit/?sujet=guide-installation" class="font-semibold text-foreground underline-offset-2 hover:underline"
+			>ce formulaire</a
 		>{' '}
-		en commençant par <strong class="text-foreground">« Guide installation libéral psy »</strong> et en indiquant ton
-		contexte en 2 lignes. Je te réponds avec la version adaptée.
+		en indiquant ton contexte en 2 lignes dans le message. Je te réponds avec la version adaptée.
 	</p>
 	<div class="mt-5 flex flex-col gap-3 sm:flex-row">
 		<a
-			href="/contact/?sujet=guide-installation"
+			href="/diagnostic-gratuit/?sujet=guide-installation"
 			class="btn-outline-accent inline-flex items-center justify-center rounded-lg border-2 border-primary bg-white px-5 py-3 font-semibold text-foreground hover:bg-surface"
 			data-lead-source="guide-installation-pdf"
 			data-umami-event="lead_click_contact_from_guide_installation_pdf"
@@ -46,7 +45,7 @@ const { class: className, compact = false } = Astro.props;
 					data-analytics-cta="diagnostic"
 					data-analytics-location="guide_installation_pdf"
 				>
-					Diagnostic visibilité gratuit
+					Parler de mon projet
 				</a>
 			)
 		}

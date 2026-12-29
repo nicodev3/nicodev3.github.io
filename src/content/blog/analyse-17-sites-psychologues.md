@@ -188,4 +188,4 @@ Pour replacer cette analyse dans une démarche plus large, le [guide de la visib
 
 Je construis mes sites à partir de ce constat : une architecture qui donne rapidement des repères, des contenus écrits avec la réserve qu’impose la profession et une présence qui ressemble au praticien plutôt qu’au gabarit utilisé.
 
-Si vous souhaitez savoir ce que votre site permet réellement de comprendre aujourd’hui, vous pouvez demander un <a href="/diagnostic-gratuit/" data-lead-source="article-analyse-17-sites" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="article_analyse_sites">diagnostic gratuit de visibilité</a>.
+Si vous souhaitez savoir ce que votre site permet réellement de comprendre aujourd’hui, vous pouvez demander un <a href="/diagnostic-gratuit/?situation=site-peu-visibilite" data-lead-source="article-analyse-17-sites" data-analytics-event="lead_click_diagnostic" data-analytics-cta="diagnostic" data-analytics-location="article_analyse_sites">diagnostic gratuit de visibilité</a>.

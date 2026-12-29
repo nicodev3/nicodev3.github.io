@@ -90,7 +90,7 @@ Dans le guide [ouvrir un cabinet de psychologue](/blog/installer-liberal-psychol
 - **trop tard** : rester invisible hors bouche-à-oreille alors que l’agenda a besoin de se remplir ;
 - **bon rythme** : préparer la structure et les textes en parallèle, mettre en ligne quand vous êtes prêt·e à recevoir.
 
-Si vous hésitez encore entre fiche Google, Doctolib et site, le [diagnostic gratuit](/diagnostic-gratuit/) sert surtout à prioriser, pas à vous vendre une formule par défaut.
+Si vous hésitez encore entre fiche Google, Doctolib et site, [parlez-moi de votre projet](/diagnostic-gratuit/) : je vous aide à prioriser, sans vous vendre un site par défaut.
 
 ## Quel budget prévoir pour un site de psychologue ?
 
@@ -327,7 +327,7 @@ En 2026, un site de psychologue peut rester simple, efficace et raisonnable en b
 
 > Pour un psychologue, un site vitrine clair et professionnel devrait en général rester dans un budget mesuré, surtout si le besoin technique est simple.
 
-Si vous cherchez une option simple pour votre cabinet : [tarifs Nicodev](/tarifs/) (0 € puis 29 €/mois) et [création de site internet pour psychologue](/creation-site-internet-psychologue/). Le [diagnostic gratuit](/diagnostic-gratuit/) permet de cadrer avant de choisir. Pour la visibilité Google au-delà du site : [référencement site psychologue](/referencement-site-psychologue/).
+Si vous cherchez une option simple pour votre cabinet : [tarifs Nicodev](/tarifs/) (0 € puis 29 €/mois) et [création de site internet pour psychologue](/creation-site-internet-psychologue/). Vous pouvez aussi [me parler de votre projet](/diagnostic-gratuit/) avant de choisir. Pour la visibilité Google au-delà du site : [référencement site psychologue](/referencement-site-psychologue/).
 
 ---
 

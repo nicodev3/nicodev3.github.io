@@ -9,14 +9,14 @@ const breadcrumbSchema = {
 	'@type': 'BreadcrumbList',
 	itemListElement: [
 		{ '@type': 'ListItem', position: 1, name: 'Accueil', item: new URL('/', baseUrl).toString() },
-		{ '@type': 'ListItem', position: 2, name: 'Diagnostic gratuit', item: new URL('/diagnostic-gratuit/', baseUrl).toString() }
+		{ '@type': 'ListItem', position: 2, name: 'Parler de mon projet', item: new URL('/diagnostic-gratuit/', baseUrl).toString() }
 	]
 };
 ---
 
 <Layout image={pageOgImage}
-	title="Diagnostic visibilité cabinet psychologue | Nicodev"
-	description="Diagnostic gratuit de visibilité pour psychologues : 4 questions, retour sous 48 h ouvrées sur votre fiche Google, vos profils et l’intérêt d’un site."
+	title="Parlons de votre site de psychologue | Nicodev"
+	description="Vous vous installez, ou vous avez déjà un site de psychologue ? 4 questions, et un confrère vous répond sous 48 h ouvrées. Gratuit, sans engagement."
 >
 	<Fragment slot="head">
 		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
@@ -28,24 +28,25 @@ const breadcrumbSchema = {
 				<ol class="flex flex-wrap items-center gap-1.5">
 					<li><a href="/" class="underline-offset-4 hover:text-primary hover:underline">Accueil</a></li>
 					<li aria-hidden="true">/</li>
-					<li class="text-foreground">Diagnostic gratuit</li>
+					<li class="text-foreground">Parler de mon projet</li>
 				</ol>
 			</nav>
 			<h1 class="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-				Diagnostic visibilité, en 4 questions
+				Parlons de votre site
 			</h1>
-			<p class="mt-2 text-base leading-relaxed text-muted">
-				Je vous dis quoi prioriser pour votre cabinet, avec ou sans site.
-			</p>
+			<div class="mt-2 space-y-1 text-base leading-relaxed text-muted">
+				<p><strong class="font-semibold text-foreground">Vous vous installez&nbsp;?</strong> Je vous dis par quoi commencer, et si un site vous est déjà utile.</p>
+				<p><strong class="font-semibold text-foreground">Vous avez déjà un site&nbsp;?</strong> Je vous en fais un diagnostic gratuit.</p>
+			</div>
 
 			<div class="mt-4">
 				<DiagnosticForm />
 			</div>
 
 			<ul class="mt-8 space-y-2 text-sm text-muted">
-				<li>Clarté de votre positionnement et de vos infos essentielles.</li>
-				<li>Visibilité locale : site, fiche Google, profils en ligne.</li>
-				<li>Trois recommandations adaptées à votre situation.</li>
+				<li>Je suis psychologue, et c’est moi qui vous réponds.</li>
+				<li>Vous recevez trois recommandations adaptées à votre situation.</li>
+				<li>Si un site ne vous est pas utile maintenant, je vous le dis.</li>
 			</ul>
 		</div>
 	</section>

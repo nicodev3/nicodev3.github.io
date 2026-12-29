@@ -146,7 +146,7 @@ Pour un psychologue en cabinet, le type le plus juste est en général **LocalBu
 
 Ce n’est pas un facteur de classement à lui seul, et ce n’est pas une baguette magique. Les données structurées **complètent** un site clair et une fiche complète. En revanche, les erreurs ou les blocs mal renseignés peuvent être ignorés, voire source de confusion. D’où l’intérêt d’une mise en place **propre et validée** (par exemple via le [test des résultats enrichis](https://search.google.com/test/rich-results) et la Search Console).
 
-Si vous ne souhaitez pas toucher au code, c’est précisément le genre de chantier qu’il est pertinent de **confier à quelqu’un qui le fait au quotidien**, tout en gardant un contenu visible sobre et conforme à votre déontologie. Vous pouvez en parler lors d’un [diagnostic gratuit](/diagnostic-gratuit/) de votre visibilité locale.
+Si vous ne souhaitez pas toucher au code, c’est précisément le genre de chantier qu’il est pertinent de **confier à quelqu’un qui le fait au quotidien**, tout en gardant un contenu visible sobre et conforme à votre déontologie. Vous pouvez [me parler de votre projet](/diagnostic-gratuit/).
 
 ## Étape 3 : créer des pages locales sans tomber dans le contenu dupliqué
 

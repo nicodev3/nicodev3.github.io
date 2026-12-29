@@ -81,4 +81,4 @@ Pour un cabinet de psychomotricité, la bonne stratégie tient souvent en quelqu
 4. ajouter progressivement quelques contenus utiles ;
 5. mesurer les demandes réelles plutôt que seulement les positions.
 
-Pour mettre en place ce socle sans vous perdre dans la technique, vous pouvez demander un [diagnostic gratuit](/diagnostic-gratuit/) ou consulter la page [création de site internet pour psychomotricien](/site-internet-psychomotricien/).
+Pour mettre en place ce socle sans vous perdre dans la technique, vous pouvez [me parler de votre projet](/diagnostic-gratuit/) ou consulter la page [création de site internet pour psychomotricien](/site-internet-psychomotricien/).
