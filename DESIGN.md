@@ -247,10 +247,10 @@ Links carry the action as often as buttons do: ink or Terre cuite profonde text,
 - **Offer card:** white, 14px radius, Filet gris border, 40px padding from 640px; name, serif price with a sans "/mois", an italic serif audience line, then a list with circle-check icons in Terre cuite profonde.
 
 ### Inputs
-White fields, 8px radius, 1px Bord de champ border, 12px 16px padding, taupe placeholder at 70%. Focus: border vanishes behind a 2px terracotta ring with 2px offset. Labels sit above in 14px sans, medium weight.
+White fields, 8px radius, 1px Bord de champ border, 12px 16px padding, taupe placeholder at full strength (70% falls short of 4.5:1). Focus: border vanishes behind a 2px terracotta ring with 2px offset. Labels sit above in 14px sans, medium weight.
 
 ### Navigation
-A sticky 80px header on page white with a bottom hairline that gains a faint shadow once scrolled. Text wordmark "nicodev." (Source Serif 600, "nico" in ink, "dev." in Terre cuite d'atelier; the same component closes the footer) that unfolds into "nicolas devaux." on hover, keyboard focus and once per visit on the home page, animated with transform and opacity only. Below it, a plain-text signature: Psychologue · Développeur web, with no icons. Dropdown panels are white, 14px radius, shadow-lg. On mobile a full-screen white drawer slides in from the right, with the diagnostic button pinned at its bottom.
+A sticky 80px header on page white with a bottom hairline that gains a faint shadow once scrolled. Text wordmark "nicodev." (Source Serif 600, "nico" in ink, "dev." in Terre cuite d'atelier; the same component closes the footer) that unfolds into "nicolas devaux." on hover, keyboard focus and once per visit on the home page, animated with transform and opacity only. Below it, a plain-text signature: Psychologue • Créateur de sites internet ("Sites internet" below 640px), with no icons. Dropdown panels are white, 14px radius, shadow-lg. On mobile a full-screen white drawer slides in from the right, with the diagnostic button pinned at its bottom.
 
 ### FAQ accordion
 White items with a 14px radius and hairline border; the open item's summary takes a 4% ink tint and its chevron turns 180°. On the home page it splits into two columns from 1024px: the title (and the link to all questions) sticky on the left, questions on the right.

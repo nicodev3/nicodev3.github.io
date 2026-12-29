@@ -1,4 +1,6 @@
 ---
+import { ChevronDown } from '@lucide/astro';
+
 export interface Props {
 	id: string;
 	name: string;
@@ -10,14 +12,17 @@ export interface Props {
 	options?: { value: string; label: string }[];
 	rows?: number;
 	variant?: 'input' | 'select' | 'textarea';
+	/** Réserve sous le champ la place d’un message d’erreur écrit, relié au champ. */
+	inlineError?: boolean;
 	/** Description du champ pour les agents IA (WebMCP déclaratif, attribut toolparamdescription). */
 	toolParamDescription?: string;
 }
 
-const { id, name, label, type = 'text', required = false, placeholder, autocomplete, options = [], rows = 6, variant = 'input', toolParamDescription } = Astro.props;
+const { id, name, label, type = 'text', required = false, placeholder, autocomplete, options = [], rows = 6, variant = 'input', inlineError = false, toolParamDescription } = Astro.props;
+const errorId = inlineError ? `${id}-error` : undefined;
 
 const inputClass =
-	"w-full px-4 py-3 border border-input-border rounded-lg bg-background text-foreground placeholder:text-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:border-transparent";
+	"w-full scroll-mt-32 px-4 py-3 border border-input-border rounded-sm aria-invalid:border-red-700 bg-background text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:border-transparent";
 ---
 
 <div>
@@ -29,6 +34,7 @@ const inputClass =
 			type={type}
 			id={id}
 			name={name}
+			aria-describedby={errorId}
 			required={required}
 			toolparamdescription={toolParamDescription}
 			placeholder={placeholder}
@@ -37,24 +43,29 @@ const inputClass =
 		/>
 	)}
 	{variant === 'select' && (
-		<select
-			id={id}
-			name={name}
-			required={required}
-			toolparamdescription={toolParamDescription}
-			class={inputClass}
-		>
-			<slot>
-				{options.map((opt) => (
-					<option value={opt.value}>{opt.label}</option>
-				))}
-			</slot>
-		</select>
+		<div class="relative">
+			<select
+				id={id}
+				name={name}
+				aria-describedby={errorId}
+				required={required}
+				toolparamdescription={toolParamDescription}
+				class={`${inputClass} appearance-none pr-11`}
+			>
+				<slot>
+					{options.map((opt) => (
+						<option value={opt.value}>{opt.label}</option>
+					))}
+				</slot>
+			</select>
+			<ChevronDown class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" stroke-width={1.75} aria-hidden="true" />
+		</div>
 	)}
 	{variant === 'textarea' && (
 		<textarea
 			id={id}
 			name={name}
+			aria-describedby={errorId}
 			required={required}
 			toolparamdescription={toolParamDescription}
 			placeholder={placeholder}
@@ -62,4 +73,5 @@ const inputClass =
 			class={inputClass}
 		></textarea>
 	)}
+	{errorId && <p id={errorId} class="mt-2 text-sm font-medium text-red-700" hidden></p>}
 </div>

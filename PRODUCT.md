@@ -28,7 +28,7 @@ Sites for psychologists, by a practicing psychologist who is also a web develope
 
 France, liberal practice: titles, RPPS where relevant, déontologie, RGPD, legal notices, cookies, Google Business Profile, and often Doctolib or another booking tool. Evaluation of this site happens on phone first, then desktop, against real cabinet sites in the portfolio.
 
-Stack already in this repo: Astro, Tailwind, TypeScript, Cloudflare Pages. Analytics: self-hosted Umami. Contact forms: Brevo. Local dev: `npm run dev` at `http://localhost:4321`.
+Stack already in this repo: Astro, Tailwind, TypeScript, Cloudflare Pages. Analytics: self-hosted Umami. Contact forms: Formspree. Local dev: `npm run dev` at `http://localhost:4321`.
 
 ## Capabilities and Constraints
 

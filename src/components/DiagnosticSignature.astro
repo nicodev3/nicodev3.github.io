@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import portraitImage from '../assets/images/nicodev.webp';
+
+/** Qui lit la demande et qui y répond : même signature avant le formulaire et sur la confirmation. */
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['flex items-center gap-4', className]}>
+	<Image
+		src={portraitImage}
+		alt=""
+		class="h-14 w-14 shrink-0 rounded-full object-cover object-[center_18%]"
+		width={112}
+		height={112}
+		loading="eager"
+		decoding="async"
+	/>
+	<p class="text-left text-base leading-snug text-muted">
+		<a href="/about/" class="-my-1 flex min-h-11 items-center rounded-sm font-heading text-lg font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">Nicolas Devaux, psychologue</a>
+		C’est moi qui vous réponds.
+	</p>
+</div>

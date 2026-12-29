@@ -350,13 +350,15 @@ footer .footer-animated-underline:focus-visible {
     }
 }
 
-/* Bouton primaire plein, ombre type carte (~22 % alpha sur le teal) + hover explicite */
+/* Bouton primaire plein : ombre courte teintée au repos, elle ne s’ouvre qu’au survol. */
 .btn-primary-solid {
     font-size: var(--text-base);
     font-weight: 600;
     background-color: var(--color-accent-solid);
     color: var(--color-on-primary);
-    box-shadow: var(--shadow-md);
+    box-shadow:
+        0 1px 2px color-mix(in srgb, var(--color-primary-900) 18%, transparent),
+        0 4px 12px color-mix(in srgb, var(--color-primary-900) 12%, transparent);
     transition:
         background-color 0.2s ease,
         box-shadow 0.2s ease,
@@ -366,7 +368,9 @@ footer .footer-animated-underline:focus-visible {
 @media (hover: hover) {
     .btn-primary-solid:not(:disabled):not([aria-disabled="true"]):hover {
         background-color: var(--color-primary-900);
-        box-shadow: var(--shadow-lg);
+        box-shadow:
+            0 2px 4px color-mix(in srgb, var(--color-primary-900) 18%, transparent),
+            0 10px 24px color-mix(in srgb, var(--color-primary-900) 16%, transparent);
     }
 }
 

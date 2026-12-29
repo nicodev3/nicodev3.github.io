@@ -3,11 +3,13 @@ import ContactWhatsAppOption from './ContactWhatsAppOption.astro';
 import FormField from './FormField.astro';
 import {
 	DIAGNOSTIC_EXISTING_SITE,
+	DIAGNOSTIC_GUIDE,
+	DIAGNOSTIC_GUIDE_SUBJECT,
 	DIAGNOSTIC_PATHS,
-	DIAGNOSTIC_PLACE_PLACEHOLDER,
 	DIAGNOSTIC_SITUATION_PLACEHOLDER,
 	DIAGNOSTIC_SITUATIONS,
 } from '../data/diagnostic';
+import { WHATSAPP_HREF } from '../data/contact';
 
 const formspreeUrl = import.meta.env.PUBLIC_FORMSPREE_DIAGNOSTIC?.trim();
 // Preview CF (branches / PR) n’a souvent pas les secrets Production.
@@ -23,12 +25,14 @@ if (import.meta.env.PROD && isCloudflareProduction && !formspreeUrl) {
 
 const redirectUrl = new URL('/merci/diagnostic/', Astro.url.origin).href;
 
+const initialPath = DIAGNOSTIC_PATHS[''];
+
 const startEvent = 'lead_start_diagnostic';
 ---
 
 <div
 	id="diagnostic-form-wrapper"
-	class="bg-background rounded-lg shadow-lg border border-border p-4 sm:p-6 md:p-8"
+	class="bg-background rounded-lg border border-border p-4 sm:p-6 md:p-8"
 >
 	<form
 		id="diagnostic-form"
@@ -42,6 +46,8 @@ const startEvent = 'lead_start_diagnostic';
 		data-success-url={redirectUrl}
 		data-paths={JSON.stringify(DIAGNOSTIC_PATHS)}
 		data-existing-site={DIAGNOSTIC_EXISTING_SITE}
+		data-guide-subject={DIAGNOSTIC_GUIDE_SUBJECT}
+		data-guide={JSON.stringify(DIAGNOSTIC_GUIDE)}
 		data-form-configured={Boolean(formspreeUrl).toString()}
 		class="space-y-6"
 	>
@@ -55,61 +61,82 @@ const startEvent = 'lead_start_diagnostic';
 			<input id="diagnostic-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
 		</p>
 
-		<FormField
-			id="diagnostic-visibilityStatus"
-			name="visibilityStatus"
-			label="Votre situation *"
-			required
-			toolParamDescription="Situation actuelle : pas-de-site, plateformes-seules, site-peu-visibilite ou je-ne-sais-pas."
-			variant="select"
-		>
-			<option value="">{DIAGNOSTIC_SITUATION_PLACEHOLDER}</option>
-			{DIAGNOSTIC_SITUATIONS.map(({ value, label }) => <option value={value}>{label}</option>)}
-		</FormField>
-		<p class="!mt-3 hidden text-sm leading-relaxed text-foreground" data-diagnostic-hint aria-live="polite"></p>
+		<div>
+			<FormField
+				id="diagnostic-visibilityStatus"
+				name="visibilityStatus"
+				label="Votre situation"
+				required
+				inlineError
+				toolParamDescription="Situation actuelle : pas-de-site, plateformes-seules, site-peu-visibilite ou je-ne-sais-pas."
+				variant="select"
+			>
+				<option value="">{DIAGNOSTIC_SITUATION_PLACEHOLDER}</option>
+				{DIAGNOSTIC_SITUATIONS.map(({ value, label }) => <option value={value}>{label}</option>)}
+			</FormField>
+			{/* Toujours présente, même vide : un lecteur d’écran n’annonce que les changements d’une zone déjà là. */}
+			<p class="text-sm leading-relaxed text-foreground [&:not(:empty)]:mt-2" data-diagnostic-hint aria-live="polite"></p>
+		</div>
 
 		<FormField
 			id="diagnostic-cityOrSite"
 			name="cityOrSite"
-			label="Ville ou site web *"
+			label={initialPath.placeLabel}
+			inlineError
 			toolParamDescription="Ville du cabinet, ou adresse du site existant."
 			type="text"
 			autocomplete="address-level2"
 			required
-			placeholder={DIAGNOSTIC_PLACE_PLACEHOLDER}
+			placeholder={initialPath.placePlaceholder}
 		/>
 
-		<FormField id="diagnostic-firstName" name="firstName" label="Prénom *" type="text" autocomplete="given-name" required toolParamDescription="Prénom de la personne." />
+		<FormField id="diagnostic-firstName" name="firstName" label="Prénom" type="text" autocomplete="given-name" required inlineError toolParamDescription="Prénom de la personne." />
 
-		<FormField id="diagnostic-email" name="email" label="Email *" type="email" autocomplete="email" required toolParamDescription="Adresse email où recevoir la réponse." />
+		<FormField id="diagnostic-email" name="email" label="E-mail" type="email" autocomplete="email" required inlineError toolParamDescription="Adresse e-mail où recevoir la réponse." />
 
 		<FormField
 			id="diagnostic-message"
 			name="message"
-			label="Un mot sur votre projet (facultatif)"
+			label={initialPath.messageLabel}
 			variant="textarea"
 			rows={3}
 			toolParamDescription="Message libre, facultatif : projet, question ou demande du guide d’installation en PDF."
 		/>
 
+		<p class="text-sm leading-relaxed text-foreground" data-already-sent hidden>
+			Votre demande est déjà partie. Renvoyez-la seulement pour corriger une information.
+		</p>
+
 		<button
 			type="submit"
-			class="btn-primary-solid relative inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-85"
+			class="btn-primary-solid relative inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg px-4 py-4 sm:px-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-85"
 		>
 			<svg class="diagnostic-submit-spinner hidden h-5 w-5 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 				<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
 				<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.4 0 0 5.4 0 12h4zm2 5.3A8 8 0 014 12H0c0 3 1.1 5.8 3 7.9l3-2.6z"></path>
 			</svg>
-			<span data-diagnostic-submit-text>{DIAGNOSTIC_PATHS.undecided.submit}</span>
+			<span data-diagnostic-submit-text>{initialPath.submit}</span>
 		</button>
-		<p id="diagnostic-form-feedback" class="hidden text-sm font-medium text-red-700" role="alert" aria-live="polite" tabindex="-1"></p>
-		<p class="text-center text-xs text-muted">
-			Moins de 2 minutes. Sans engagement. Retour sous 48&nbsp;h ouvrées.
+		<p id="diagnostic-form-feedback" class="hidden text-sm font-medium text-red-700 focus:outline-none" role="alert" tabindex="-1">
+			<span data-feedback-text></span>{' '}
+			<a
+				href={WHATSAPP_HREF}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="rounded-sm py-3.5 underline underline-offset-4"
+				data-analytics-event="lead_click_whatsapp"
+				data-analytics-cta="whatsapp"
+				data-analytics-location="diagnostic_error"
+			>écrivez-moi sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>.
+		</p>
+		<p class="text-sm leading-relaxed text-muted">
+			Vos réponses servent à vous répondre et, si vous le souhaitez, à préparer une proposition.{' '}
+			<a href="/politique-confidentialite/" target="_blank" class="rounded-sm py-3.5 text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground">Politique de confidentialité<span class="sr-only"> (nouvel onglet)</span></a>
 		</p>
 	</form>
-	<div class="mt-8 border-t border-border pt-6">
-		<ContactWhatsAppOption variant="button" umamiEvent="lead_click_whatsapp_from_diagnostic" />
-	</div>
+</div>
+<div class="mt-6">
+	<ContactWhatsAppOption analyticsLocation="diagnostic" />
 </div>
 
 <script is:inline>
@@ -121,6 +148,14 @@ const startEvent = 'lead_start_diagnostic';
 		const successUrl = form.getAttribute('data-success-url');
 		const formConfigured = form.getAttribute('data-form-configured') === 'true';
 		const feedback = document.getElementById('diagnostic-form-feedback');
+		const feedbackText = feedback?.querySelector('[data-feedback-text]');
+		// Chaque message se termine par le lien « écrivez-moi sur WhatsApp ».
+		const showFeedback = (message) => {
+			if (!feedback || !feedbackText) return;
+			feedbackText.textContent = message;
+			feedback.classList.remove('hidden');
+			feedback.focus();
+		};
 		const submitButton = form.querySelector('button[type="submit"]');
 		const submitLabel = submitButton?.querySelector('[data-diagnostic-submit-text]');
 		const submitSpinner = submitButton?.querySelector('.diagnostic-submit-spinner');
@@ -149,54 +184,171 @@ const startEvent = 'lead_start_diagnostic';
 			if (match) situationSelect.value = urlSituation;
 		}
 
+		// Demande du guide PDF (?sujet=guide-installation) : situation, bouton et objet de l'e-mail suivent.
+		const guide = JSON.parse(form.getAttribute('data-guide') || '{}');
+		const isGuide = new URLSearchParams(window.location.search).get('sujet') === form.getAttribute('data-guide-subject');
+		if (isGuide) {
+			if (situationSelect instanceof HTMLSelectElement && !situationSelect.value) situationSelect.value = guide.situation;
+			const subjectInput = form.querySelector('input[name="_subject"]');
+			if (subjectInput instanceof HTMLInputElement) subjectInput.value = guide.emailSubject;
+		}
+
 		// Le libellé du champ, l'explication et le bouton suivent la situation choisie.
 		const paths = JSON.parse(form.getAttribute('data-paths') || '{}');
 		const existingSite = form.getAttribute('data-existing-site');
 		const hint = form.querySelector('[data-diagnostic-hint]');
+		const messageField = form.querySelector('#diagnostic-message');
+		const messageLabel = form.querySelector('label[for="diagnostic-message"]');
 		const placeInput = form.querySelector('#diagnostic-cityOrSite');
 		const placeLabel = form.querySelector('label[for="diagnostic-cityOrSite"]');
 		// Site existant : une vraie adresse est exigée, avec ou sans https:// (« mon-cabinet.fr » suffit).
 		const siteAddress = /^(https?:\/\/)?([\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+\p{L}{2,}(:\d+)?([/?#]\S*)?$/iu;
 		let needsSiteAddress = false;
+		let inFlight = false;
 		const checkPlace = () => {
 			if (!(placeInput instanceof HTMLInputElement)) return;
 			const value = placeInput.value.trim();
 			const invalid = needsSiteAddress && !siteAddress.test(value);
-			placeInput.setCustomValidity(invalid ? "Indiquez l'adresse de votre site, par exemple mon-cabinet.fr" : '');
+			placeInput.setCustomValidity(invalid ? 'Indiquez l’adresse de votre site, par exemple mon-cabinet.fr' : '');
 		};
 		placeInput?.addEventListener('input', checkPlace);
 		const applyPath = () => {
 			const situation = situationSelect instanceof HTMLSelectElement ? situationSelect.value : '';
-			const key = situation === existingSite ? 'site' : situation && situation !== 'je-ne-sais-pas' ? 'project' : 'undecided';
-			const path = paths[key];
+			// Pour le guide, la ville suffit toujours : aucune adresse de site n'est exigée.
+			const path = (isGuide ? paths[guide.situation] : paths[situation]) || paths[''];
 			if (!path) return;
-			if (hint) {
-				hint.textContent = path.hint;
-				hint.classList.toggle('hidden', !path.hint);
-			}
+			needsSiteAddress = !isGuide && situation === existingSite;
+			const hintText = isGuide ? '' : path.hint;
+			if (hint && hint.textContent !== hintText) hint.textContent = hintText;
+			if (messageLabel) messageLabel.textContent = isGuide ? guide.messageLabel : path.messageLabel;
 			if (placeLabel) placeLabel.textContent = path.placeLabel;
 			if (placeInput instanceof HTMLInputElement) {
 				placeInput.placeholder = path.placePlaceholder;
-				placeInput.autocomplete = key === 'site' ? 'url' : 'address-level2';
-				placeInput.inputMode = key === 'site' ? 'url' : 'text';
+				placeInput.autocomplete = needsSiteAddress ? 'url' : 'address-level2';
+				placeInput.inputMode = needsSiteAddress ? 'url' : 'text';
 			}
-			needsSiteAddress = key === 'site';
 			checkPlace();
-			defaultSubmitLabel = path.submit;
-			if (submitLabel) submitLabel.textContent = path.submit;
+			defaultSubmitLabel = isGuide ? guide.submit : path.submit;
+			if (submitLabel && !inFlight) submitLabel.textContent = defaultSubmitLabel;
+			// Le titre de la page suit aussi.
+			document.dispatchEvent(new CustomEvent('diagnostic:situation', { detail: { situation } }));
 		};
+
+		// Brouillon gardé dans cet onglet : quitter la page puis revenir par un lien ne fait rien perdre.
+		const draftKey = 'nicodevDiagnosticDraft';
+		const sentKey = 'nicodevDiagnosticSent';
+		const readStored = (key) => {
+			try {
+				return JSON.parse(window.sessionStorage.getItem(key) || 'null');
+			} catch (_) {
+				return null;
+			}
+		};
+		const store = (key, value) => {
+			try {
+				window.sessionStorage.setItem(key, JSON.stringify(value));
+			} catch (_) {
+				// Stockage indisponible : le formulaire fonctionne sans brouillon.
+			}
+		};
+		const saveDraft = () => {
+			store(draftKey, {
+				guide: isGuide,
+				situation: situationSelect?.value || '',
+				place: placeInput?.value || '',
+				firstName: form.elements.namedItem('firstName')?.value || '',
+				email: form.elements.namedItem('email')?.value || '',
+				message: messageField?.value || '',
+			});
+		};
+		const draft = readStored(draftKey);
+		if (draft) {
+			const fill = (field, value) => {
+				if (field && !field.value && typeof value === 'string') field.value = value;
+			};
+			fill(form.elements.namedItem('firstName'), draft.firstName);
+			fill(form.elements.namedItem('email'), draft.email);
+			// La situation du lien suivi l'emporte ; lieu et message ne reviennent que pour la même demande.
+			if (draft.guide === isGuide) {
+				fill(situationSelect, draft.situation);
+				if (situationSelect?.value === draft.situation) {
+					fill(placeInput, draft.place);
+					fill(messageField, draft.message);
+				}
+			}
+		}
+		form.addEventListener('input', saveDraft);
+		form.addEventListener('change', saveDraft);
+
+		const alreadySent = form.querySelector('[data-already-sent]');
+		const showAlreadySent = () => {
+			const sent = readStored(sentKey);
+			if (alreadySent) alreadySent.hidden = !(sent && sent.guide === isGuide);
+		};
+		showAlreadySent();
+
 		situationSelect?.addEventListener('change', applyPath);
 		applyPath();
 
-		// Demande du guide PDF (?sujet=guide-installation) : le message est déjà commencé.
-		const messageField = form.querySelector('#diagnostic-message');
-		if (
-			new URLSearchParams(window.location.search).get('sujet') === 'guide-installation' &&
-			messageField instanceof HTMLTextAreaElement &&
-			!messageField.value.trim()
-		) {
-			messageField.value = "Je souhaite recevoir le guide d'installation en libéral en PDF.\nMon contexte : ";
-		}
+		const setBusy = (busy) => {
+			inFlight = busy;
+			if (submitButton) {
+				submitButton.toggleAttribute('disabled', busy);
+				if (busy) submitButton.setAttribute('aria-busy', 'true');
+				else submitButton.removeAttribute('aria-busy');
+			}
+			submitSpinner?.classList.toggle('hidden', !busy);
+			if (submitLabel) submitLabel.textContent = busy ? 'Envoi en cours…' : defaultSubmitLabel;
+		};
+
+		// Retour arrière : le navigateur restaure les réponses après ce script, l'affichage doit les suivre.
+		window.addEventListener('pageshow', (event) => {
+			if (event.persisted) setBusy(false);
+			applyPath();
+			showAlreadySent();
+		});
+
+		// Erreurs écrites sous chaque champ. Sans JavaScript, la validation du navigateur prend le relais.
+		form.noValidate = true;
+		const requiredFields = Array.from(form.querySelectorAll('[required]'));
+		const fullEmail = /^[^\s@]+@([^\s@.]+\.)+[^\s@.]{2,}$/;
+		const errorMessage = (field) => {
+			const empty = !field.value.trim();
+			switch (field.name) {
+				case 'visibilityStatus':
+					return empty ? 'Choisissez la situation la plus proche de la vôtre.' : '';
+				case 'cityOrSite':
+					if (empty) return needsSiteAddress ? 'Indiquez l’adresse de votre site, par exemple mon-cabinet.fr.' : situationSelect?.value && situationSelect.value !== 'je-ne-sais-pas' ? 'Indiquez la ville de votre cabinet.' : 'Indiquez votre ville ou l’adresse de votre site.';
+					return field.validity.customError ? 'Cette adresse semble incomplète. Exemple : mon-cabinet.fr.' : '';
+				case 'firstName':
+					return empty ? 'Indiquez votre prénom.' : '';
+				case 'email':
+					if (empty) return 'Indiquez l’adresse e-mail où vous répondre.';
+					// Le navigateur accepte « prenom@mail » : sans extension, aucune réponse n'arriverait.
+					return field.validity.valid && fullEmail.test(field.value.trim()) ? '' : 'Cette adresse e-mail semble incomplète. Exemple : prenom@mail.fr.';
+				default:
+					return field.validity.valid ? '' : field.validationMessage;
+			}
+		};
+		const showFieldError = (field) => {
+			const message = errorMessage(field);
+			const target = document.getElementById(`${field.id}-error`);
+			if (target) {
+				target.textContent = message;
+				target.hidden = !message;
+			}
+			if (message) field.setAttribute('aria-invalid', 'true');
+			else field.removeAttribute('aria-invalid');
+			return !message;
+		};
+		// Une erreur affichée se met à jour pendant la correction ; aucune n'apparaît avant l'envoi.
+		const refreshErrors = () => {
+			requiredFields.forEach((field) => {
+				if (field.getAttribute('aria-invalid') === 'true') showFieldError(field);
+			});
+		};
+		form.addEventListener('input', refreshErrors);
+		form.addEventListener('change', refreshErrors);
 
 		let started = false;
 		const trackStart = () => {
@@ -209,43 +361,45 @@ const startEvent = 'lead_start_diagnostic';
 
 		form.addEventListener('input', trackStart, { once: true });
 		form.addEventListener('change', trackStart, { once: true });
-		let inFlight = false;
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
 			if (inFlight) return;
 			if (feedback) {
-				feedback.textContent = '';
 				feedback.classList.add('hidden');
 			}
-			if (!formConfigured) {
-				if (feedback) {
-					feedback.textContent = "Le formulaire est temporairement indisponible. Vous pouvez me contacter par WhatsApp.";
-					feedback.classList.remove('hidden');
-					feedback.focus();
-				}
+			const invalidFields = requiredFields.filter((field) => !showFieldError(field));
+			if (invalidFields.length) {
+				invalidFields[0].focus({ preventScroll: true });
+				invalidFields[0].scrollIntoView({ block: 'center' });
 				return;
 			}
-			inFlight = true;
-			if (submitButton) {
-				submitButton.setAttribute('disabled', 'disabled');
-				submitButton.setAttribute('aria-busy', 'true');
+			if (!formConfigured) {
+				showFeedback('Le formulaire est temporairement indisponible. En attendant,');
+				return;
 			}
-			if (submitSpinner) submitSpinner.classList.remove('hidden');
-			if (submitLabel) submitLabel.textContent = 'Envoi en cours…';
+			setBusy(true);
 
 			let redirecting = false;
+			// Une connexion figée ne doit pas laisser « Envoi en cours… » sans fin.
+			const timeout = new AbortController();
+			const timer = window.setTimeout(() => timeout.abort(), 20000);
 			try {
 				const response = await fetch(form.action, {
 					method: 'POST',
 					body: new FormData(form),
+					signal: timeout.signal,
 					headers: {
 						Accept: 'application/json'
 					}
 				});
 
 				if (!response.ok) {
-					throw new Error('Submission failed');
+					showFeedback('Le service d’envoi n’a pas accepté la demande. Vos réponses sont conservées : réessayez dans un instant, ou');
+					return;
 				}
+				// Rappelé sur la page de confirmation, dans cet onglet seulement.
+				saveDraft();
+				store(sentKey, { email: String(new FormData(form).get('email') || '').trim(), guide: isGuide });
 				if (submitEvent === 'lead_submit_diagnostic') {
 					window.nicodevAnalytics?.track(submitEvent, { form: 'diagnostic' }, 'form-submit:diagnostic');
 				}
@@ -258,21 +412,10 @@ const startEvent = 'lead_start_diagnostic';
 
 				form.reset();
 			} catch (_) {
-				if (feedback) {
-					feedback.textContent = "L’envoi n’a pas abouti. Vos informations sont conservées : vérifiez votre connexion puis réessayez.";
-					feedback.classList.remove('hidden');
-					feedback.focus();
-				}
+				showFeedback('L’envoi n’a pas abouti. Vos réponses sont conservées : vérifiez votre connexion et réessayez, ou');
 			} finally {
-				if (!redirecting) {
-					inFlight = false;
-					if (submitButton) {
-						submitButton.removeAttribute('disabled');
-						submitButton.removeAttribute('aria-busy');
-					}
-					if (submitSpinner) submitSpinner.classList.add('hidden');
-					if (submitLabel && defaultSubmitLabel) submitLabel.textContent = defaultSubmitLabel;
-				}
+				window.clearTimeout(timer);
+				if (!redirecting) setBusy(false);
 			}
 		});
 	})();

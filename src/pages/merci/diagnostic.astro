@@ -1,5 +1,10 @@
 ---
+import DiagnosticSignature from '../../components/DiagnosticSignature.astro';
+import { WHATSAPP_HREF } from '../../data/contact';
 import Layout from '../../layouts/Layout.astro';
+
+const linkClass =
+	'font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary';
 ---
 
 <Layout
@@ -7,17 +12,52 @@ import Layout from '../../layouts/Layout.astro';
 	description="Votre demande a bien été envoyée. Réponse sous 48 h ouvrées."
 	noindex={true}
 >
-	<section class="py-24 bg-surface min-h-[60vh] flex items-center">
-		<div class="w-full min-w-0 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-			<div class="bg-background rounded-lg shadow-lg border border-border p-4 [overflow-wrap:anywhere] sm:p-8 md:p-12">
-				<h1 class="text-3xl font-bold text-foreground">Votre demande est bien arrivée</h1>
-				<p class="mt-4 text-muted text-lg">
-					Merci. Je vous réponds personnellement sous 48 h ouvrées.
+	<section class="section-y bg-white">
+		<div class="shell-layout">
+			<div class="max-w-[60ch]">
+				<h1 class="type-section-title text-foreground">Votre demande est bien arrivée</h1>
+				<div class="mt-5 space-y-4 text-lg leading-relaxed text-muted [overflow-wrap:anywhere]">
+					<p>
+						Merci. Je vous réponds personnellement par e-mail sous 48&nbsp;h ouvrées, avec{' '}
+						<span data-merci-deliverable>trois recommandations adaptées à votre situation</span>.
+					</p>
+					<p data-merci-email-row hidden>
+						Ma réponse partira à <strong class="font-semibold text-foreground" data-merci-email></strong>.
+						Une erreur dans l’adresse&nbsp;?{' '}
+						<a href="/diagnostic-gratuit/" class={linkClass} data-merci-correct>Corriger et renvoyer</a>{' '}
+						ou <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" class={linkClass}>me le dire sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>.
+					</p>
+					<p>Si vous ne voyez rien arriver, pensez à regarder dans vos indésirables.</p>
+				</div>
+				<DiagnosticSignature class="mt-8" />
+				<p class="mt-8 flex flex-wrap gap-x-8 gap-y-1">
+					<a href="/portfolio/" class:list={[linkClass, 'inline-flex min-h-11 items-center']}>En attendant, voir les sites déjà en ligne</a>
+					<a href="/" class:list={[linkClass, 'inline-flex min-h-11 items-center']}>Retour à l’accueil</a>
 				</p>
-				<a href="/" class="btn-primary-solid inline-block mt-8 rounded-lg px-5 py-3">
-					Retour à l’accueil
-				</a>
 			</div>
 		</div>
 	</section>
 </Layout>
+
+<script is:inline>
+	(() => {
+		// Déposé par le formulaire au moment de l’envoi, dans cet onglet seulement : jamais dans l’URL.
+		let sent = {};
+		try {
+			sent = JSON.parse(window.sessionStorage.getItem('nicodevDiagnosticSent') || '{}') || {};
+		} catch (_) {
+			sent = {};
+		}
+		const row = document.querySelector('[data-merci-email-row]');
+		const email = document.querySelector('[data-merci-email]');
+		if (row && email && typeof sent.email === 'string' && sent.email) {
+			email.textContent = sent.email;
+			row.hidden = false;
+		}
+		const deliverable = document.querySelector('[data-merci-deliverable]');
+		if (deliverable && sent.guide === true) {
+			deliverable.textContent = 'le guide en PDF adapté à votre contexte';
+			document.querySelector('[data-merci-correct]')?.setAttribute('href', '/diagnostic-gratuit/?sujet=guide-installation');
+		}
+	})();
+</script>

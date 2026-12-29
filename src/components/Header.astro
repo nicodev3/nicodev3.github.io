@@ -36,12 +36,6 @@ const defaultLinks: NavItem[] = [
 
 const { links = defaultLinks } = Astro.props;
 
-const projectCta = {
-	href: '/diagnostic-gratuit/',
-	label: 'Parler de mon projet',
-	ariaLabel: 'Parler de mon projet',
-};
-
 /** Chemin sans slash final sauf racine. */
 function normalizePath(p: string): string {
 	if (p === '/' || p === '') return '/';
@@ -49,6 +43,22 @@ function normalizePath(p: string): string {
 }
 
 const currentPath = normalizePath(Astro.url.pathname);
+
+/**
+ * Sur la page du formulaire, le bouton ne recharge pas la page (la saisie serait perdue) :
+ * il ramène à la première question, en style discret, et disparaît du tiroir mobile.
+ */
+const onProjectPage = currentPath === '/diagnostic-gratuit';
+/** Demande déjà envoyée : le bouton reste, sans redemander la même action au premier plan. */
+const quietCta = onProjectPage || currentPath === '/merci/diagnostic';
+
+const projectCta = {
+	href: onProjectPage ? '#diagnostic-visibilityStatus' : '/diagnostic-gratuit/',
+	label: 'Parler de mon projet',
+	ariaLabel: 'Parler de mon projet',
+	/** Un clic ici ne vaut une intention que depuis une autre page. */
+	event: onProjectPage ? undefined : 'lead_click_diagnostic',
+};
 
 function navLinkIsActive(href: string): boolean {
 	if (href.includes('#')) {
@@ -72,6 +82,7 @@ function navLinkIsActive(href: string): boolean {
 
 <header
 	data-site-header
+	data-diagnostic-peer-visible={quietCta ? 'true' : undefined}
 	class="site-header sticky top-0 z-50 flex min-h-20 items-center border-b border-border bg-background py-3"
 >
 	<nav class="shell-layout flex min-w-0 w-full items-center justify-between gap-2" aria-label="Navigation principale">
@@ -158,7 +169,7 @@ function navLinkIsActive(href: string): boolean {
 							href={link.href}
 							data-main-nav
 							class:list={[
-								'site-nav-link text-sm transition-colors xl:text-base',
+								'site-nav-link min-h-11 text-sm transition-colors xl:text-base',
 								active
 									? 'border-b-2 border-primary pb-1 font-bold text-primary'
 									: 'text-muted hover:text-primary',
@@ -175,11 +186,11 @@ function navLinkIsActive(href: string): boolean {
 					href={projectCta.href}
 					data-header-diagnostic-cta
 					aria-label={projectCta.ariaLabel}
-					data-analytics-event="lead_click_diagnostic"
+					data-analytics-event={projectCta.event}
 					data-analytics-cta="diagnostic"
 					data-analytics-location="header"
 					data-lead-source="header"
-					class="site-nav-cta btn-primary-solid shrink-0 touch-manipulation items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
+					class="site-nav-cta btn-primary-solid min-h-11 shrink-0 touch-manipulation items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
 				>
 					{projectCta.label}
 				</a>
@@ -190,7 +201,7 @@ function navLinkIsActive(href: string): boolean {
 				data-header-diagnostic-cta
 				data-header-diagnostic-cta-mobile
 				aria-label={projectCta.ariaLabel}
-				data-analytics-event="lead_click_diagnostic"
+				data-analytics-event={projectCta.event}
 				data-analytics-cta="diagnostic"
 				data-analytics-location="header_mobile"
 				data-lead-source="header"
@@ -293,19 +304,21 @@ function navLinkIsActive(href: string): boolean {
 			})}
 		</nav>
 
-		<div class="shrink-0 border-t border-border bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-md">
-			<a
-				href={projectCta.href}
-				class="btn-primary-solid flex w-full touch-manipulation items-center justify-center rounded-xl px-5 py-3 text-center font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
-				data-mobile-nav-link
-				data-analytics-event="lead_click_diagnostic"
-				data-analytics-cta="diagnostic"
-				data-analytics-location="header_mobile"
-				data-lead-source="header-mobile"
-			>
-				{projectCta.label}
-			</a>
-		</div>
+		{!onProjectPage && (
+			<div class="shrink-0 border-t border-border bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-md">
+				<a
+					href={projectCta.href}
+					class="btn-primary-solid flex w-full touch-manipulation items-center justify-center rounded-xl px-5 py-3 text-center font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
+					data-mobile-nav-link
+					data-analytics-event={projectCta.event}
+					data-analytics-cta="diagnostic"
+					data-analytics-location="header_mobile"
+					data-lead-source="header-mobile"
+				>
+					{projectCta.label}
+				</a>
+			</div>
+		)}
 	</div>
 
 <script>
