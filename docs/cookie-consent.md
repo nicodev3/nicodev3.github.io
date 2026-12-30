@@ -2,7 +2,7 @@
 
 Renseigner `PUBLIC_GA4_MEASUREMENT_ID=G-…` dans les variables de build Cloudflare Pages, puis reconstruire et déployer. Un identifiant absent ou invalide désactive cette intégration. L'identifiant est public.
 
-Le composant `CookieConsent.astro` charge la bibliothèque sans bloquer le parsing HTML. Les fichiers de la dépendance npm sont copiés automatiquement au démarrage Astro dans `public/tarteaucitron/1.35.1/`, puis inclus dans `dist`. Ce chemin versionné permet le cache long sans CDN tiers. Ne pas modifier ces copies générées. Lors d'une mise à jour de la dépendance, mettre à jour les deux chemins versionnés dans le composant et la configuration Astro.
+Le composant `CookieConsent.astro` charge la bibliothèque sans bloquer le parsing HTML. Les fichiers de la dépendance npm sont copiés automatiquement au démarrage Astro dans `public/tarteaucitron/1.40.0/`, puis inclus dans `dist`. Ce chemin versionné permet le cache long sans CDN tiers. Ne pas modifier ces copies générées. Lors d'une mise à jour de la dépendance, mettre à jour les deux chemins versionnés dans le composant et la configuration Astro.
 
 Les styles et la langue française sont chargés par la bibliothèque. Le mode `softConsentMode: true` bloque le chargement de Google avant acceptation. Le refus et le retrait sont pris en charge par tarteaucitron. Les choix expirent après 180 jours. Le bouton en bas à gauche permet de changer d'avis sans chevaucher WhatsApp.
 

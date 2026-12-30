@@ -27,21 +27,19 @@
         "@astrojs/check": "^0.9.12",
         "@astrojs/markdown-satteri": "^0.5.1",
         "@astrojs/sitemap": "^3.7.8",
-        "@fontsource-variable/lora": "^5.2.8",
-        "@fontsource-variable/source-sans-3": "^5.2.9",
-        "@lucide/astro": "^1.8.0",
+        "@lucide/astro": "^1.97.0",
         "@tailwindcss/typography": "^0.5.16",
         "@tailwindcss/vite": "^4.2.4",
-        "astro": "^7.5.3",
+        "astro": "^7.5.5",
         "astro-llms-md": "^3.0.2",
         "github-slugger": "^2.0.0",
         "tailwindcss": "^4.2.4",
-        "tarteaucitronjs": "1.35.1",
+        "tarteaucitronjs": "1.40.0",
         "typescript": "^6.0.3"
     },
     "devDependencies": {
         "prettier": "^3.8.3",
-        "puppeteer": "^25.0.4",
+        "puppeteer": "^26.3.0",
         "sharp": "^0.35.1"
     },
     "overrides": {

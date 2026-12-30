@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 // Versioned first-party assets: no CDN dependency and safe immutable caching.
 const consentAssets = () => {
   const source = new URL('./node_modules/tarteaucitronjs/', import.meta.url);
-  const target = new URL('./public/tarteaucitron/1.35.1/', import.meta.url);
+  const target = new URL('./public/tarteaucitron/1.40.0/', import.meta.url);
   mkdirSync(target, { recursive: true });
   for (const file of ['tarteaucitron.min.js', 'tarteaucitron.services.min.js', 'css', 'lang', 'LICENSE']) {
     cpSync(fileURLToPath(new URL(file, source)), fileURLToPath(new URL(file, target)), { recursive: true });
