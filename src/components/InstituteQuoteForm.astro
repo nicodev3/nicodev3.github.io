@@ -1,0 +1,342 @@
+---
+import FormField from './FormField.astro';
+import { WHATSAPP_HREF } from '../data/contact';
+
+const formspreeUrl = import.meta.env.PUBLIC_FORMSPREE_DIAGNOSTIC?.trim();
+const isCloudflareProduction =
+	process.env.CF_PAGES === '1' &&
+	(process.env.CF_PAGES_BRANCH === 'main' || process.env.CF_PAGES_BRANCH === 'master');
+if (import.meta.env.PROD && isCloudflareProduction && !formspreeUrl) {
+	throw new Error(
+		'Build Cloudflare Pages interrompu : PUBLIC_FORMSPREE_DIAGNOSTIC manquant. ' +
+			'Ajoutez l’URL Formspree dans Cloudflare Pages → Settings → Environment variables (Production).',
+	);
+}
+
+const redirectUrl = new URL('/merci/institut/', Astro.url.origin).href;
+const startEvent = 'lead_start_devis';
+const submitEvent = 'lead_submit_devis';
+---
+
+<div
+	id="institut-devis-form-wrapper"
+	class="rounded-lg border border-border bg-background p-4 sm:p-6 md:p-8"
+>
+	<form
+		id="institut-devis-form"
+		name="institut-devis"
+		toolname="demander_devis_institut_formation"
+		tooldescription="Demander un devis pour un site vitrine et catalogue de formations d’un institut ou organisme de formation privé en psychologie, psychothérapie ou psychomotricité."
+		method="POST"
+		action={formspreeUrl}
+		data-submit-event={submitEvent}
+		data-umami-start-event={startEvent}
+		data-success-url={redirectUrl}
+		data-form-configured={Boolean(formspreeUrl).toString()}
+		class="space-y-6"
+	>
+		<input type="hidden" name="form-name" value="institut-devis" />
+		<input type="hidden" name="audience" value="institut-formation" />
+		{redirectUrl && <input type="hidden" name="_next" value={redirectUrl} />}
+		<input type="hidden" name="_subject" value="[nicodev.fr] Devis institut de formation" />
+		<input type="hidden" name="sourcePage" value="" data-source-page-input />
+		<input type="hidden" name="sourceParam" value="" data-source-param-input />
+		<p class="hidden" aria-hidden="true">
+			<label for="institut-devis-gotcha">Ne pas remplir</label>
+			<input id="institut-devis-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+		</p>
+
+		<FormField
+			id="institut-devis-instituteName"
+			name="instituteName"
+			label="Nom de l’institut ou de l’organisme"
+			type="text"
+			autocomplete="organization"
+			required
+			inlineError
+			toolParamDescription="Nom légal ou nom public de l’institut de formation."
+		/>
+
+		<FormField
+			id="institut-devis-contactName"
+			name="contactName"
+			label="Votre prénom"
+			type="text"
+			autocomplete="given-name"
+			required
+			inlineError
+			toolParamDescription="Prénom de la personne qui reçoit la réponse."
+		/>
+
+		<FormField
+			id="institut-devis-email"
+			name="email"
+			label="E-mail professionnel"
+			type="email"
+			autocomplete="email"
+			required
+			inlineError
+			toolParamDescription="Adresse où envoyer la réponse et le devis."
+		/>
+
+		<FormField
+			id="institut-devis-website"
+			name="currentWebsite"
+			label="Site actuel (facultatif)"
+			type="url"
+			autocomplete="url"
+			inlineError
+			placeholder="https://…"
+			toolParamDescription="Adresse du site existant, s’il y en a un."
+		/>
+
+		<FormField
+			id="institut-devis-message"
+			name="message"
+			label="Votre projet en quelques lignes (facultatif)"
+			variant="textarea"
+			rows={4}
+			toolParamDescription="Nombre de formations, outil d’inscription actuel, délais souhaités, etc."
+		/>
+
+		<p class="text-sm leading-relaxed text-foreground" data-already-sent hidden>
+			Votre demande est déjà partie. Renvoyez-la seulement pour corriger une information.
+		</p>
+
+		<button
+			type="submit"
+			class="btn-primary-solid relative inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg px-4 py-4 font-semibold sm:px-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-85"
+		>
+			<svg class="institut-devis-spinner hidden h-5 w-5 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+				<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+				<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.4 0 0 5.4 0 12h4zm2 5.3A8 8 0 014 12H0c0 3 1.1 5.8 3 7.9l3-2.6z"></path>
+			</svg>
+			<span data-institut-devis-submit-text>Demander un devis</span>
+		</button>
+
+		<p id="institut-devis-feedback" class="hidden text-sm font-medium text-red-700 focus:outline-none" role="alert" tabindex="-1">
+			<span data-feedback-text></span>{' '}
+			<a
+				href={WHATSAPP_HREF}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="rounded-sm py-3.5 underline underline-offset-4"
+				data-analytics-event="lead_click_whatsapp"
+				data-analytics-cta="whatsapp"
+				data-analytics-location="institut_devis_error"
+			>écrivez-moi sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>.
+		</p>
+
+		<p class="text-sm leading-relaxed text-muted">
+			Vos réponses servent à préparer un devis personnalisé.{' '}
+			<a
+				href="/politique-confidentialite/"
+				target="_blank"
+				class="rounded-sm py-3.5 text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
+				>Politique de confidentialité<span class="sr-only"> (nouvel onglet)</span></a
+			>
+		</p>
+	</form>
+</div>
+
+<script is:inline>
+	(() => {
+		const form = document.getElementById('institut-devis-form');
+		if (!form) return;
+		const startEvent = form.getAttribute('data-umami-start-event');
+		const submitEvent = form.getAttribute('data-submit-event');
+		const successUrl = form.getAttribute('data-success-url');
+		const formConfigured = form.getAttribute('data-form-configured') === 'true';
+		const feedback = document.getElementById('institut-devis-feedback');
+		const feedbackText = feedback?.querySelector('[data-feedback-text]');
+		const showFeedback = (message) => {
+			if (!feedback || !feedbackText) return;
+			feedbackText.textContent = message;
+			feedback.classList.remove('hidden');
+			feedback.focus();
+		};
+		const submitButton = form.querySelector('button[type="submit"]');
+		const submitLabel = submitButton?.querySelector('[data-institut-devis-submit-text]');
+		const submitSpinner = submitButton?.querySelector('.institut-devis-spinner');
+		const defaultSubmitLabel = submitLabel?.textContent?.trim() || 'Demander un devis';
+		const sourcePageInput = form.querySelector('[data-source-page-input]');
+		const sourceParamInput = form.querySelector('[data-source-param-input]');
+
+		if (sourcePageInput instanceof HTMLInputElement) sourcePageInput.value = window.location.pathname;
+		const refreshSourceParam = () => {
+			if (!(sourceParamInput instanceof HTMLInputElement)) return;
+			const urlSource = new URLSearchParams(window.location.search).get('source');
+			let storedSource = '';
+			try {
+				storedSource = window.sessionStorage.getItem('nicodevLeadSource') || '';
+			} catch (_) {
+				storedSource = '';
+			}
+			const source = urlSource || storedSource;
+			sourceParamInput.value = /^[a-z0-9_-]{1,80}$/i.test(source) ? source : '';
+		};
+		refreshSourceParam();
+		document.addEventListener('click', (event) => {
+			const link =
+				event.target && event.target.closest ? event.target.closest('a[data-lead-source]') : null;
+			if (link) window.setTimeout(refreshSourceParam, 0);
+		});
+
+		const draftKey = 'nicodevInstitutDevisDraft';
+		const sentKey = 'nicodevInstitutDevisSent';
+		const readStored = (key) => {
+			try {
+				return JSON.parse(window.sessionStorage.getItem(key) || 'null');
+			} catch (_) {
+				return null;
+			}
+		};
+		const store = (key, value) => {
+			try {
+				window.sessionStorage.setItem(key, JSON.stringify(value));
+			} catch (_) {}
+		};
+		const saveDraft = () => {
+			store(draftKey, {
+				instituteName: form.elements.namedItem('instituteName')?.value || '',
+				contactName: form.elements.namedItem('contactName')?.value || '',
+				email: form.elements.namedItem('email')?.value || '',
+				currentWebsite: form.elements.namedItem('currentWebsite')?.value || '',
+				message: form.elements.namedItem('message')?.value || '',
+			});
+		};
+		const draft = readStored(draftKey);
+		if (draft) {
+			const fill = (name, value) => {
+				const field = form.elements.namedItem(name);
+				if (field && !field.value && typeof value === 'string') field.value = value;
+			};
+			fill('instituteName', draft.instituteName);
+			fill('contactName', draft.contactName);
+			fill('email', draft.email);
+			fill('currentWebsite', draft.currentWebsite);
+			fill('message', draft.message);
+		}
+		form.addEventListener('input', saveDraft);
+
+		const alreadySent = form.querySelector('[data-already-sent]');
+		if (alreadySent) alreadySent.hidden = !readStored(sentKey);
+
+		let inFlight = false;
+		const setBusy = (busy) => {
+			inFlight = busy;
+			if (submitButton) {
+				submitButton.toggleAttribute('disabled', busy);
+				if (busy) submitButton.setAttribute('aria-busy', 'true');
+				else submitButton.removeAttribute('aria-busy');
+			}
+			submitSpinner?.classList.toggle('hidden', !busy);
+			if (submitLabel) submitLabel.textContent = busy ? 'Envoi en cours…' : defaultSubmitLabel;
+		};
+
+		window.addEventListener('pageshow', (event) => {
+			if (event.persisted) setBusy(false);
+			if (alreadySent) alreadySent.hidden = !readStored(sentKey);
+		});
+
+		form.noValidate = true;
+		const requiredFields = Array.from(form.querySelectorAll('[required]'));
+		const fullEmail = /^[^\s@]+@([^\s@.]+\.)+[^\s@.]{2,}$/;
+		const errorMessage = (field) => {
+			const empty = !field.value.trim();
+			switch (field.name) {
+				case 'instituteName':
+					return empty ? 'Indiquez le nom de votre institut ou organisme.' : '';
+				case 'contactName':
+					return empty ? 'Indiquez votre prénom.' : '';
+				case 'email':
+					if (empty) return 'Indiquez l’adresse e-mail où vous répondre.';
+					return field.validity.valid && fullEmail.test(field.value.trim())
+						? ''
+						: 'Cette adresse e-mail semble incomplète. Exemple : prenom@institut.fr.';
+				default:
+					return field.validity.valid ? '' : field.validationMessage;
+			}
+		};
+		const showFieldError = (field) => {
+			const message = errorMessage(field);
+			const target = document.getElementById(`${field.id}-error`);
+			if (target) {
+				target.textContent = message;
+				target.hidden = !message;
+			}
+			if (message) field.setAttribute('aria-invalid', 'true');
+			else field.removeAttribute('aria-invalid');
+			return !message;
+		};
+		const refreshErrors = () => {
+			requiredFields.forEach((field) => {
+				if (field.getAttribute('aria-invalid') === 'true') showFieldError(field);
+			});
+		};
+		form.addEventListener('input', refreshErrors);
+		form.addEventListener('change', refreshErrors);
+
+		let started = false;
+		const trackStart = () => {
+			if (started) return;
+			started = true;
+			if (startEvent === 'lead_start_devis') {
+				window.nicodevAnalytics?.track(startEvent, { form: 'devis' }, 'form-start:devis');
+			}
+		};
+		form.addEventListener('input', trackStart, { once: true });
+		form.addEventListener('change', trackStart, { once: true });
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			if (inFlight) return;
+			refreshSourceParam();
+			feedback?.classList.add('hidden');
+			const invalidFields = requiredFields.filter((field) => !showFieldError(field));
+			if (invalidFields.length) {
+				invalidFields[0].focus({ preventScroll: true });
+				invalidFields[0].scrollIntoView({ block: 'center' });
+				return;
+			}
+			if (!formConfigured) {
+				showFeedback('Le formulaire est temporairement indisponible. En attendant,');
+				return;
+			}
+			setBusy(true);
+
+			let redirecting = false;
+			const timeout = new AbortController();
+			const timer = window.setTimeout(() => timeout.abort(), 20000);
+			try {
+				const response = await fetch(form.action, {
+					method: 'POST',
+					body: new FormData(form),
+					signal: timeout.signal,
+					headers: { Accept: 'application/json' },
+				});
+
+				if (!response.ok) {
+					showFeedback('Le service d’envoi n’a pas accepté la demande. Vos réponses sont conservées : réessayez dans un instant, ou');
+					return;
+				}
+				saveDraft();
+				store(sentKey, { email: String(new FormData(form).get('email') || '').trim() });
+				if (submitEvent === 'lead_submit_devis') {
+					window.nicodevAnalytics?.track(submitEvent, { form: 'devis' }, 'form-submit:devis');
+				}
+				if (successUrl) {
+					redirecting = true;
+					window.location.href = successUrl;
+					return;
+				}
+				form.reset();
+			} catch (_) {
+				showFeedback('L’envoi n’a pas abouti. Vos réponses sont conservées : vérifiez votre connexion et réessayez, ou');
+			} finally {
+				window.clearTimeout(timer);
+				if (!redirecting) setBusy(false);
+			}
+		});
+	})();
+</script>

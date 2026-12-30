@@ -78,7 +78,7 @@ function inferPageType(pathname: string): AnalyticsProperties['page_type'] {
   if (pathname.startsWith('/blog/')) {
     return pathname.includes('guide-') || pathname.includes('installer-') ? 'guide' : 'article';
   }
-  if (/^\/(creation-site|site-internet|referencement|webdesigner)/.test(pathname)) return 'service';
+  if (/^\/(creation-site|site-internet|referencement|webdesigner|instituts-de-formation)/.test(pathname)) return 'service';
   return 'other';
 }
 

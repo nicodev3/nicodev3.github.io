@@ -1,0 +1,62 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { WHATSAPP_HREF } from '../../data/contact';
+
+const linkClass =
+	'font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary';
+---
+
+<Layout
+	title="Demande de devis reçue | Nicolas Devaux"
+	description="Votre demande de devis pour un site d’institut de formation a bien été envoyée. Réponse sous 48 h ouvrées."
+	noindex={true}
+>
+	<section class="section-y bg-white">
+		<div class="shell-layout">
+			<div class="max-w-[60ch]">
+				<h1 class="type-section-title text-foreground">Votre demande est bien arrivée</h1>
+				<div class="mt-5 space-y-4 text-lg leading-relaxed text-muted [overflow-wrap:anywhere]">
+					<p>
+						Merci. Je vous réponds personnellement sous 48&nbsp;h ouvrées avec des questions ciblées et une proposition
+						chiffrée adaptée à votre institut.
+					</p>
+					<p data-merci-email-row hidden>
+						Ma réponse partira à <strong class="font-semibold text-foreground" data-merci-email></strong>.
+						Une erreur dans l’adresse&nbsp;?{' '}
+						<a href="/instituts-de-formation/#formulaire" class={linkClass}>Corriger et renvoyer</a>{' '}
+						ou{' '}
+						<a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" class={linkClass}
+							>me le dire sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a
+						>.
+					</p>
+					<p>Si vous ne voyez rien arriver, pensez à regarder dans vos indésirables.</p>
+				</div>
+				<p class="mt-8 flex flex-wrap gap-x-8 gap-y-1">
+					<a href="/instituts-de-formation/" class:list={[linkClass, 'inline-flex min-h-11 items-center']}
+						>Revoir l’offre instituts</a
+					>
+					<a href="/" class:list={[linkClass, 'inline-flex min-h-11 items-center']}>Retour à l’accueil</a>
+				</p>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<script is:inline>
+	(() => {
+		let sent = {};
+		try {
+			sent = JSON.parse(window.sessionStorage.getItem('nicodevInstitutDevisSent') || '{}') || {};
+		} catch (_) {
+			sent = {};
+		}
+		const email = typeof sent.email === 'string' ? sent.email.trim() : '';
+		if (!email) return;
+		const row = document.querySelector('[data-merci-email-row]');
+		const target = document.querySelector('[data-merci-email]');
+		if (row instanceof HTMLElement && target) {
+			target.textContent = email;
+			row.hidden = false;
+		}
+	})();
+</script>

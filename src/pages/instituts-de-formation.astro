@@ -1,0 +1,268 @@
+---
+import { BookOpen, Building2, Check, Code2, GraduationCap } from '@lucide/astro';
+import pageOgImage from '../assets/images/soignant.webp';
+import CtaSection from '../components/CtaSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Hero from '../components/Hero.astro';
+import InstituteQuoteForm from '../components/InstituteQuoteForm.astro';
+import Layout from '../layouts/Layout.astro';
+
+const baseUrl = Astro.site ?? Astro.url.origin;
+const pageUrl = new URL('/instituts-de-formation/', baseUrl).href;
+
+const includedItems = [
+	'Site sur mesure, aligné sur votre identité et votre public (candidats, financeurs, partenaires).',
+	'Fiches formation structurées : objectifs, prérequis, durée, modalités, tarifs, délais d’accès, accessibilité handicap, indicateurs de résultats — les informations souvent attendues dans un cadre Qualiopi.',
+	'Inscriptions via formulaire dédié ou lien vers l’outil que vous utilisez déjà.',
+	'Affichage soigné sur mobile, temps de chargement maîtrisé, bases du référencement naturel.',
+	'Hébergement, mises à jour techniques et maintenance mensuelle après la mise en ligne.',
+	'Paiement en ligne : possible en option, sur demande.',
+];
+
+const faqItems = [
+	{
+		question: 'Travaillez-vous uniquement avec des organismes certifiés Qualiopi ?',
+		answer:
+			'Non. La page s’adresse aux instituts et organismes privés en psychologie, psychothérapie ou psychomotricité, certifiés Qualiopi ou en cours de démarche. Les fiches formation sont pensées pour présenter clairement le contenu pédagogique et les informations pratiques, quel que soit votre statut exact.',
+	},
+	{
+		question: 'Proposez-vous un LMS ou une plateforme e-learning complète ?',
+		answer:
+			'L’offre porte sur un site vitrine et un catalogue de formations lisible, pas sur une plateforme de formation à distance clé en main. Si vous avez déjà un outil d’inscription ou de paiement, nous pouvons y renvoyer depuis le site.',
+	},
+	{
+		question: 'Comment se déroule un projet ?',
+		answer:
+			'Vous décrivez votre institut et vos formations. Nous échangeons sur le contenu, la structure des pages et les outils à relier. Je construis le site, vous validez les textes et la mise en page, puis nous mettons en ligne. Un devis précis le périmètre, le calendrier et la maintenance.',
+	},
+	{
+		question: 'Le référencement Google est-il garanti ?',
+		answer:
+			'Non. Le site est construit avec des bases solides (structure, performance, contenus clairs), mais aucune position sur Google ni aucune citation par un assistant conversationnel ne peuvent être promises.',
+	},
+];
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqItems.map((item) => ({
+		'@type': 'Question',
+		name: item.question,
+		acceptedAnswer: { '@type': 'Answer', text: item.answer },
+	})),
+};
+
+const serviceSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	name: 'Site internet pour institut de formation en psychologie',
+	description:
+		'Création de site vitrine et catalogue de formations pour instituts et organismes privés en psychologie, psychothérapie et psychomotricité.',
+	provider: {
+		'@type': 'Person',
+		name: 'Nicolas Devaux',
+		url: new URL('/about/', baseUrl).href,
+	},
+	serviceType: 'Création de site internet',
+	areaServed: { '@type': 'Country', name: 'France' },
+	audience: {
+		'@type': 'Audience',
+		audienceType: 'Instituts et organismes de formation privés en psychologie',
+	},
+	url: pageUrl,
+};
+
+const breadcrumbSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+		{ '@type': 'ListItem', position: 1, name: 'Accueil', item: new URL('/', baseUrl).toString() },
+		{ '@type': 'ListItem', position: 2, name: 'Instituts de formation', item: pageUrl },
+	],
+};
+
+const linkClass =
+	'font-medium text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary-foreground hover:decoration-primary-foreground';
+---
+
+<Layout
+	image={pageOgImage}
+	title="Site internet pour institut de formation en psychologie | Nicodev"
+	description="Site vitrine et catalogue de formations pour instituts privés en psychologie, psychothérapie ou psychomotricité. Conçu par un psychologue et développeur web senior. Devis sur mesure."
+>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+		<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+	</Fragment>
+
+	<Hero
+		variant="light"
+		maxWidth="6xl"
+		title="Votre institut mérite un site aussi clair que vos formations"
+		subtitle="Je crée le site vitrine et le catalogue de formations de votre organisme — par quelqu’un qui connaît le champ de la psychologie et le métier du web."
+		breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'Instituts de formation' }]}
+	>
+		<Fragment slot="after">
+			<div class="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+				<a
+					href="#formulaire"
+					class="btn-primary-solid inline-flex items-center justify-center rounded-lg px-8 py-4 font-semibold"
+					data-lead-source="instituts-formation-hero"
+					data-umami-event="lead_click_devis_from_instituts_hero"
+				>
+					Demander un devis
+				</a>
+			</div>
+			<p class="mt-4 text-center text-sm text-muted">Réponse sous 48&nbsp;h ouvrées. Tarif établi sur devis, sans engagement à ce stade.</p>
+		</Fragment>
+	</Hero>
+
+	<section class="section-y border-b border-border bg-white" aria-labelledby="instituts-cible-heading">
+		<div class="shell-layout mx-auto max-w-4xl">
+			<p class="type-eyebrow text-muted">Pour qui</p>
+			<h2 id="instituts-cible-heading" class="type-section-title mt-2 text-foreground">
+				Instituts et organismes de formation privés
+			</h2>
+			<p class="mt-4 text-lg leading-relaxed text-muted">
+				Vous formez des professionnels en <strong class="font-semibold text-foreground">psychologie</strong>, en{' '}
+				<strong class="font-semibold text-foreground">psychothérapie</strong> ou en{' '}
+				<strong class="font-semibold text-foreground">psychomotricité</strong>. Vous êtes souvent labellisés Qualiopi,
+				ou en passe de l’être. Vos visiteurs doivent comprendre rapidement quelles formations vous proposez, pour qui,
+				sur quelles modalités — sans se perdre dans un PDF ou une navigation confuse.
+			</p>
+			<div class="mt-10 grid gap-6 sm:grid-cols-3">
+				<div class="rounded-lg border border-border bg-surface-alt p-5">
+					<GraduationCap class="h-8 w-8 text-primary-foreground" stroke-width={1.5} aria-hidden="true" />
+					<p class="mt-3 font-heading text-lg font-semibold text-foreground">Catalogue lisible</p>
+					<p class="mt-2 text-sm leading-relaxed text-muted">
+						Chaque formation a sa fiche, avec le niveau de détail attendu par les candidats et les financeurs.
+					</p>
+				</div>
+				<div class="rounded-lg border border-border bg-surface-alt p-5">
+					<Building2 class="h-8 w-8 text-primary-foreground" stroke-width={1.5} aria-hidden="true" />
+					<p class="mt-3 font-heading text-lg font-semibold text-foreground">Image cohérente</p>
+					<p class="mt-2 text-sm leading-relaxed text-muted">
+						Un site qui reflète votre sérieux pédagogique, pas un modèle générique « santé » recopié partout.
+					</p>
+				</div>
+				<div class="rounded-lg border border-border bg-surface-alt p-5">
+					<BookOpen class="h-8 w-8 text-primary-foreground" stroke-width={1.5} aria-hidden="true" />
+					<p class="mt-3 font-heading text-lg font-semibold text-foreground">Parcours simple</p>
+					<p class="mt-2 text-sm leading-relaxed text-muted">
+						De la découverte d’une formation à la demande d’inscription, en passant par vos outils existants si besoin.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section-y border-b border-border bg-surface-alt" aria-labelledby="instituts-inclus-heading">
+		<div class="shell-layout mx-auto max-w-4xl">
+			<p class="type-eyebrow text-muted">Ce qui est inclus</p>
+			<h2 id="instituts-inclus-heading" class="type-section-title mt-2 text-foreground">
+				Un site pensé pour vos formations
+			</h2>
+			<ul class="mt-8 space-y-4">
+				{
+					includedItems.map((item) => (
+						<li class="flex gap-3">
+							<Check class="mt-1 h-5 w-5 shrink-0 text-primary-foreground" stroke-width={2} aria-hidden="true" />
+							<span class="text-base leading-relaxed text-muted">{item}</span>
+						</li>
+					))
+				}
+			</ul>
+			<p class="mt-8 text-sm leading-relaxed text-muted">
+				Je ne promets ni première place sur Google, ni visibilité automatique dans les réponses des assistants
+				conversationnels. En revanche, je m’appuie sur des pratiques techniques et éditoriales éprouvées pour
+				rendre votre offre compréhensible aux personnes — et aux moteurs de recherche — qui la cherchent.
+			</p>
+		</div>
+	</section>
+
+	<section class="section-y border-b border-border bg-white" aria-labelledby="instituts-pourquoi-heading">
+		<div class="shell-layout mx-auto max-w-4xl">
+			<p class="type-eyebrow text-muted">Pourquoi travailler ensemble</p>
+			<h2 id="instituts-pourquoi-heading" class="type-section-title mt-2 text-foreground">
+				Psychologue clinicien et développeur web senior
+			</h2>
+			<div class="mt-8 space-y-6 text-lg leading-relaxed text-muted">
+				<p>
+					Je suis <strong class="font-semibold text-foreground">psychologue clinicien</strong> en exercice. Je sais
+					de quoi parlent vos programmes : cadres théoriques, supervision, publics visés, exigences déontologiques.
+					Pas besoin de tout réexpliquer depuis zéro.
+				</p>
+				<p>
+					En parallèle, j’ai une vingtaine d’années d’expérience comme{' '}
+					<strong class="font-semibold text-foreground">développeur web</strong>, dont des responsabilités de{' '}
+					<strong class="font-semibold text-foreground">tech lead</strong> au{' '}
+					<strong class="font-semibold text-foreground">Figaro</strong>, au{' '}
+					<strong class="font-semibold text-foreground">Groupe Arche</strong> via Naxos, et chez{' '}
+					<strong class="font-semibold text-foreground">Carrefour</strong>. Je suis diplômé en développement web de
+					l’<strong class="font-semibold text-foreground">Université de Strasbourg</strong>. J’ai notamment réalisé une
+					version du site de la <strong class="font-semibold text-foreground">Société Médicale Balint</strong>.
+				</p>
+				<p>
+					Vous parlez à la personne qui conçoit, rédige et met en ligne le site — pas à une chaîne commerciale. Mon
+					offre principale reste l’accompagnement des <a href="/creation-site-internet-psychologue/" class={linkClass}
+						>psychologues libéraux</a
+					> à tarif mensuel fixe&nbsp;; les instituts font l’objet d’un <strong class="font-semibold text-foreground"
+						>devis personnalisé</strong
+					>, adapté à l’ampleur du catalogue et à vos outils.
+				</p>
+			</div>
+			<div class="mt-10 flex items-start gap-4 rounded-lg border border-border bg-surface-alt p-6">
+				<Code2 class="h-10 w-10 shrink-0 text-primary-foreground" stroke-width={1.5} aria-hidden="true" />
+				<p class="text-base leading-relaxed text-muted">
+					Besoin d’en savoir plus sur mon parcours&nbsp;? Consultez la page <a href="/about/" class={linkClass}
+						>À propos</a
+					> ou le <a href="/portfolio/" class={linkClass}>portfolio</a>, dont le projet Société Médicale Balint France.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section
+		id="formulaire"
+		class="section-y scroll-mt-28 border-b border-border bg-surface-alt"
+		aria-labelledby="instituts-devis-heading"
+		data-suppress-whatsapp-when-visible
+	>
+		<div class="shell-layout">
+			<div class="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+				<div>
+					<p class="type-eyebrow text-muted">Devis</p>
+					<h2 id="instituts-devis-heading" class="type-section-title mt-2 text-foreground">
+						Parlons de votre institut
+					</h2>
+					<p class="mt-4 text-lg leading-relaxed text-muted">
+						Décrivez votre organisme en quelques champs. Je vous réponds sous 48&nbsp;h ouvrées avec des questions
+						précises et une proposition chiffrée — sans engagement.
+					</p>
+					<ul class="mt-8 max-w-[60ch] divide-y divide-border border-y border-border text-base leading-relaxed text-foreground">
+						<li class="py-3">Tarif sur devis, selon le nombre de formations et les intégrations souhaitées.</li>
+						<li class="py-3">Pas de grille imposée depuis l’offre à 29&nbsp;€/mois des cabinets libéraux.</li>
+						<li class="py-3">Échanges directs avec moi, depuis le brief jusqu’à la mise en ligne.</li>
+					</ul>
+				</div>
+				<InstituteQuoteForm />
+			</div>
+		</div>
+	</section>
+
+	<FaqSection items={faqItems} title="Questions fréquentes" background="white" />
+
+	<CtaSection
+		title="Prêt à clarifier votre présence en ligne ?"
+		description="Un site soigné aide vos futurs stagiaires et partenaires à comprendre ce que vous proposez — avant même le premier échange."
+		primaryButton={{
+			text: 'Demander un devis',
+			href: '#formulaire',
+			umamiEvent: 'lead_click_devis_from_instituts_footer',
+			leadSource: 'instituts-formation-cta',
+		}}
+		note="Réponse sous 48 h ouvrées. Aucun frais caché à ce stade."
+		background="surface"
+	/>
+</Layout>
