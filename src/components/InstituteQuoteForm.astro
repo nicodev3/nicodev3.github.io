@@ -13,7 +13,7 @@ if (import.meta.env.PROD && isCloudflareProduction && !formspreeUrl) {
 	);
 }
 
-const redirectUrl = new URL('/merci/', Astro.url.origin).href;
+const redirectUrl = new URL('/merci/institut/', Astro.url.origin).href;
 const startEvent = 'lead_start_devis';
 const submitEvent = 'lead_submit_devis';
 ---
@@ -163,7 +163,8 @@ const submitEvent = 'lead_submit_devis';
 		const sourceParamInput = form.querySelector('[data-source-param-input]');
 
 		if (sourcePageInput instanceof HTMLInputElement) sourcePageInput.value = window.location.pathname;
-		if (sourceParamInput instanceof HTMLInputElement) {
+		const refreshSourceParam = () => {
+			if (!(sourceParamInput instanceof HTMLInputElement)) return;
 			const urlSource = new URLSearchParams(window.location.search).get('source');
 			let storedSource = '';
 			try {
@@ -173,7 +174,13 @@ const submitEvent = 'lead_submit_devis';
 			}
 			const source = urlSource || storedSource;
 			sourceParamInput.value = /^[a-z0-9_-]{1,80}$/i.test(source) ? source : '';
-		}
+		};
+		refreshSourceParam();
+		document.addEventListener('click', (event) => {
+			const link =
+				event.target && event.target.closest ? event.target.closest('a[data-lead-source]') : null;
+			if (link) window.setTimeout(refreshSourceParam, 0);
+		});
 
 		const draftKey = 'nicodevInstitutDevisDraft';
 		const sentKey = 'nicodevInstitutDevisSent';
@@ -284,6 +291,7 @@ const submitEvent = 'lead_submit_devis';
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
 			if (inFlight) return;
+			refreshSourceParam();
 			feedback?.classList.add('hidden');
 			const invalidFields = requiredFields.filter((field) => !showFieldError(field));
 			if (invalidFields.length) {
