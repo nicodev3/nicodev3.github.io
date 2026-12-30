@@ -1,5 +1,6 @@
 ---
 import FormField from './FormField.astro';
+import ObfuscatedEmail from './ObfuscatedEmail.astro';
 import { WHATSAPP_HREF } from '../data/contact';
 
 const formspreeUrl = import.meta.env.PUBLIC_FORMSPREE_DIAGNOSTIC?.trim();
@@ -60,12 +61,21 @@ const submitEvent = 'lead_submit_devis';
 		<FormField
 			id="institut-devis-contactName"
 			name="contactName"
-			label="Votre prénom"
+			label="Votre nom"
 			type="text"
-			autocomplete="given-name"
+			autocomplete="name"
 			required
 			inlineError
-			toolParamDescription="Prénom de la personne qui reçoit la réponse."
+			toolParamDescription="Prénom et nom de la personne qui reçoit la réponse."
+		/>
+
+		<FormField
+			id="institut-devis-role"
+			name="role"
+			label="Votre fonction (facultatif)"
+			type="text"
+			autocomplete="organization-title"
+			toolParamDescription="Fonction dans l’institut."
 		/>
 
 		<FormField
@@ -83,10 +93,11 @@ const submitEvent = 'lead_submit_devis';
 			id="institut-devis-website"
 			name="currentWebsite"
 			label="Site actuel (facultatif)"
-			type="url"
+			type="text"
+			inputmode="url"
 			autocomplete="url"
 			inlineError
-			placeholder="https://…"
+			placeholder="mon-institut.fr"
 			toolParamDescription="Adresse du site existant, s’il y en a un."
 		/>
 
@@ -96,6 +107,7 @@ const submitEvent = 'lead_submit_devis';
 			label="Votre projet en quelques lignes (facultatif)"
 			variant="textarea"
 			rows={4}
+			hint="Utile pour le devis : nombre de formations, outil d’inscription actuel, délai souhaité."
 			toolParamDescription="Nombre de formations, outil d’inscription actuel, délais souhaités, etc."
 		/>
 
@@ -105,7 +117,7 @@ const submitEvent = 'lead_submit_devis';
 
 		<button
 			type="submit"
-			class="btn-primary-solid relative inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg px-4 py-4 font-semibold sm:px-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-85"
+			class="btn-primary-solid relative inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-lg px-4 py-4 font-semibold sm:px-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-disabled:cursor-progress aria-disabled:opacity-85"
 		>
 			<svg class="institut-devis-spinner hidden h-5 w-5 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 				<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -113,6 +125,8 @@ const submitEvent = 'lead_submit_devis';
 			</svg>
 			<span data-institut-devis-submit-text>Demander un devis</span>
 		</button>
+
+		<p class="sr-only" role="status" data-send-status></p>
 
 		<p id="institut-devis-feedback" class="hidden text-sm font-medium text-red-700 focus:outline-none" role="alert" tabindex="-1">
 			<span data-feedback-text></span>{' '}
@@ -124,11 +138,12 @@ const submitEvent = 'lead_submit_devis';
 				data-analytics-event="lead_click_whatsapp"
 				data-analytics-cta="whatsapp"
 				data-analytics-location="institut_devis_error"
-			>écrivez-moi sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>.
+			>écrivez-moi sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>{' '}
+			ou par e-mail : <ObfuscatedEmail class="underline underline-offset-4 [overflow-wrap:anywhere]" />
 		</p>
 
 		<p class="text-sm leading-relaxed text-muted">
-			Vos réponses servent à préparer un devis personnalisé.{' '}
+			Vos réponses servent à vous répondre et à préparer un devis.{' '}
 			<a
 				href="/politique-confidentialite/"
 				target="_blank"
@@ -200,6 +215,7 @@ const submitEvent = 'lead_submit_devis';
 			store(draftKey, {
 				instituteName: form.elements.namedItem('instituteName')?.value || '',
 				contactName: form.elements.namedItem('contactName')?.value || '',
+				role: form.elements.namedItem('role')?.value || '',
 				email: form.elements.namedItem('email')?.value || '',
 				currentWebsite: form.elements.namedItem('currentWebsite')?.value || '',
 				message: form.elements.namedItem('message')?.value || '',
@@ -213,6 +229,7 @@ const submitEvent = 'lead_submit_devis';
 			};
 			fill('instituteName', draft.instituteName);
 			fill('contactName', draft.contactName);
+			fill('role', draft.role);
 			fill('email', draft.email);
 			fill('currentWebsite', draft.currentWebsite);
 			fill('message', draft.message);
@@ -225,10 +242,12 @@ const submitEvent = 'lead_submit_devis';
 		let inFlight = false;
 		const setBusy = (busy) => {
 			inFlight = busy;
+			form.querySelectorAll('input:not([type="hidden"]), textarea').forEach((field) => { field.readOnly = busy; });
+			const status = form.querySelector('[data-send-status]');
+			if (status) status.textContent = busy ? 'Envoi en cours…' : '';
 			if (submitButton) {
-				submitButton.toggleAttribute('disabled', busy);
-				if (busy) submitButton.setAttribute('aria-busy', 'true');
-				else submitButton.removeAttribute('aria-busy');
+				if (busy) submitButton.setAttribute('aria-disabled', 'true');
+				else submitButton.removeAttribute('aria-disabled');
 			}
 			submitSpinner?.classList.toggle('hidden', !busy);
 			if (submitLabel) submitLabel.textContent = busy ? 'Envoi en cours…' : defaultSubmitLabel;
@@ -240,7 +259,10 @@ const submitEvent = 'lead_submit_devis';
 		});
 
 		form.noValidate = true;
-		const requiredFields = Array.from(form.querySelectorAll('[required]'));
+		const website = form.elements.namedItem('currentWebsite');
+		const checkedFields = [...form.querySelectorAll('[required]'), website];
+		// Domaine nu accepté : « mon-institut.fr » comme « https://mon-institut.fr ».
+		const webAddress = /^(https?:\/\/)?([^\s/.]+\.)+[^\s/.]{2,}([/?#]\S*)?$/i;
 		const fullEmail = /^[^\s@]+@([^\s@.]+\.)+[^\s@.]{2,}$/;
 		const errorMessage = (field) => {
 			const empty = !field.value.trim();
@@ -248,12 +270,16 @@ const submitEvent = 'lead_submit_devis';
 				case 'instituteName':
 					return empty ? 'Indiquez le nom de votre institut ou organisme.' : '';
 				case 'contactName':
-					return empty ? 'Indiquez votre prénom.' : '';
+					return empty ? 'Indiquez votre nom.' : '';
 				case 'email':
 					if (empty) return 'Indiquez l’adresse e-mail où vous répondre.';
 					return field.validity.valid && fullEmail.test(field.value.trim())
 						? ''
 						: 'Cette adresse e-mail semble incomplète. Exemple : prenom@institut.fr.';
+				case 'currentWebsite':
+					return empty || webAddress.test(field.value.trim())
+						? ''
+						: 'Cette adresse semble incomplète. Exemple : mon-institut.fr.';
 				default:
 					return field.validity.valid ? '' : field.validationMessage;
 			}
@@ -270,11 +296,12 @@ const submitEvent = 'lead_submit_devis';
 			return !message;
 		};
 		const refreshErrors = () => {
-			requiredFields.forEach((field) => {
+			checkedFields.forEach((field) => {
 				if (field.getAttribute('aria-invalid') === 'true') showFieldError(field);
 			});
 		};
 		form.addEventListener('input', refreshErrors);
+		form.addEventListener('input', () => feedback?.classList.add('hidden'));
 		form.addEventListener('change', refreshErrors);
 
 		let started = false;
@@ -293,7 +320,7 @@ const submitEvent = 'lead_submit_devis';
 			if (inFlight) return;
 			refreshSourceParam();
 			feedback?.classList.add('hidden');
-			const invalidFields = requiredFields.filter((field) => !showFieldError(field));
+			const invalidFields = checkedFields.filter((field) => !showFieldError(field));
 			if (invalidFields.length) {
 				invalidFields[0].focus({ preventScroll: true });
 				invalidFields[0].scrollIntoView({ block: 'center' });
@@ -303,6 +330,8 @@ const submitEvent = 'lead_submit_devis';
 				showFeedback('Le formulaire est temporairement indisponible. En attendant,');
 				return;
 			}
+			const address = website.value.trim();
+			if (address && !/^https?:\/\//i.test(address)) website.value = `https://${address}`;
 			setBusy(true);
 
 			let redirecting = false;

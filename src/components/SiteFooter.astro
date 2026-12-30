@@ -6,7 +6,7 @@ const baseUrl = Astro.site ?? Astro.url.origin;
 const homePageUrl = new URL('/', baseUrl).href;
 
 const footerLinkClass =
-	'inline-flex min-h-6 items-center font-medium text-muted transition-colors hover:text-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt rounded-sm';
+	'inline-flex min-h-11 items-center font-medium text-muted transition-colors hover:text-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-alt rounded-sm';
 ---
 
 <footer class="border-t border-border bg-surface-alt py-16 md:py-20" data-suppress-whatsapp-when-visible>
@@ -24,7 +24,8 @@ const footerLinkClass =
 				</p>
 				<p class="max-w-sm text-base text-muted">
 					Psychologue, je crée et référence les sites internet des psychologues, psychothérapeutes
-					et psychomotriciens en libéral, pas pour un catalogue multi-métiers.
+					et psychomotriciens en libéral et des instituts de formation de ces disciplines,
+					pas pour un catalogue multi-métiers.
 				</p>
 				<address class="text-sm text-muted not-italic">
 					À distance, partout en France
@@ -71,7 +72,7 @@ const footerLinkClass =
 			</div>
 			<div class="space-y-3">
 				<p class="type-label-mono text-foreground">Services</p>
-				<ul class="space-y-2 text-base">
+				<ul class="text-base">
 					<li>
 						<a href="/creation-site-internet-psychologue/" class={footerLinkClass}>Sites psychologues</a>
 					</li>
@@ -108,7 +109,7 @@ const footerLinkClass =
 			</div>
 			<div class="space-y-3">
 				<p class="type-label-mono text-foreground">Outils gratuits</p>
-				<ul class="space-y-2 text-base">
+				<ul class="text-base">
 					<li>
 						<a href="/outils/" class={footerLinkClass}>Tous les outils</a>
 					</li>
@@ -128,7 +129,7 @@ const footerLinkClass =
 			</div>
 			<div class="space-y-3">
 				<p class="type-label-mono text-foreground">Légal</p>
-				<ul class="space-y-2 text-base">
+				<ul class="text-base">
 					<li>
 						<a href="/plan-du-site/" class={footerLinkClass}>Plan du site</a>
 					</li>

@@ -83,7 +83,7 @@ const html = `<!DOCTYPE html>
   <header>
     <div class="brand">Nicolas Devaux — Nicodev</div>
     <h1>Conditions Générales de Vente</h1>
-    <p class="meta">Dernière mise à jour : 29 décembre 2026 · ${siteUrl}/cgv/</p>
+    <p class="meta">Dernière mise à jour : 30 décembre 2026 · ${siteUrl}/cgv/</p>
   </header>
 
   <h2>Article 1 – Objet et champ d'application</h2>
@@ -110,6 +110,7 @@ const html = `<!DOCTYPE html>
 			<p>Le client choisit soit l'un des modèles de site présentés sur la page Modèles du site, adapté à sa pratique, soit un design entièrement personnalisé. Le tarif de l'abonnement est le même dans les deux cas.</p>
   <p>Le prestataire peut en outre proposer, sur invitation, des offres réservées à certains clients, notamment ceux dont le site a été réalisé avant la mise en place de la formule ci-dessus. Le prix et le périmètre de ces offres sont précisés sur la page de souscription communiquée au client ; elles sont soumises aux présentes CGV pour tout le reste.</p>
   <p>Les prestations hors périmètre décrit (refonte complète du design, création de fonctionnalités sur mesure non prévues au brief) font l'objet d'un devis séparé, dans les conditions de l'article 6.</p>
+  <p><strong>Prestations sur devis</strong> (notamment les sites et catalogues des instituts et organismes de formation) : elles ne relèvent pas de l'offre Sérénité. Le devis signé fixe leur périmètre, leur prix, leur calendrier, les modalités de paiement, de mise à jour, de maintenance et de résiliation. Il prévaut sur les articles 3 à 7 ; les autres articles des présentes CGV s'appliquent.</p>
 
   <h2>Article 4 – Tarifs et modalités de paiement</h2>
   <p>

@@ -51,15 +51,34 @@ const currentPath = normalizePath(Astro.url.pathname);
  */
 const onProjectPage = currentPath === '/diagnostic-gratuit';
 /** Demande déjà envoyée : le bouton reste, sans redemander la même action au premier plan. */
-const quietCta = onProjectPage || currentPath === '/merci/diagnostic';
+const quietCta = onProjectPage || currentPath === '/merci/diagnostic' || currentPath === '/merci/institut';
+/** Page instituts : le bouton mène au devis de la page, pas au diagnostic des cabinets. */
+const onInstitutePage = currentPath === '/instituts-de-formation';
 
-const projectCta = {
+const diagnosticCta = {
 	href: onProjectPage ? '#diagnostic-visibilityStatus' : '/diagnostic-gratuit/',
 	label: 'Parler de mon projet',
 	ariaLabel: 'Parler de mon projet',
 	/** Un clic ici ne vaut une intention que depuis une autre page. */
 	event: onProjectPage ? undefined : 'lead_click_diagnostic',
+	shortLabel: 'Mon projet',
+	cta: 'diagnostic',
+	source: 'header',
+	mobileSource: 'header-mobile',
 };
+
+const projectCta = onInstitutePage
+	? {
+			href: '#formulaire',
+			label: 'Demander un devis',
+			ariaLabel: 'Demander un devis',
+			event: undefined,
+			shortLabel: 'Devis',
+			cta: 'devis',
+			source: 'instituts-formation-header',
+			mobileSource: 'instituts-formation-header',
+		}
+	: diagnosticCta;
 
 function navLinkIsActive(href: string): boolean {
 	if (href.includes('#')) {
@@ -188,9 +207,9 @@ function navLinkIsActive(href: string): boolean {
 					data-header-diagnostic-cta
 					aria-label={projectCta.ariaLabel}
 					data-analytics-event={projectCta.event}
-					data-analytics-cta="diagnostic"
+					data-analytics-cta={projectCta.cta}
 					data-analytics-location="header"
-					data-lead-source="header"
+					data-lead-source={projectCta.source}
 					class="site-nav-cta btn-primary-solid min-h-11 shrink-0 touch-manipulation items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
 				>
 					{projectCta.label}
@@ -203,12 +222,12 @@ function navLinkIsActive(href: string): boolean {
 				data-header-diagnostic-cta-mobile
 				aria-label={projectCta.ariaLabel}
 				data-analytics-event={projectCta.event}
-				data-analytics-cta="diagnostic"
+				data-analytics-cta={projectCta.cta}
 				data-analytics-location="header_mobile"
-				data-lead-source="header"
+				data-lead-source={projectCta.source}
 				class="site-nav-cta-mobile btn-primary-solid min-h-11 shrink-0 touch-manipulation items-center justify-center rounded-xl px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
 			>
-				<span class="site-nav-cta-mobile-short">Mon projet</span>
+				<span class="site-nav-cta-mobile-short">{projectCta.shortLabel}</span>
 				<span class="site-nav-cta-mobile-more">{projectCta.label}</span>
 			</a>
 
@@ -312,9 +331,9 @@ function navLinkIsActive(href: string): boolean {
 					class="btn-primary-solid flex w-full touch-manipulation items-center justify-center rounded-xl px-5 py-3 text-center font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
 					data-mobile-nav-link
 					data-analytics-event={projectCta.event}
-					data-analytics-cta="diagnostic"
+					data-analytics-cta={projectCta.cta}
 					data-analytics-location="header_mobile"
-					data-lead-source="header-mobile"
+					data-lead-source={projectCta.mobileSource}
 				>
 					{projectCta.label}
 				</a>

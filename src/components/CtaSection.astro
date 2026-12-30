@@ -82,7 +82,9 @@ const secondaryIsDiagnostic = secondaryButton ? isDiagnosticHref(secondaryButton
 						? 'rounded-xl bg-white px-8 py-4 text-primary-foreground shadow-lg hover:bg-neutral-50'
 						: 'btn-primary-solid',
 				]}
-				{...(primarySuppressHeaderDiag ? { 'data-suppress-header-diagnostic-when-visible': true } : {})}
+				{...(primarySuppressHeaderDiag || primaryButton.href === '#formulaire'
+					? { 'data-suppress-header-diagnostic-when-visible': true }
+					: {})}
 				{...(primarySuppressHeaderDiag
 					? {
 							'data-analytics-event': 'lead_click_diagnostic',

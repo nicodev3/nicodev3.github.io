@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ObfuscatedEmail from '../../components/ObfuscatedEmail.astro';
 import { WHATSAPP_HREF } from '../../data/contact';
 
 const linkClass =
@@ -17,8 +18,8 @@ const linkClass =
 				<h1 class="type-section-title text-foreground">Votre demande est bien arrivée</h1>
 				<div class="mt-5 space-y-4 text-lg leading-relaxed text-muted [overflow-wrap:anywhere]">
 					<p>
-						Merci. Je vous réponds personnellement sous 48&nbsp;h ouvrées avec des questions ciblées et une proposition
-						chiffrée adaptée à votre institut.
+						Merci. Je vous réponds personnellement sous 48&nbsp;h ouvrées avec mes questions. Le devis vient après
+						notre échange.
 					</p>
 					<p data-merci-email-row hidden>
 						Ma réponse partira à <strong class="font-semibold text-foreground" data-merci-email></strong>.
@@ -29,7 +30,10 @@ const linkClass =
 							>me le dire sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a
 						>.
 					</p>
-					<p>Si vous ne voyez rien arriver, pensez à regarder dans vos indésirables.</p>
+					<p>
+					Si vous ne voyez rien arriver, pensez à regarder dans vos indésirables, ou écrivez-moi&nbsp;:{' '}
+					<ObfuscatedEmail class={linkClass} />
+				</p>
 				</div>
 				<p class="mt-8 flex flex-wrap gap-x-8 gap-y-1">
 					<a href="/instituts-de-formation/" class:list={[linkClass, 'inline-flex min-h-11 items-center']}

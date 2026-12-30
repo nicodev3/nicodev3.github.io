@@ -1,42 +1,96 @@
 ---
-import { BookOpen, Building2, Check, Code2, GraduationCap } from '@lucide/astro';
+import { ArrowUpRight } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import balintImage from '../assets/images/screenshots/balint-smb-france.webp';
 import pageOgImage from '../assets/images/soignant.webp';
 import CtaSection from '../components/CtaSection.astro';
 import FaqSection from '../components/FaqSection.astro';
-import Hero from '../components/Hero.astro';
 import InstituteQuoteForm from '../components/InstituteQuoteForm.astro';
+import ObfuscatedEmail from '../components/ObfuscatedEmail.astro';
 import Layout from '../layouts/Layout.astro';
 
 const baseUrl = Astro.site ?? Astro.url.origin;
 const pageUrl = new URL('/instituts-de-formation/', baseUrl).href;
 
-const includedItems = [
-	'Site sur mesure, aligné sur votre identité et votre public (candidats, financeurs, partenaires).',
-	'Fiches formation structurées : objectifs, prérequis, durée, modalités, tarifs, délais d’accès, accessibilité handicap, indicateurs de résultats — les informations souvent attendues dans un cadre Qualiopi.',
-	'Inscriptions via formulaire dédié ou lien vers l’outil que vous utilisez déjà.',
-	'Affichage soigné sur mobile, temps de chargement maîtrisé, bases du référencement naturel.',
-	'Hébergement, mises à jour techniques et maintenance mensuelle après la mise en ligne.',
-	'Paiement en ligne : possible en option, sur demande.',
+const offerGroups = [
+	{
+		title: 'Catalogue',
+		items: [
+			'Une fiche par formation : objectifs, prérequis, durée, modalités, tarifs.',
+			'Sessions, dates, lieux, présentiel ou à distance, formateurs, programme à télécharger.',
+			'Délais d’accès, accessibilité handicap, indicateurs de résultats : les informations souvent attendues dans un cadre Qualiopi.',
+		],
+	},
+	{
+		title: 'Inscriptions',
+		items: [
+			'Formulaire dédié ou lien vers l’outil que vous utilisez déjà.',
+			'En option, sur demande : le paiement en ligne.',
+		],
+	},
+	{
+		title: 'Site et suivi',
+		items: [
+			'Un design sur mesure, à votre identité, pour vos candidats, financeurs et partenaires.',
+			'Affichage soigné sur mobile, chargement rapide, bases du référencement naturel.',
+			'Après la mise en ligne : hébergement et maintenance mensuelle.',
+		],
+	},
+];
+
+const plans = [
+	{
+		name: 'Je mets à jour pour vous',
+		price: 'À partir de 1\u00a0900\u00a0€',
+		monthly: 'puis 79\u00a0€ par mois',
+		items: [
+			'Site et catalogue jusqu’à 15 fiches formation.',
+			'Hébergement, mises à jour techniques et sauvegardes.',
+			'1 h de modifications par mois, sur demande.',
+		],
+	},
+	{
+		name: 'Vous mettez à jour vous-même',
+		price: 'À partir de 2\u00a0800\u00a0€',
+		monthly: 'puis 99\u00a0€ par mois',
+		items: [
+			'Site et catalogue jusqu’à 15 fiches formation.',
+			'Une interface pour modifier vos fiches en autonomie.',
+			'Hébergement, mises à jour techniques et sauvegardes.',
+		],
+	},
+];
+
+const steps = [
+	{ title: 'Vous décrivez votre institut', text: 'Quelques champs suffisent, même si le catalogue n’est pas prêt.' },
+	{ title: 'Sous 48 h ouvrées, mes questions', text: 'Nombre de formations, contenus existants, outils à relier.' },
+	{ title: 'Après notre échange, le devis', text: 'Périmètre, prix, calendrier, maintenance et mises à jour.' },
+	{ title: 'Construction et mise en ligne', text: 'Vous validez les textes et la mise en page avant publication.' },
 ];
 
 const faqItems = [
 	{
-		question: 'Travaillez-vous uniquement avec des organismes certifiés Qualiopi ?',
+		question: 'Qui met à jour le catalogue après la mise en ligne\u00a0?',
 		answer:
-			'Non. La page s’adresse aux instituts et organismes privés en psychologie, psychothérapie ou psychomotricité, certifiés Qualiopi ou en cours de démarche. Les fiches formation sont pensées pour présenter clairement le contenu pédagogique et les informations pratiques, quel que soit votre statut exact.',
+			'Au choix. Je fais les changements sur demande (1 h par mois incluse dans la formule à 79 €), ou vous les faites vous-même depuis une interface (formule à 99 € par mois).',
 	},
 	{
-		question: 'Proposez-vous un LMS ou une plateforme e-learning complète ?',
+		question: 'Combien coûte le site d’un institut\u00a0?',
 		answer:
-			'L’offre porte sur un site vitrine et un catalogue de formations lisible, pas sur une plateforme de formation à distance clé en main. Si vous avez déjà un outil d’inscription ou de paiement, nous pouvons y renvoyer depuis le site.',
+			'La création commence à 1\u00a0900\u00a0€ avec des mises à jour faites par moi, puis 79 € par mois, et à 2\u00a0800\u00a0€ avec une interface pour les faire vous-même, puis 99 € par mois. Au-delà de 15 fiches, avec le paiement en ligne ou d’autres outils à relier, le devis précise le prix.',
 	},
 	{
-		question: 'Comment se déroule un projet ?',
+		question: 'Travaillez-vous uniquement avec des organismes certifiés Qualiopi\u00a0?',
 		answer:
-			'Vous décrivez votre institut et vos formations. Nous échangeons sur le contenu, la structure des pages et les outils à relier. Je construis le site, vous validez les textes et la mise en page, puis nous mettons en ligne. Un devis précis le périmètre, le calendrier et la maintenance.',
+			'Non. L’offre s’adresse aux instituts et organismes privés en psychologie, psychothérapie ou psychomotricité, certifiés Qualiopi ou non. Les fiches formation présentent clairement le contenu pédagogique et les informations pratiques, quel que soit votre statut.',
 	},
 	{
-		question: 'Le référencement Google est-il garanti ?',
+		question: 'Proposez-vous un LMS ou une plateforme e-learning complète\u00a0?',
+		answer:
+			'Non. L’offre porte sur un site vitrine et un catalogue de formations lisible, pas sur une plateforme de formation à distance clé en main. Si vous avez déjà un outil d’inscription ou de paiement, le site peut y renvoyer.',
+	},
+	{
+		question: 'Le référencement Google est-il garanti\u00a0?',
 		answer:
 			'Non. Le site est construit avec des bases solides (structure, performance, contenus clairs), mais aucune position sur Google ni aucune citation par un assistant conversationnel ne peuvent être promises.',
 	},
@@ -88,7 +142,7 @@ const linkClass =
 <Layout
 	image={pageOgImage}
 	title="Site internet pour institut de formation en psychologie | Nicodev"
-	description="Site vitrine et catalogue de formations pour instituts privés en psychologie, psychothérapie ou psychomotricité. Conçu par un psychologue et développeur web senior. Devis sur mesure."
+	description="Site vitrine et catalogue de formations pour instituts privés en psychologie, psychothérapie ou psychomotricité. Conçu par un psychologue et développeur web. Devis sur mesure."
 >
 	<Fragment slot="head">
 		<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
@@ -96,128 +150,138 @@ const linkClass =
 		<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 	</Fragment>
 
-	<Hero
-		variant="light"
-		maxWidth="6xl"
-		title="Votre institut mérite un site aussi clair que vos formations"
-		subtitle="Je crée le site vitrine et le catalogue de formations de votre organisme — par quelqu’un qui connaît le champ de la psychologie et le métier du web."
-		breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'Instituts de formation' }]}
-	>
-		<Fragment slot="after">
-			<div class="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-				<a
-					href="#formulaire"
-					class="btn-primary-solid inline-flex items-center justify-center rounded-lg px-8 py-4 font-semibold"
-					data-lead-source="instituts-formation-hero"
-					data-umami-event="lead_click_devis_from_instituts_hero"
-				>
-					Demander un devis
-				</a>
-			</div>
-			<p class="mt-4 text-center text-sm text-muted">Réponse sous 48&nbsp;h ouvrées. Tarif établi sur devis, sans engagement à ce stade.</p>
-		</Fragment>
-	</Hero>
+	<section class="bg-surface pb-12 pt-6 md:pb-20 md:pt-10">
+		<div class="shell-layout">
+			<nav aria-label="Fil d’Ariane" class="mb-4 md:mb-8">
+				<ol class="flex flex-wrap items-center gap-x-2 text-sm text-muted">
+					<li><a href="/" class="inline-flex min-h-11 items-center transition-colors hover:text-foreground">Accueil</a></li>
+					<li aria-hidden="true">/</li>
+					<li aria-current="page" class="text-foreground">Instituts de formation</li>
+				</ol>
+			</nav>
 
-	<section class="section-y border-b border-border bg-white" aria-labelledby="instituts-cible-heading">
-		<div class="shell-layout mx-auto max-w-4xl">
-			<p class="type-eyebrow text-muted">Pour qui</p>
-			<h2 id="instituts-cible-heading" class="type-section-title mt-2 text-foreground">
-				Instituts et organismes de formation privés
-			</h2>
-			<p class="mt-4 text-lg leading-relaxed text-muted">
-				Vous formez des professionnels en <strong class="font-semibold text-foreground">psychologie</strong>, en{' '}
-				<strong class="font-semibold text-foreground">psychothérapie</strong> ou en{' '}
-				<strong class="font-semibold text-foreground">psychomotricité</strong>. Vous êtes souvent labellisés Qualiopi,
-				ou en passe de l’être. Vos visiteurs doivent comprendre rapidement quelles formations vous proposez, pour qui,
-				sur quelles modalités — sans se perdre dans un PDF ou une navigation confuse.
-			</p>
-			<div class="mt-10 grid gap-6 sm:grid-cols-3">
-				<div class="rounded-lg border border-border bg-surface-alt p-5">
-					<GraduationCap class="h-8 w-8 text-primary-foreground" stroke-width={1.5} aria-hidden="true" />
-					<p class="mt-3 font-heading text-lg font-semibold text-foreground">Catalogue lisible</p>
-					<p class="mt-2 text-sm leading-relaxed text-muted">
-						Chaque formation a sa fiche, avec le niveau de détail attendu par les candidats et les financeurs.
+			<div class="grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16">
+				<div class="min-w-0">
+					<h1 class="institute-title text-foreground">Votre institut mérite un site aussi clair que vos formations</h1>
+					<p class="type-section-lead text-muted">
+						Je crée le site et le catalogue de formations des instituts privés en psychologie, psychothérapie et
+						psychomotricité. Je connais le champ et le métier du web.
 					</p>
+					<div class="mt-8" data-suppress-header-diagnostic-when-visible>
+						<a
+							href="#formulaire"
+							class="btn-primary-solid inline-flex w-full items-center justify-center rounded-lg px-8 py-4 font-semibold sm:w-auto"
+							data-lead-source="instituts-formation-hero"
+							data-umami-event="lead_click_devis_from_instituts_hero"
+						>
+							Demander un devis
+						</a>
+					</div>
+					<p class="mt-4 text-sm text-muted">Réponse sous 48&nbsp;h ouvrées, sans engagement.</p>
 				</div>
-				<div class="rounded-lg border border-border bg-surface-alt p-5">
-					<Building2 class="h-8 w-8 text-primary-foreground" stroke-width={1.5} aria-hidden="true" />
-					<p class="mt-3 font-heading text-lg font-semibold text-foreground">Image cohérente</p>
-					<p class="mt-2 text-sm leading-relaxed text-muted">
-						Un site qui reflète votre sérieux pédagogique, pas un modèle générique « santé » recopié partout.
-					</p>
-				</div>
-				<div class="rounded-lg border border-border bg-surface-alt p-5">
-					<BookOpen class="h-8 w-8 text-primary-foreground" stroke-width={1.5} aria-hidden="true" />
-					<p class="mt-3 font-heading text-lg font-semibold text-foreground">Parcours simple</p>
-					<p class="mt-2 text-sm leading-relaxed text-muted">
-						De la découverte d’une formation à la demande d’inscription, en passant par vos outils existants si besoin.
-					</p>
-				</div>
+
+				<figure class="min-w-0">
+					<Image
+						src={balintImage}
+						alt="Accueil du site de la Société Médicale Balint France, avec ses rubriques Groupes Balint et Formations"
+						class="content-image aspect-[128/46] w-full rounded-xl object-cover object-top"
+						widths={[480, 720, 960, 1280]}
+						sizes="(min-width: 1024px) 36rem, 100vw"
+						loading="eager"
+						fetchpriority="high"
+					/>
+					<figcaption class="mt-3 text-sm leading-relaxed text-muted">
+						Société Médicale Balint France&nbsp;: j’ai réalisé une version de son site (2018), qui présente ses
+						groupes et ses formations.{' '}
+						<a
+							href="https://www.balint-smb-france.org/"
+							target="_blank"
+							rel="noopener noreferrer"
+							class={linkClass}
+							>Voir le site actuel<ArrowUpRight class="ml-0.5 inline h-3.5 w-3.5 align-[-0.1em]" stroke-width={1.75} aria-hidden="true" /><span class="sr-only"> (nouvel onglet)</span></a
+						>
+					</figcaption>
+				</figure>
 			</div>
 		</div>
 	</section>
 
-	<section class="section-y border-b border-border bg-surface-alt" aria-labelledby="instituts-inclus-heading">
-		<div class="shell-layout mx-auto max-w-4xl">
-			<p class="type-eyebrow text-muted">Ce qui est inclus</p>
-			<h2 id="instituts-inclus-heading" class="type-section-title mt-2 text-foreground">
-				Un site pensé pour vos formations
-			</h2>
-			<ul class="mt-8 space-y-4">
+	<section class="section-y bg-white" aria-labelledby="instituts-inclus-heading">
+		<div class="shell-layout grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+			<div class="min-w-0">
+				<h2 id="instituts-inclus-heading" class="type-section-title text-foreground">
+					Un catalogue que vos candidats comprennent
+				</h2>
+				<p class="type-section-lead text-muted">
+					Quelles formations, pour qui, sous quelles modalités&nbsp;: vos visiteurs le trouvent sans ouvrir un PDF.
+					Que vous soyez certifiés Qualiopi ou en cours de démarche.
+				</p>
+			</div>
+			<div class="min-w-0 divide-y divide-border">
 				{
-					includedItems.map((item) => (
-						<li class="flex gap-3">
-							<Check class="mt-1 h-5 w-5 shrink-0 text-primary-foreground" stroke-width={2} aria-hidden="true" />
-							<span class="text-base leading-relaxed text-muted">{item}</span>
-						</li>
+					offerGroups.map((group) => (
+						<div class="py-6 first:pt-0 last:pb-0">
+							<h3 class="font-heading text-xl font-semibold text-foreground">{group.title}</h3>
+							<ul class="mt-3 max-w-[65ch] list-disc space-y-2 text-pretty pl-5 text-base leading-relaxed text-foreground marker:text-primary">
+								{group.items.map((item) => (
+									<li>{item}</li>
+								))}
+							</ul>
+						</div>
 					))
 				}
-			</ul>
-			<p class="mt-8 text-sm leading-relaxed text-muted">
-				Je ne promets ni première place sur Google, ni visibilité automatique dans les réponses des assistants
-				conversationnels. En revanche, je m’appuie sur des pratiques techniques et éditoriales éprouvées pour
-				rendre votre offre compréhensible aux personnes — et aux moteurs de recherche — qui la cherchent.
+			</div>
+		</div>
+	</section>
+
+	<section class="section-y bg-surface" aria-labelledby="instituts-tarifs-heading">
+		<div class="shell-layout">
+			<h2 id="instituts-tarifs-heading" class="type-section-title text-foreground">Deux formules, selon qui met à jour</h2>
+			<p class="type-section-lead text-muted">
+				La différence tient à une question&nbsp;: qui modifie le catalogue après la mise en ligne&nbsp;?
+			</p>
+			<div class="mt-10 grid gap-6 md:grid-cols-2">
+				{
+					plans.map((plan) => (
+						<div class="rounded-xl border border-border bg-white p-6 sm:p-10">
+							<h3 class="font-heading text-xl font-semibold text-foreground">{plan.name}</h3>
+							<p class="mt-4 text-balance font-heading text-3xl font-semibold text-foreground">{plan.price}</p>
+							<p class="mt-1 text-lg text-muted">{plan.monthly}</p>
+							<ul class="mt-6 list-disc space-y-2 text-pretty border-t border-border pt-6 pl-5 text-base leading-relaxed text-foreground marker:text-primary">
+								{plan.items.map((item) => (
+									<li>{item}</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</div>
+			<p class="mt-6 max-w-[65ch] text-pretty text-sm leading-relaxed text-muted">
+				Au-delà de 15 fiches, avec le paiement en ligne ou d’autres outils à relier, le devis précise le prix.
+				TVA non applicable, art. 293&nbsp;B du CGI. L’offre à 29&nbsp;€/mois est réservée aux cabinets libéraux.
 			</p>
 		</div>
 	</section>
 
-	<section class="section-y border-b border-border bg-white" aria-labelledby="instituts-pourquoi-heading">
-		<div class="shell-layout mx-auto max-w-4xl">
-			<p class="type-eyebrow text-muted">Pourquoi travailler ensemble</p>
-			<h2 id="instituts-pourquoi-heading" class="type-section-title mt-2 text-foreground">
-				Psychologue clinicien et développeur web senior
+	<section class="section-y bg-white" aria-labelledby="instituts-pourquoi-heading">
+		<div class="shell-layout grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+			<h2 id="instituts-pourquoi-heading" class="type-section-title text-foreground">
+				Psychomotricien, psychologue, psychothérapeute et développeur web
 			</h2>
-			<div class="mt-8 space-y-6 text-lg leading-relaxed text-muted">
+			<div class="max-w-[65ch] space-y-5 text-lg leading-relaxed text-muted">
 				<p>
-					Je suis <strong class="font-semibold text-foreground">psychologue clinicien</strong> en exercice. Je sais
-					de quoi parlent vos programmes : cadres théoriques, supervision, publics visés, exigences déontologiques.
-					Pas besoin de tout réexpliquer depuis zéro.
+					J’exerce depuis 1996, aujourd’hui en cabinet libéral et dans un service de santé pour les étudiants. Je sais
+					de quoi parlent vos programmes&nbsp;: cadres théoriques, supervision, publics, exigences déontologiques. Pas
+					besoin de tout réexpliquer.
 				</p>
 				<p>
-					En parallèle, j’ai une vingtaine d’années d’expérience comme{' '}
-					<strong class="font-semibold text-foreground">développeur web</strong>, dont des responsabilités de{' '}
-					<strong class="font-semibold text-foreground">tech lead</strong> au{' '}
-					<strong class="font-semibold text-foreground">Figaro</strong>, au{' '}
-					<strong class="font-semibold text-foreground">Groupe Arche</strong> via Naxos, et chez{' '}
-					<strong class="font-semibold text-foreground">Carrefour</strong>. Je suis diplômé en développement web de
-					l’<strong class="font-semibold text-foreground">Université de Strasbourg</strong>. J’ai notamment réalisé une
-					version du site de la <strong class="font-semibold text-foreground">Société Médicale Balint</strong>.
+					En parallèle, j’ai une vingtaine d’années d’expérience dans le web, dont des responsabilités de tech lead au
+					Figaro, au Groupe Arche via Naxos, et chez Carrefour.
 				</p>
 				<p>
-					Vous parlez à la personne qui conçoit, rédige et met en ligne le site — pas à une chaîne commerciale. Mon
-					offre principale reste l’accompagnement des <a href="/creation-site-internet-psychologue/" class={linkClass}
-						>psychologues libéraux</a
-					> à tarif mensuel fixe&nbsp;; les instituts font l’objet d’un <strong class="font-semibold text-foreground"
-						>devis personnalisé</strong
-					>, adapté à l’ampleur du catalogue et à vos outils.
-				</p>
-			</div>
-			<div class="mt-10 flex items-start gap-4 rounded-lg border border-border bg-surface-alt p-6">
-				<Code2 class="h-10 w-10 shrink-0 text-primary-foreground" stroke-width={1.5} aria-hidden="true" />
-				<p class="text-base leading-relaxed text-muted">
-					Besoin d’en savoir plus sur mon parcours&nbsp;? Consultez la page <a href="/about/" class={linkClass}
-						>À propos</a
-					> ou le <a href="/portfolio/" class={linkClass}>portfolio</a>, dont le projet Société Médicale Balint France.
+					Vous parlez à la personne qui conçoit, rédige et met en ligne le site. Mon parcours est détaillé sur la
+					page <a href="/about/" class={linkClass}>À propos</a>, mes sites dans le{' '}
+					<a href="/portfolio/" class={linkClass}>portfolio</a>.
 				</p>
 			</div>
 		</div>
@@ -225,44 +289,69 @@ const linkClass =
 
 	<section
 		id="formulaire"
-		class="section-y scroll-mt-28 border-b border-border bg-surface-alt"
+		class="section-y scroll-mt-20 bg-surface"
 		aria-labelledby="instituts-devis-heading"
 		data-suppress-whatsapp-when-visible
+		data-suppress-header-diagnostic-when-visible
 	>
-		<div class="shell-layout">
-			<div class="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-				<div>
-					<p class="type-eyebrow text-muted">Devis</p>
-					<h2 id="instituts-devis-heading" class="type-section-title mt-2 text-foreground">
-						Parlons de votre institut
-					</h2>
-					<p class="mt-4 text-lg leading-relaxed text-muted">
-						Décrivez votre organisme en quelques champs. Je vous réponds sous 48&nbsp;h ouvrées avec des questions
-						précises et une proposition chiffrée — sans engagement.
-					</p>
-					<ul class="mt-8 max-w-[60ch] divide-y divide-border border-y border-border text-base leading-relaxed text-foreground">
-						<li class="py-3">Tarif sur devis, selon le nombre de formations et les intégrations souhaitées.</li>
-						<li class="py-3">Pas de grille imposée depuis l’offre à 29&nbsp;€/mois des cabinets libéraux.</li>
-						<li class="py-3">Échanges directs avec moi, depuis le brief jusqu’à la mise en ligne.</li>
-					</ul>
-				</div>
+		<div class="shell-layout grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8">
+			<div class="min-w-0">
+				<h2 id="instituts-devis-heading" class="type-section-title text-foreground">Parlons de votre institut</h2>
+				<p class="type-section-lead text-muted">
+					Sous 48&nbsp;h ouvrées, je vous réponds avec mes questions. Le devis vient après notre échange.
+				</p>
+			</div>
+
+			<div class="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
 				<InstituteQuoteForm />
+			</div>
+
+			<div class="min-w-0">
+				<ol class="divide-y divide-border border-y border-border">
+					{
+						steps.map((step, index) => (
+							<li class="flex gap-4 py-4">
+								<span class="w-6 shrink-0 font-heading text-2xl font-semibold leading-none text-primary-foreground" aria-hidden="true">
+									{index + 1}
+								</span>
+								<div>
+									<p class="font-semibold text-foreground">{step.title}</p>
+									<p class="mt-1 text-sm leading-relaxed text-muted">{step.text}</p>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+				<p class="mt-6 text-sm leading-relaxed text-muted [overflow-wrap:anywhere]">
+					Vous préférez l’e-mail&nbsp;? <ObfuscatedEmail class={`${linkClass} inline-block py-3`} />
+				</p>
 			</div>
 		</div>
 	</section>
 
-	<FaqSection items={faqItems} title="Questions fréquentes" background="white" />
+	<FaqSection items={faqItems} title="Questions fréquentes" background="white" layout="split" />
 
 	<CtaSection
-		title="Prêt à clarifier votre présence en ligne ?"
-		description="Un site soigné aide vos futurs stagiaires et partenaires à comprendre ce que vous proposez — avant même le premier échange."
+		title="Envoyez-moi la liste de vos formations"
+		description="Même en vrac. C’est le meilleur point de départ pour dimensionner le catalogue."
 		primaryButton={{
 			text: 'Demander un devis',
 			href: '#formulaire',
 			umamiEvent: 'lead_click_devis_from_instituts_footer',
 			leadSource: 'instituts-formation-cta',
 		}}
-		note="Réponse sous 48 h ouvrées. Aucun frais caché à ce stade."
+		note="Réponse sous 48 h ouvrées, sans engagement."
 		background="surface"
 	/>
 </Layout>
+
+<style>
+	.institute-title {
+		font-family: var(--font-heading);
+		font-size: clamp(2.25rem, 1.45rem + 2.6vw, 3.625rem);
+		font-weight: 600;
+		line-height: 1.08;
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+	}
+</style>

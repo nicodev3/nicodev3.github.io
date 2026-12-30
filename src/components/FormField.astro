@@ -6,6 +6,9 @@ export interface Props {
 	name: string;
 	label: string;
 	type?: 'text' | 'email' | 'tel';
+	inputmode?: 'url';
+	/** Aide visible sous le champ. */
+	hint?: string;
 	required?: boolean;
 	placeholder?: string;
 	autocomplete?: string;
@@ -18,8 +21,10 @@ export interface Props {
 	toolParamDescription?: string;
 }
 
-const { id, name, label, type = 'text', required = false, placeholder, autocomplete, options = [], rows = 6, variant = 'input', inlineError = false, toolParamDescription } = Astro.props;
+const { id, name, label, type = 'text', required = false, placeholder, autocomplete, options = [], rows = 6, variant = 'input', inlineError = false, toolParamDescription, inputmode, hint } = Astro.props;
 const errorId = inlineError ? `${id}-error` : undefined;
+const hintId = hint ? `${id}-hint` : undefined;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
 
 const inputClass =
 	"w-full scroll-mt-32 px-4 py-3 border border-input-border rounded-sm aria-invalid:border-red-700 bg-background text-foreground placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:border-transparent";
@@ -32,9 +37,10 @@ const inputClass =
 	{variant === 'input' && (
 		<input
 			type={type}
+			inputmode={inputmode}
 			id={id}
 			name={name}
-			aria-describedby={errorId}
+			aria-describedby={describedBy}
 			required={required}
 			toolparamdescription={toolParamDescription}
 			placeholder={placeholder}
@@ -47,7 +53,7 @@ const inputClass =
 			<select
 				id={id}
 				name={name}
-				aria-describedby={errorId}
+				aria-describedby={describedBy}
 				required={required}
 				toolparamdescription={toolParamDescription}
 				class={`${inputClass} appearance-none pr-11`}
@@ -65,7 +71,7 @@ const inputClass =
 		<textarea
 			id={id}
 			name={name}
-			aria-describedby={errorId}
+			aria-describedby={describedBy}
 			required={required}
 			toolparamdescription={toolParamDescription}
 			placeholder={placeholder}
@@ -73,5 +79,6 @@ const inputClass =
 			class={inputClass}
 		></textarea>
 	)}
+	{hint && <p id={hintId} class="mt-2 text-sm text-muted">{hint}</p>}
 	{errorId && <p id={errorId} class="mt-2 text-sm font-medium text-red-700" hidden></p>}
 </div>
