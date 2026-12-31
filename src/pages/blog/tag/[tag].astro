@@ -7,7 +7,6 @@ import BlogCard from '../../../components/BlogCard.astro';
 import { BLOG_TAG_DESCRIPTIONS } from '../../../data/blog-tags';
 import { slugifyTag } from '../../../utils/blog';
 import defaultBlogCover from '../../../assets/images/blog/development.webp';
-import blogHeroImage from '../../../assets/images/blog-image.webp';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
@@ -90,13 +89,10 @@ const itemListSchema =
 			{ label: 'Blog', href: '/blog/' },
 			{ label: tagLabel }
 		]}
-		coverImage={blogHeroImage}
-		coverImageAlt="Bureau professionnel avec ordinateur, symbole des articles et conseils pour cabinets de soin"
-		coverBlur="light"
 	/>
 
 	<section class="py-16 bg-white" data-scroll-reveal-skip>
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+		<div class="shell-layout">
 			<div class="mb-8">
 				<a href="/blog/" class="text-foreground hover:text-primary font-medium inline-flex items-center gap-2">
 					← Retour au blog

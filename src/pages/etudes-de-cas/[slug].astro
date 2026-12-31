@@ -62,10 +62,6 @@ const breadcrumbSchema = {
   <Hero
     title={study.title}
     subtitle={study.summary}
-    maxWidth="6xl"
-    coverImage={study.image}
-    coverImageAlt=""
-    coverBlur="medium"
     breadcrumb={[
       { label: "Accueil", href: "/" },
       { label: "Études de cas", href: "/etudes-de-cas/" },
@@ -167,7 +163,7 @@ const breadcrumbSchema = {
           <ol class="space-y-4">
             {study.work.map((item, index) => (
               <li class="flex gap-4 leading-relaxed text-muted">
-                <span class="type-label-mono mt-0.5 text-primary">{String(index + 1).padStart(2, "0")}</span>
+                <span class="type-label-mono mt-0.5 shrink-0 whitespace-nowrap text-primary">{String(index + 1).padStart(2, "0")}</span>
                 <span>{item}</span>
               </li>
             ))}

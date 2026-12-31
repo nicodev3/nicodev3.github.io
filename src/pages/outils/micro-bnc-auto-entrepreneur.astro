@@ -42,19 +42,19 @@ const webApplicationSchema = {
   image={microBncShareImage}
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(webApplicationSchema)} />
-  <section class="section-y bg-slate-50">
+  <section class="section-y bg-surface">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <p class="text-sm font-semibold uppercase tracking-[0.14em] text-teal-700">Outil 1</p>
-        <h1 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
+      <div class="rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
+        <p class="text-sm font-semibold uppercase tracking-[0.14em] text-primary">Outil 1</p>
+        <h1 class="mt-2 type-section-title text-foreground">
           Calculateur micro-BNC / auto-entrepreneur
         </h1>
-        <p class="mt-4 max-w-3xl text-slate-700">
+        <p class="mt-4 max-w-3xl text-muted">
           Estimez votre recette nette après URSSAF à partir du tarif d&apos;une séance.
           Comparez les deux cas utiles en micro-entreprise : sans versement libératoire et avec
           versement libératoire.
         </p>
-        <p class="mt-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+        <p class="mt-3 rounded-lg border border-primary-300 bg-primary-50 px-4 py-3 text-sm text-primary-900">
           Paramètres du simulateur : <strong>23,4 %</strong> (cotisations + CFP 0,2 %) et
           {' '}<strong>25,6 %</strong> (cotisations + CFP + versement libératoire 2,2 %). La CFP est
           intégrée car elle est obligatoire en micro-entreprise. Source taux de cotisations sociales :
@@ -62,23 +62,23 @@ const webApplicationSchema = {
         </p>
       </div>
 
-      <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
         <div class="grid gap-4 sm:grid-cols-2">
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-semibold text-slate-800">Tarif d&apos;une séance (EUR)</span>
+            <span class="text-sm font-semibold text-foreground">Tarif d&apos;une séance (EUR)</span>
             <input
               id="session-price"
               type="number"
               min="1"
               step="1"
               value="60"
-              class="rounded-lg border border-slate-300 px-3 py-2 text-slate-900"
+              class="rounded-lg border border-input-border px-3 py-2 text-foreground"
             />
           </label>
 
           <label class="flex flex-col gap-1.5">
-            <span class="text-sm font-semibold text-slate-800">Mode de prélèvement</span>
-            <select id="social-rate" class="rounded-lg border border-slate-300 px-3 py-2 text-slate-900">
+            <span class="text-sm font-semibold text-foreground">Mode de prélèvement</span>
+            <select id="social-rate" class="rounded-lg border border-input-border px-3 py-2 text-foreground">
               <option value={contributionRates.socialPlusCfp.toString()}>
                 Sans versement libératoire (23,4 %)
               </option>
@@ -89,35 +89,35 @@ const webApplicationSchema = {
           </label>
         </div>
 
-        <div class="mt-6 rounded-lg border border-teal-200 bg-teal-50 px-4 py-4">
-          <p class="text-sm text-teal-950 sm:text-base">
+        <div class="mt-6 rounded-lg border border-primary-300 bg-primary-50 px-4 py-4">
+          <p class="text-sm text-primary-900 sm:text-base">
             Recette nette estimée par séance :
             <strong id="net-per-session" class="font-semibold">0 EUR</strong>
           </p>
-          <p class="mt-1 text-xs text-teal-900 sm:text-sm">
+          <p class="mt-1 text-xs text-primary-900 sm:text-sm">
             Hypothèse de calcul mensuel : 4 semaines par mois.
           </p>
-          <p class="mt-1 text-xs text-teal-900 sm:text-sm">
+          <p class="mt-1 text-xs text-primary-900 sm:text-sm">
             Contrôle du plafond micro-BNC : 77 000 EUR de CA annuel (hypothèse annuelle : 44 semaines
             travaillées, soit 8 semaines de congés).
           </p>
         </div>
 
-        <p class="mt-6 flex items-center gap-1.5 text-xs text-slate-500 sm:hidden" aria-hidden="true">
+        <p class="mt-6 flex items-center gap-1.5 text-xs text-muted sm:hidden" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0-4-4m4 4-4 4M16 17H4m0 0 4 4m-4-4 4-4"/></svg>
           Glissez pour voir toutes les colonnes
         </p>
-        <div class="mt-2 overflow-x-auto rounded-lg border border-slate-200 sm:mt-6" style="hyphens:none;-webkit-hyphens:none">
+        <div class="mt-2 overflow-x-auto rounded-lg border border-border sm:mt-6" style="hyphens:none;-webkit-hyphens:none">
           <table class="min-w-full border-collapse whitespace-nowrap text-left text-sm">
             <thead>
-              <tr class="border-b border-slate-200 bg-slate-50">
-                <th class="px-3 py-2 font-semibold text-slate-900">Séances / semaine</th>
-                <th class="px-3 py-2 font-semibold text-slate-900">Séances / mois (x4)</th>
-                <th class="px-3 py-2 font-semibold text-slate-900">CA brut mensuel</th>
-                <th class="px-3 py-2 font-semibold text-slate-900">Prélèvements mensuels</th>
-                <th class="px-3 py-2 font-semibold text-slate-900">Recette nette mensuelle</th>
-                <th class="px-3 py-2 font-semibold text-slate-900">CA annuel (44 sem.)</th>
-                <th class="px-3 py-2 font-semibold text-slate-900">Plafond 77 000 EUR</th>
+              <tr class="border-b border-border bg-surface">
+                <th class="px-3 py-2 font-semibold text-foreground">Séances / semaine</th>
+                <th class="px-3 py-2 font-semibold text-foreground">Séances / mois (x4)</th>
+                <th class="px-3 py-2 font-semibold text-foreground">CA brut mensuel</th>
+                <th class="px-3 py-2 font-semibold text-foreground">Prélèvements mensuels</th>
+                <th class="px-3 py-2 font-semibold text-foreground">Recette nette mensuelle</th>
+                <th class="px-3 py-2 font-semibold text-foreground">CA annuel (44 sem.)</th>
+                <th class="px-3 py-2 font-semibold text-foreground">Plafond 77 000 EUR</th>
               </tr>
             </thead>
             <tbody id="results-table-body"></tbody>
@@ -127,11 +127,11 @@ const webApplicationSchema = {
 
       <DiagnosticLeadCta variant="micro-bnc-result" class="mt-6" />
 
-      <div class="mt-6 rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm text-slate-600">
+      <div class="mt-6 rounded-xl border border-border bg-white px-5 py-4 text-sm text-muted">
         Estimation informative : le calcul ne remplace pas un conseil comptable ou fiscal personnalisé.
       </div>
 
-      <aside class="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-5 py-5 text-sm leading-relaxed text-teal-950">
+      <aside class="mt-6 rounded-xl border border-primary-300 bg-primary-50 px-5 py-5 text-sm leading-relaxed text-primary-900">
         <h2 class="text-lg font-bold">Passer de l’estimation au projet de cabinet</h2>
         <p class="mt-2">
           Pour interpréter le résultat, consultez les fourchettes de{' '}
@@ -199,15 +199,15 @@ const webApplicationSchema = {
           const exceedsCeiling = annualGross > microBncCeiling;
           const ceilingBadge = exceedsCeiling
             ? '<span class="inline-flex rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-800">Depasse</span>'
-            : '<span class="inline-flex rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">OK</span>';
+            : '<span class="inline-flex rounded-full bg-primary-100 px-2 py-0.5 text-xs font-semibold text-primary-foreground">OK</span>';
 
-          return `<tr class="border-b border-slate-100 last:border-b-0">
-            <td class="px-3 py-2 font-medium text-slate-900">${sessionsPerWeek}</td>
-            <td class="px-3 py-2 text-slate-700">${sessionsPerMonth}</td>
-            <td class="px-3 py-2 text-slate-700">${eur.format(gross)}</td>
-            <td class="px-3 py-2 text-slate-700">${eur.format(deductions)}</td>
-            <td class="px-3 py-2 font-semibold text-slate-900">${eur.format(net)}</td>
-            <td class="px-3 py-2 text-slate-700">${eur.format(annualGross)}</td>
+          return `<tr class="border-b border-border last:border-b-0">
+            <td class="px-3 py-2 font-medium text-foreground">${sessionsPerWeek}</td>
+            <td class="px-3 py-2 text-muted">${sessionsPerMonth}</td>
+            <td class="px-3 py-2 text-muted">${eur.format(gross)}</td>
+            <td class="px-3 py-2 text-muted">${eur.format(deductions)}</td>
+            <td class="px-3 py-2 font-semibold text-foreground">${eur.format(net)}</td>
+            <td class="px-3 py-2 text-muted">${eur.format(annualGross)}</td>
             <td class="px-3 py-2">${ceilingBadge}</td>
           </tr>`;
         })

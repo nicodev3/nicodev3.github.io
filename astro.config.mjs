@@ -58,21 +58,19 @@ export default defineConfig({
   },
 
   /*
-   * Titres : Source Serif 4, téléchargée au build et servie depuis le site (pas de CDN à l'exécution).
-   * Fichiers statiques de ~21 Ko, sous-ensemble latin (accents français compris), chargés seulement
-   * quand une page les utilise : 600 pour les titres, 400 (droit et italique) pour les citations et
-   * accroches, 700 pour les intertitres sans classe des articles. La police variable pèse ~120 Ko.
-   * Le texte courant reste en police système.
+   * Figtree, téléchargée au build et servie depuis le site (pas de CDN à l'exécution) : une seule
+   * famille pour les titres et le texte. Fichiers statiques, sous-ensemble latin (accents français
+   * compris) ; le navigateur ne charge que les graisses et l'italique utilisés par la page.
    */
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Source Serif 4',
-      cssVariable: '--font-source-serif-4',
-      weights: [400, 600, 700],
+      name: 'Figtree',
+      cssVariable: '--font-figtree',
+      weights: [400, 500, 600, 700],
       styles: ['normal', 'italic'],
       subsets: ['latin'],
-      fallbacks: ['Georgia', 'serif'],
+      fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
     },
   ],
 

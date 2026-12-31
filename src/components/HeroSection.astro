@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, BadgeCheck } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import portraitImage from '../assets/images/nicodev.webp';
 import { HOME_HERO_SHOWCASE_TITLE, portfolioProjects } from '../data/portfolio-projects';
@@ -10,7 +10,7 @@ const showcase =
 
 ---
 
-<section id="site-hero" class="hero-home section-y border-b border-border bg-white overflow-hidden">
+<section id="site-hero" class="hero-home section-y">
 	<div class="shell-layout">
 		<div class="hero-home__grid">
 			<div class="hero-home__copy">
@@ -25,14 +25,13 @@ const showcase =
 				</div>
 
 				<div class="hero-home__meta">
-					<p class="hero-home__price flex items-start gap-2 text-foreground">
-						<BadgeCheck class="mt-0.5 h-5 w-5 shrink-0 text-primary-foreground" stroke-width={1.75} aria-hidden="true" />
+					<p class="hero-home__price text-foreground">
 						<span>
-							<strong class="font-semibold">0&nbsp;€ de construction</strong>, puis <strong class="font-semibold">29&nbsp;€</strong> par mois<span class="hero-home__price-link">{' '}<span aria-hidden="true">·</span>{' '}<a
+							<strong class="font-semibold">0&nbsp;€ de construction</strong>, puis <strong class="font-semibold">29&nbsp;€</strong> par mois<span class="hero-home__price-link">{' '}<a
 								href="/tarifs/"
-								class="relative whitespace-nowrap font-semibold after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
+								class="relative inline-block whitespace-nowrap font-semibold after:absolute after:-inset-x-1 after:-inset-y-2 after:content-[''] text-foreground underline decoration-primary/40 underline-offset-4 hover:text-primary"
 								data-umami-event="lead_click_tarifs_from_home_hero"
-							>voir les tarifs</a></span>
+							>Voir les tarifs</a></span>
 						</span>
 					</p>
 				</div>
@@ -41,7 +40,7 @@ const showcase =
 					<div class="hero-home__cta">
 						<a
 							href="/diagnostic-gratuit/"
-							class="btn-primary-solid inline-flex items-center justify-center rounded-xl px-8 py-4 font-bold"
+							class="btn-primary-solid inline-flex items-center justify-center rounded-xl px-7 py-4 font-semibold"
 							data-analytics-event="lead_click_diagnostic"
 							data-analytics-cta="diagnostic"
 							data-analytics-location="home_hero"
@@ -51,7 +50,7 @@ const showcase =
 						>
 							Parler de mon projet
 						</a>
-						<p id="hero-diagnostic-detail" class="hero-home__cta-detail text-sm text-muted">
+						<p id="hero-diagnostic-detail" class="hero-home__cta-detail text-base text-muted">
 							4&nbsp;questions, et je vous réponds personnellement sous 48&nbsp;h ouvrées. Gratuit, sans&nbsp;engagement.
 						</p>
 					</div>
@@ -76,16 +75,20 @@ const showcase =
 						class="hero-home__showcase"
 						aria-label={`Voir le site réalisé pour ${showcase.title} (nouvel onglet)`}
 					>
-						<Image
+						<span class="hero-home__showcase-frame"><Image
 							src={showcase.image}
 							alt=""
-							widths={[360, 540, 720]}
-							sizes="(min-width: 1024px) 24rem, 20rem"
+							widths={[480, 720, 1020]}
+							sizes="(min-width: 1304px) 620px, (min-width: 1024px) 48vw, 100vw"
 							class="h-full w-full object-cover object-top"
 							loading="eager"
+							fetchpriority="high"
 							decoding="async"
-						/>
-						<span class="hero-home__showcase-label">Site réalisé pour {showcase.title}</span>
+						/></span>
+						<span class="hero-home__showcase-label">
+							Site réalisé pour {showcase.title}
+							<ArrowUpRight class="h-4 w-4 shrink-0" stroke-width={1.75} aria-hidden="true" />
+						</span>
 					</a>
 				)}
 				<div class="hero-home__portrait">
@@ -96,14 +99,13 @@ const showcase =
 						width={320}
 						height={320}
 						loading="eager"
-						fetchpriority="high"
 						decoding="async"
 					/>
 				</div>
 				<figcaption class="hero-home__identity">
 					<p class="font-heading text-lg font-semibold text-foreground">Nicolas Devaux</p>
 					{/* Le titre de psychologue se vérifie en un clic : lien vers le site du cabinet. « En libéral » plutôt que la ville : c’est la situation des clients. */}
-					<p class="mt-0.5 text-sm leading-snug text-muted">
+					<p class="mt-0.5 text-base leading-snug text-muted">
 						<a
 							href="https://nicolas-devaux-psychologue.fr/psychologue-sceaux/"
 							target="_blank"
@@ -115,12 +117,12 @@ const showcase =
 						</a>
 						{' '}et créateur de sites internet
 					</p>
-					<p class="mt-0.5 text-sm leading-snug text-muted">
+					<p class="mt-0.5 text-base leading-snug text-muted">
 						20&nbsp;ans dans le web · sites de psychologues depuis 2015
 					</p>
 					<a
 						href="/about/"
-						class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors duration-150 hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+						class="mt-1 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors duration-150 hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 						data-umami-event="lead_click_about_from_home_hero"
 					>
 						Mon parcours
@@ -133,70 +135,137 @@ const showcase =
 </section>
 
 <style>
-	.hero-home {
-		position: relative;
-		overflow: hidden;
-	}
-
-	/* Mobile : texte puis identité (portrait + nom), alignés à gauche. */
+	/* Mobile : promesse, action, puis le site réalisé et la personne. Ordinateur : deux colonnes. */
 	.hero-home__grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: start;
-		gap: 1.75rem;
-	}
-
-	@media (min-width: 768px) {
-		.hero-home__grid {
-			grid-template-columns: minmax(0, 1fr) auto;
-			align-items: center;
-			gap: 3rem;
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.hero-home__grid {
-			gap: 5rem;
-		}
+		gap: 2.5rem;
 	}
 
 	.hero-home__copy {
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
+		gap: 1.5rem;
 		min-width: 0;
-		overflow-wrap: break-word;
-	}
-
-	@media (min-width: 768px) {
-		.hero-home__copy {
-			gap: 1.75rem;
-		}
-	}
-
-	.hero-home__head {
-		display: flex;
-		flex-direction: column;
-		gap: 1.25rem;
 	}
 
 	.hero-home__title {
-		font-family: var(--font-heading), ui-serif, Georgia, serif;
-		font-size: clamp(2.25rem, 1.45rem + 2.6vw, 3.625rem);
-		font-weight: 600;
-		line-height: 1.06;
-		letter-spacing: -0.028em;
-		max-width: 22ch;
+		font-size: clamp(2.25rem, 1.35rem + 2.9vw, 3.4375rem);
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.025em;
+	}
+
+	.hero-home__lead {
+		max-width: 34rem;
+		margin-top: 1.5rem;
+		font-size: 1.125rem;
+		line-height: 1.6;
 	}
 
 	.hero-home__price {
-		font-size: clamp(1rem, 0.3vw + 0.95rem, 1.125rem);
+		font-size: 1.125rem;
 		line-height: 1.45;
 	}
 
-	/* Mobile : l'accès aux tarifs reste au-dessus de la ligne de flottaison, dans la ligne de prix. */
+	/* Mobile : l’accès aux tarifs reste dans la ligne de prix ; ensuite il rejoint le bouton. */
 	.hero-home__tarifs-link {
 		display: none;
+	}
+
+	.hero-home__price-link {
+		display: table;
+		margin-top: 0.375rem;
+	}
+
+	.hero-home__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+	}
+
+	.hero-home__cta {
+		display: contents;
+	}
+
+	.hero-home__cta-detail {
+		order: 3;
+		flex-basis: 100%;
+		line-height: 1.5;
+	}
+
+	.hero-home__visual {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: 1.25rem;
+		min-width: 0;
+	}
+
+	.hero-home__showcase {
+		position: relative;
+		display: block;
+		grid-column: 1 / -1;
+		border-radius: var(--radius-md);
+	}
+
+	.hero-home__showcase-frame {
+		display: block;
+		aspect-ratio: 1020 / 649;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
+		box-shadow: var(--shadow-md);
+	}
+
+	.hero-home__showcase:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 3px;
+	}
+
+	/* Mobile : légende sous la capture, pour ne pas couvrir le portrait de la cliente. */
+	.hero-home__showcase-label {
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		margin-top: 0.75rem;
+		color: var(--color-foreground);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		transition: background-color 160ms ease-out;
+	}
+
+	@media (min-width: 640px) {
+		.hero-home__showcase-label {
+			position: absolute;
+			left: 0.75rem;
+			bottom: 0.75rem;
+			margin-top: 0;
+			padding: 0.375rem 0.75rem;
+			border-radius: var(--radius-sm);
+			background: var(--color-foreground);
+			color: var(--color-neutral-0);
+		}
+
+		.hero-home__showcase:hover .hero-home__showcase-label {
+			background: var(--color-primary);
+		}
+	}
+
+	.hero-home__portrait {
+		width: 5.25rem;
+		aspect-ratio: 1;
+		overflow: hidden;
+		border-radius: 9999px;
+	}
+
+	.hero-home__portrait :global(img) {
+		border-radius: inherit;
+	}
+
+	.hero-home__identity {
+		min-width: 0;
 	}
 
 	@media (min-width: 640px) {
@@ -207,168 +276,30 @@ const showcase =
 		.hero-home__tarifs-link {
 			display: inline-flex;
 		}
-	}
 
-	.hero-home__lead {
-		max-width: 36rem;
-		font-size: clamp(1rem, 0.25vw + 0.96rem, 1.125rem);
-		line-height: 1.6;
-	}
-
-	.hero-home__actions {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.75rem;
-	}
-
-	@media (min-width: 640px) {
-		.hero-home__actions {
-			flex-direction: row;
-			flex-wrap: wrap;
-			align-items: flex-start;
-			column-gap: 1.25rem;
+		.hero-home__portrait {
+			width: 6.5rem;
 		}
 	}
 
-	.hero-home__cta {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		max-width: 100%;
-	}
-
-	/* Ce que le diagnostic apporte, sous le bouton : sur la largeur du bouton, pas plus. */
-	.hero-home__cta-detail {
-		max-width: 22rem;
-		line-height: 1.45;
-	}
-
-	.hero-home__actions a {
-		min-width: 0;
-		max-width: 100%;
-	}
-
-	.hero-home__meta {
-		max-width: 36rem;
-	}
-
-	/*
-	 * Mobile : le titre d’abord, l’identité compacte sous les boutons.
-	 * Desktop : la capture droite d'un site client, et le portrait posé sur son angle.
-	 */
-	.hero-home__visual {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		min-width: 0;
-	}
-
-	.hero-home__showcase {
-		display: none;
-	}
-
-	@media (min-width: 768px) {
-		.hero-home__visual {
-			order: 0;
-			display: grid;
-			grid-template-columns: auto minmax(0, 1fr);
-			align-items: end;
-			column-gap: 1rem;
-			width: 20rem;
+	@media (min-width: 1024px) {
+		.hero-home__grid {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+			align-items: center;
+			gap: 4rem;
 		}
+	}
 
+	/* Le site réalisé se pose à l’ouverture : il est visible dès la première image. */
+	@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
 		.hero-home__showcase {
-			position: relative;
-			display: block;
-			grid-column: 1 / -1;
-			aspect-ratio: 16 / 11;
-			overflow: hidden;
-			border: 1px solid var(--color-border);
-			border-radius: var(--radius-md);
-			background: var(--color-surface);
-			box-shadow: var(--shadow-md);
-			transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
-		}
-
-		.hero-home__showcase:hover,
-		.hero-home__showcase:focus-visible {
-			transform: translateY(-2px);
-			box-shadow: var(--shadow-lg);
-		}
-
-		.hero-home__showcase:focus-visible {
-			outline: 2px solid var(--color-primary-foreground);
-			outline-offset: 3px;
-		}
-
-		.hero-home__showcase-label {
-			position: absolute;
-			right: 0.5rem;
-			bottom: 0.5rem;
-			padding: 0.25rem 0.5rem;
-			border-radius: var(--radius-sm);
-			background: color-mix(in srgb, var(--color-neutral-0) 92%, transparent);
-			color: var(--color-foreground);
-			font-size: var(--text-xs);
-			font-weight: 600;
-		}
-
-		.hero-home__portrait {
-			margin-top: -3rem;
-			margin-left: 1rem;
-			border: 4px solid var(--color-neutral-0);
+			animation: hero-showcase-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 		}
 	}
 
-	@media (min-width: 1024px) {
-		.hero-home__visual {
-			width: 24rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.hero-home__showcase,
-		.hero-home__showcase:hover,
-		.hero-home__showcase:focus-visible {
-			transform: none;
-			transition: none;
-		}
-	}
-
-	.hero-home__portrait {
-		width: 4.5rem;
-		aspect-ratio: 1 / 1;
-		flex-shrink: 0;
-		overflow: hidden;
-		border-radius: 9999px;
-		background: var(--color-surface);
-		/* Ombre teintée de l’encre brune, pas de noir pur. */
-		box-shadow:
-			0 1px 2px color-mix(in srgb, var(--color-foreground) 6%, transparent),
-			0 8px 20px color-mix(in srgb, var(--color-foreground) 10%, transparent);
-	}
-
-	@media (min-width: 768px) {
-		.hero-home__portrait {
-			position: relative;
-			width: 7.5rem;
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.hero-home__portrait {
-			width: 8.5rem;
-		}
-	}
-
-	.hero-home__identity {
-		min-width: 0;
-	}
-
-	@media (min-width: 768px) {
-		.hero-home__identity {
-			padding-bottom: 0.25rem;
+	@keyframes hero-showcase-in {
+		from {
+			transform: translateY(-1.25rem);
 		}
 	}
 </style>

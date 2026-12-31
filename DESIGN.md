@@ -2,61 +2,91 @@
 name: Nicodev
 description: Websites for psychologists in private practice, designed by a psychologist and web developer.
 colors:
-  terre-cuite: "#94442e"
-  terre-cuite-deep: "#79301b"
-  terre-cuite-ink: "#3b0900"
-  terre-cuite-fill: "#b35c44"
-  terre-cuite-soft: "#c46a52"
-  terre-cuite-blush: "#ffdbd1"
-  terre-cuite-mist: "#fff8f6"
+  action-green: "#1f6f64"
+  action-green-strong: "#185a51"
+  action-green-deep: "#12332f"
+  green-light: "#8fcdbf"
+  green-pale: "#cfe8e2"
+  green-mist: "#f3f8f6"
   page-white: "#ffffff"
-  plaster: "#f4f4f2"
-  plaster-deep: "#eaeae7"
-  ink: "#1f1b18"
-  taupe: "#5b534d"
-  hairline: "#d9d7d3"
-  input-edge: "#9b8078"
+  surface: "#eef3f1"
+  surface-strong: "#e4ebe8"
+  ink: "#1d2b2a"
+  muted: "#465654"
+  hairline: "#d5dddb"
+  input-edge: "#71857f"
   whatsapp-green: "#087568"
+  whatsapp-green-hover: "#065f55"
 typography:
   display:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "clamp(2.25rem, 1.45rem + 2.6vw, 3.625rem)"
-    fontWeight: 600
-    lineHeight: 1.06
-    letterSpacing: "-0.028em"
-  headline:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "clamp(1.875rem, 1.35rem + 1.9vw, 2.875rem)"
-    fontWeight: 600
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 1.35rem + 2.9vw, 3.4375rem)"
+    fontWeight: 700
     lineHeight: 1.1
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.025em"
+  page-title:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.025em"
+  article-title:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 1.5rem + 1.8vw, 2.75rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.025em"
+  headline:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.875rem, 1.35rem + 1.9vw, 2.875rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.025em"
   title:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.01em"
+  title-small:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.375
   quote:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1.375rem, 1.6vw + 1rem, 2.375rem)"
     fontWeight: 400
     lineHeight: 1.3
     letterSpacing: "-0.01em"
+  page-lead:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem)"
+    fontWeight: 400
+    lineHeight: 1.55
   lead:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(1rem, 0.94rem + 0.3vw, 1.1875rem)"
     fontWeight: 400
     lineHeight: 1.6
   body:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.625
+  button:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: 1.5
+  small:
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.43
   label:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontFamily: "Figtree, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
-    lineHeight: 1.4
     letterSpacing: "0.06em"
 rounded:
   sm: "8px"
@@ -66,24 +96,33 @@ spacing:
   gutter-mobile: "16px"
   gutter-tablet: "24px"
   gutter-desktop: "32px"
-  container: "75rem"
+  container: "81.5rem"
   section-mobile: "48px"
   section-tablet: "64px"
   section-desktop: "96px"
   section-home: "clamp(4.5rem, 2.75rem + 5.5vw, 8rem)"
   section-head-home: "clamp(2.5rem, 1.75rem + 2.5vw, 4rem)"
+  page-hero: "clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem)"
 components:
   button-primary:
-    backgroundColor: "{colors.terre-cuite-fill}"
+    backgroundColor: "{colors.action-green}"
     textColor: "{colors.page-white}"
+    typography: "{typography.button}"
     rounded: "{rounded.md}"
-    padding: "16px 32px"
+    padding: "12px 24px"
   button-primary-hover:
-    backgroundColor: "{colors.terre-cuite-ink}"
+    backgroundColor: "{colors.action-green-deep}"
     textColor: "{colors.page-white}"
+  button-primary-hero:
+    backgroundColor: "{colors.action-green}"
+    textColor: "{colors.page-white}"
+    typography: "{typography.button}"
+    rounded: "{rounded.md}"
+    padding: "16px 28px"
   button-header:
-    backgroundColor: "{colors.terre-cuite-fill}"
+    backgroundColor: "{colors.action-green}"
     textColor: "{colors.page-white}"
+    typography: "{typography.button}"
     rounded: "{rounded.md}"
     padding: "8px 16px"
   button-header-quiet:
@@ -91,21 +130,37 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
     padding: "8px 16px"
+  button-header-quiet-hover:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
   button-outline:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
+    typography: "{typography.button}"
     rounded: "{rounded.md}"
-    padding: "16px 32px"
+    padding: "12px 24px"
   button-on-band:
     backgroundColor: "{colors.page-white}"
-    textColor: "{colors.terre-cuite-deep}"
+    textColor: "{colors.action-green-strong}"
     rounded: "{rounded.md}"
     padding: "16px 32px"
+  button-on-band-hover:
+    backgroundColor: "{colors.surface}"
+  filter-pill:
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    padding: "8px 14px"
   card:
     backgroundColor: "{colors.page-white}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
     padding: "24px"
+  offer-card:
+    backgroundColor: "{colors.page-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "40px"
   input:
     backgroundColor: "{colors.page-white}"
     textColor: "{colors.ink}"
@@ -116,171 +171,211 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
     padding: "24px"
-  cta-band:
-    backgroundColor: "{colors.terre-cuite-deep}"
+  capture-marker:
+    backgroundColor: "{colors.action-green-strong}"
     textColor: "{colors.page-white}"
+    rounded: "{rounded.full}"
+    size: "28px"
+  testimonials-band:
+    backgroundColor: "{colors.action-green-deep}"
+    textColor: "{colors.surface}"
+  cta-band:
+    backgroundColor: "{colors.action-green-strong}"
+    textColor: "{colors.page-white}"
+  footer:
+    backgroundColor: "{colors.surface-strong}"
+    textColor: "{colors.muted}"
 ---
 
 # Design System: Nicodev
 
 ## Overview
 
-**Creative North Star: "La lettre de confrère" (The Colleague's Letter)**
+**Creative North Star: "La version classique" (The Classic Version)**
 
-Nicodev reads like a letter from one practitioner to another: written in a steady hand, on plain good paper, signed by someone who knows the job from the inside. The serif headings carry the voice of that letter, measured, a little literary, never loud. The body text stays in the reader's own system font, so the page feels close and unadorned, the way a colleague writes without a letterhead to impress.
+Nicodev is a conventional professional website, done carefully. White pages, one green for action, one typeface, large left-aligned headlines, and colour screenshots of real client sites. It uses the familiar order of a good Squarespace or Webflow site: promise and button on the left, the work on the right, then examples, checks, reviews, steps, price, questions and a last call to action. Nothing in the layout has to be learned.
 
-Everything a psychologist might check is in plain view: the title, the RPPS number, the price, the fact that they validate every text. Design never dresses those facts up. Warmth comes from material, not from decoration: white pages, a near-neutral plaster, a deep brown ink, and one earthy terracotta used with restraint. Sections are separated by a change of background rather than by rules or boxes, so the page reads as one continuous letter with clear paragraphs.
+The work supplies the colour. Client sites bring terracotta, violet, navy and cream into the page through their captures, so the interface around them stays white, pale green-grey and ink. Photographs keep their natural colours, with no tint. The only text laid over one is the short caption tag on the home showcase, from 640px; on phones that caption sits below.
 
-The system rejects the marketing-agency register (gradients, hype badges, countdowns, stock smiles), the wellness-coach register (pastel softness, "bienveillance" filler, decorative leaves as a stand-in for substance) and the generic SaaS template (identical icon-card grids, eyebrow labels, metric heroes).
+This is one style for the whole site: home, offer pages, portfolio, case studies, blog, tools, forms and legal pages. It has no theme and no metaphor to maintain. When a new page needs something, the usual web convention in these tokens is the right answer.
 
 **Key Characteristics:**
-- Serif headings (Source Serif 4) over a system sans body: a written voice on a familiar surface.
-- One terracotta accent family on white, plaster and deep ink; color marks action and identity, never decoration.
-- Depth through alternating backgrounds, not through shadows.
-- One content column (75rem) shared by the header, every section and the footer.
-- Real artefacts as proof: screenshots of client sites, the actual diagnostic form, verbatim Google reviews.
-- The Ψ sign as the only ornament, used once: large on the final call-to-action band. Never as a bullet or a prefix next to the word it already means.
+- White page, pale green-grey sections, and two green bands on the home page: reviews and final call to action.
+- Figtree for everything, with bold tight headlines (700, -0.025em) over regular text.
+- One action green (#1f6f64) for buttons and active states.
+- Page and home headlines start at the left edge of the column.
+- Captures of client sites as the main imagery, with name, place and year.
+- 14px corners on buttons, cards and images; 8px on fields.
+- The Ψ sign as the only ornament, above the final call to action.
 
 ## Colors
 
-A low-key palette: white page and near-neutral plaster surfaces, a warm near-black ink, and a single terracotta family that carries every action and every brand mark.
+A white ground with neutrals that lean slightly green, and a single green scale that runs from a pale mist to a near-black.
 
 ### Primary
-- **Terre cuite d'atelier** (#94442e): the brand terracotta. The "dev." of the wordmark, underline tints, check icons in feature lists, focus rings and the base of the accent family.
-- **Terre cuite profonde** (#79301b): terracotta for text. Links, process step numbers, icon strokes, and the background of the final call-to-action band.
-- **Terre cuite encre** (#3b0900): the pressed and hover state of the primary button, link hover, and selection text.
-- **Terre cuite de remplissage** (#b35c44): the fill of primary buttons only; white text sits on it.
-- **Terre cuite douce** (#c46a52): terracotta on dark backgrounds: the Google review stars on the ink testimonials band.
-- **Rose de terre cuite** (#ffdbd1): text selection background, and small links on the dark testimonials band where it holds AA contrast.
-- **Brume de terre cuite** (#fff8f6): the lightest tint, reserved for faint highlights.
+- **Action Green** (#1f6f64): fill of primary buttons, border of outline buttons, active navigation, focus rings, the "dev." of the wordmark. White on it reaches 5.97:1.
+- **Strong Green** (#185a51): text links in prose, check icons, step numbers, the outlines and markers on annotated captures, and the ground of the final call-to-action band (white on it: 8:1).
+- **Deep Green** (#12332f): hover fill of the primary button, link hover, and the ground of the testimonials band.
+- **Light Green** (#8fcdbf): review stars on the dark band, the dot in the header signature, timeline dots. Never text on white (1.8:1).
+- **Pale Green** (#cfe8e2): text selection, links on the dark testimonials band, the Ψ mark on the green band.
+- **Green Mist** (#f3f8f6): ground of the in-article call-to-action panels.
 
 ### Neutral
-- **Page blanche** (#ffffff): the default page background and the surface of cards, inputs and FAQ items.
-- **Plâtre** (#f4f4f2): alternating section background (portfolio, checks, offers) and quiet panels.
-- **Plâtre profond** (#eaeae7): the footer and hover fill of outline buttons.
-- **Encre** (#1f1b18): all primary text, and the background of the testimonials band.
-- **Taupe** (#5b534d): secondary text, leads, captions, metadata.
-- **Filet gris** (#d9d7d3): hairlines, card and accordion borders, list dividers. A barely warm gray, never pink.
-- **Bord de champ** (#9b8078): form input borders, darker than hairlines so fields stay findable.
+- **Page White** (#ffffff): the default page, cards, fields and FAQ items.
+- **Surface** (#eef3f1): alternating sections, quiet panels, the header of an open FAQ item.
+- **Strong Surface** (#e4ebe8): the footer, table headers, and hover on Surface.
+- **Ink** (#1d2b2a): headings, primary text, and the caption tag on the home showcase.
+- **Muted** (#465654): leads, descriptions, captions and metadata. It holds at least 6.3:1 on all three light grounds.
+- **Hairline** (#d5dddb): 1px borders of cards, captures, dividers and rows.
+- **Input Edge** (#71857f): form field borders, dark enough to find the field (3.9:1 on white).
 
 ### Tertiary
-- **Vert WhatsApp** (#087568): the floating WhatsApp button only.
+- **WhatsApp Green** (#087568, hover #065f55): the floating WhatsApp button only.
 
 ### Named Rules
 
-**The One Clay Rule.** Terracotta is the only hue that acts. If an element is clickable and primary, it is terracotta; if it is not, it is ink, taupe or plaster. No second accent color enters the page (the WhatsApp green is a third-party signal, not a brand color).
+**The One Green Rule.** Everything that acts is green, and only one green family exists. Client captures are the only place other hues appear at size.
 
-**The Fill Is Not the Ink Rule.** Button fills use Terre cuite de remplissage (#b35c44); terracotta text uses Terre cuite profonde (#79301b). Never set small terracotta text in the fill color: it fails contrast on white.
+**The Client Colours Rule.** Colour variety comes from the work shown. Do not tint, desaturate or overlay a client capture to match the interface.
+
+**The Semantic Exception Rule.** Amber means caution or "moving away" inside the tools, and red (Tailwind red-700) marks form errors. Neither is available as decoration.
+
+### Recorded Exceptions
+- `src/pages/outils/film-matrice-act.astro` keeps the film's own night-blue, amber and turquoise palette inside the film frame. The page around it follows this system.
+- Ambers in the visibility diagnostic, the legal-notices generator and the ACT matrix (#8a5a2b on #f6ecdf for "s'éloigner") are semantic.
+- Third-party marks keep their brand colours: Google logo and stars, the Malt badge, the WhatsApp icon on the contact page.
+- The CGV PDF, the logos in `public/brand` and the blog cover images still carry the previous branding. They are not references for new work.
 
 ## Typography
 
-**Display Font:** Source Serif 4 (with Georgia, serif), self-hosted at build time in weights 400, 600 and 700, normal and italic.
-**Body Font:** the system sans stack (ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif); no font file in the critical path.
+**Display Font:** Figtree (with ui-sans-serif, system-ui, sans-serif)
+**Body Font:** Figtree (same stack)
 
-The serif is the letter's handwriting: headings, prices, quotes, the audience line of each offer (in italic). The system sans is the reading surface: everything the visitor scans or reads at length.
+Figtree is downloaded at build time and served from the site, latin subset, weights 400, 500, 600 and 700 with italics. Only the 700 is preloaded. Hierarchy comes from size and weight, never from a second family.
 
 ### Hierarchy
-- **Display** (600, fluid 36 to 58px, line-height 1.06, tracking -0.028em, max 22ch): the home hero title only.
-- **Headline** (600, fluid 30 to 46px, line-height 1.1, tracking -0.02em, balanced): section titles (`.type-section-title`).
-- **Title** (600, 20 to 24px, line-height 1.25): card names, offer names, process steps, FAQ-adjacent subheads.
-- **Quote** (400, fluid 22 to 38px, line-height 1.3, max 34ch): the featured testimonial.
-- **Lead** (400, fluid 16 to 19px, line-height 1.6, max 60ch, taupe): the paragraph under a section title (`.type-section-lead`).
-- **Body** (400, 16px, line-height 1.625, 60 to 68ch): running text, card descriptions, FAQ answers.
-- **Label** (600, 12px, tracking 0.06 to 0.08em, uppercase): footer column headings and small metadata only (`.type-label-mono`, `.type-eyebrow`); never above a heading.
-- **Numerals** (serif 600, lining tabular figures, terracotta or ink): the display figures that sit outside the text scale on purpose. Process step numbers (44px, 64px from 768px, 72px from 1024px, line-height 0.9, Terre cuite profonde), the case-study metric on work cards (30px, ink), the Ψ mark on the call-to-action band (40px) and the numbered markers of an annotated capture (15px in a 28px Terre cuite d'atelier disc, white). They count or mark; they never carry a sentence.
+- **Display** (700, fluid 36 to 55px, 1.1, -0.025em): the home headline.
+- **Page Title** (700, fluid 34 to 52px, 1.1, max 24ch): the `h1` of inner pages, through `.type-page-title`. Tool pages set their `h1` in a card and use `.type-section-title`.
+- **Article Title** (700, fluid 32 to 44px, 1.1): the `h1` of blog articles, aligned on the 60ch reading column.
+- **Headline** (700, fluid 30 to 46px, 1.1, balanced): section titles, through `.type-section-title`.
+- **Title** (600, 24px, about 1.25): project names, steps, offer name. **Title Small** (600, 20px) serves lists and smaller cards.
+- **Quote** (400, fluid 22 to 38px, 1.3): the featured review, max 34ch, or 52ch on the home page.
+- **Page Lead** (400, fluid 18 to 20px, 1.55, max 60ch, Muted): the paragraph under a page title.
+- **Lead** (400, fluid 16 to 19px, 1.6, max 60ch, Muted): the paragraph under a section title, through `.type-section-lead`.
+- **Body** (400, 16px, 1.625, 56 to 68ch): descriptions and answers. Articles read at 18px in a 60ch column.
+- **Small** (400, 14px): captions, notes, metadata.
+- **Label** (600, 12px, 0.06em, uppercase): footer column headings, table headers, the group name in the mobile menu.
+- **Figures** (600, tabular): the monthly price (36px, 44px from 640px) and process step numbers (44, 64, then 72px, line-height 0.9, Strong Green).
 
 ### Named Rules
 
-**The Numeral Exception.** The fixed display sizes above are the only type outside the fluid scale; a new figure joins this list or uses a scale step.
+**The One Family Rule.** Figtree sets titles, text, buttons, prices and quotes. A new voice is a change of weight or size.
 
-**The Two Voices Rule.** Serif speaks (titles, quotes, prices), sans informs (body, labels, controls). A button, a form label or a caption is never set in the serif.
+**The Bold Heading Rule.** Every `h1` and `h2` renders at 700 with -0.025em, set globally in `global.css`; weight utilities on them have no effect. `h3` and below use 600.
 
-**The Balanced Title Rule.** Every heading uses `text-wrap: balance`, every paragraph `text-wrap: pretty`; a single word alone on the last line of a title is a defect.
+**The Balanced Title Rule.** Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`, so no single word is left alone on a last line.
 
 ## Layout
 
-One centered column of 75rem (1200px) with side gutters of 16px, 24px from 640px and 32px from 1024px (`.shell-layout`). The header, every section and the footer align on that same column; text measures are constrained inside it (60ch for leads, 64ch for prose, 60ch for articles), never by narrowing the column itself.
+One centred column of 81.5rem (1304px) with side gutters of 16px, 24px from 640px and 32px from 1024px (`.shell-layout`). Header, sections and footer share it. Text is narrowed inside the column with `ch` limits.
 
-Spacing follows Tailwind's 4px base. Sections across the site use 48px, 64px from 640px and 96px from 768px of vertical padding (`.section-y`). The home page overrides this with a fluid rhythm (`src/styles/home.css`, loaded only there): 72px to 128px between sections, and 40px to 64px between a section header and its content. Tight intervals (4 to 16px) group a title with its lead, a name with its metadata; generous ones separate sections.
+Inner page headers use a fluid 40 to 72px of vertical padding and a hairline below. Sections use 48px, 64px from 640px, and 96px from 768px (`.section-y`). The home page alone replaces this with a fluid 72 to 128px between sections and 40 to 64px between a section header and its content (`src/styles/home.css`).
 
-Breakpoints are Tailwind's defaults (640, 768, 1024, 1280px). The header switches with a container query on its own width (mobile CTA from 23em, desktop navigation from 48em, header CTA from 64em). Two-column splits use asymmetric ratios (5:7 or 7:5) rather than halves; the portfolio becomes a scroll-snap carousel below 1024px.
+The home hero is two columns from 1024px (1fr / 1.05fr, 64px gap): text, price and button on the left, the client capture and portrait on the right. On phones the order is promise, price, button, capture, portrait. Work is shown as one large lead project (1.6fr / 1fr) followed by a two-column grid; splits elsewhere use 5:7 or 7:5.
+
+Breakpoints are Tailwind's 640, 768 and 1024px. The header follows its own width through container queries: short mobile button from 23em, full label from 28em, desktop navigation from 48em.
 
 ### Named Rules
 
-**The Background Change Rule.** On the home page, a change of background separates sections; no hairline is drawn between sections. Consecutive sections alternate between page white, plaster, ink and terracotta.
+**The Left Edge Rule.** Page titles, home section titles and their leads start at the left edge of the column. The final call to action is centred from 640px and left-aligned on phones.
 
-**The One Column Rule.** If a section's right edge does not line up with the header's CTA, it is misaligned.
+**The Background Change Rule.** On the home page a change of ground separates sections, without hairlines. Inner pages may add a 1px Hairline between sections.
 
 ## Elevation & Depth
 
-The system is flat. Depth comes from tonal layering: white cards on plaster, a dark ink band for testimonials, a terracotta band for the final call to action. Shadows are short, warm (tinted with ink or terracotta, never neutral gray) and mostly appear in response to interaction.
+Mostly flat: white cards on Surface, 1px hairlines, and two dark bands. Shadows are soft, short and tinted with ink or Deep Green. On the home page, project captures, FAQ items and the offer card sit flat; inner pages give their white cards a faint shadow-sm at rest.
 
 ### Shadow Vocabulary
-- **shadow-sm** (`0 1px 2px ink 7%, 0 4px 14px ink 5%`): quiet lift for small floating elements and outline buttons on hover.
-- **shadow-md** (`0 4px 8px ink 8%, 0 14px 32px ink 9%`): the hero showcase screenshot at rest.
-- **shadow-lg** (`0 10px 26px ink 11%, 0 26px 52px ink 10%`): dropdown panels and hovered showcase.
-- **work-card ring** (`0 0 0 1px ink 8%, 0 1px 2px ink 5%`, hover `0 0 0 1px ink 10%, 0 12px 32px ink 9%`): portfolio cards on the home page.
-- **primary button** (home: `0 1px 2px terre-cuite-ink 18%, 0 4px 12px terre-cuite-ink 12%`, hover `0 2px 4px … 18%, 0 10px 24px … 16%`).
+- **shadow-sm** (`0 1px 2px` ink 7%, `0 4px 14px` ink 5%): cards on inner pages, and outline buttons on hover.
+- **shadow-md** (`0 4px 8px` ink 8%, `0 14px 32px` ink 9%): the hero showcase and large single captures; article cards on hover.
+- **shadow-lg** (`0 10px 26px` ink 11%, `0 26px 52px` ink 10%): dropdown menus, the white button on the green band, project captures on hover.
+- **button** (`0 1px 2px` Deep Green 18%, `0 4px 12px` Deep Green 12%; hover `0 2px 4px` 18%, `0 10px 24px` 16%): the primary button.
 
 ### Named Rules
 
-**The Earned Shadow Rule.** A shadow at rest is only for something that floats over content (dropdown, showcase screenshot, sticky drawer). Cards and panels lying on a surface are separated by tone and a hairline; their shadow appears on hover.
+**The Quiet Card Rule.** A card at rest carries a hairline and at most shadow-sm. Larger shadows belong to a featured capture, a floating element or a hover state.
 
 ## Shapes
 
-Three radii, no more: 8px for controls (inputs, focus rings, small chips), 14px for every surface (cards, buttons, panels, FAQ items, images), and full rounding for avatars, badges and carousel dots. 12px and 16px are deliberately absent. Borders are 1px hairlines in Filet gris; the portrait in the hero is a circle with a 4px white rim. Photographs and illustrations keep the 14px radius and an inner 1px outline (`.content-image`) so pale screenshots don't bleed into white.
+Three radii: 8px for fields, small tags and focus outlines; 14px for buttons, cards, captures and panels; full for portraits, filter and topic pills, and numbered markers. Tailwind's `rounded-md` to `rounded-4xl` all resolve to 14px. Borders are 1px Hairline; the outline button uses 2px Action Green.
+
+Captures are cropped from the top (`object-top`) at 16:10. The home showcase keeps 1020:649, and page-header photos use 4:3. Pale images take a 1px inner outline of black at 10% (`.content-image`) so they do not dissolve into the page.
 
 ## Components
 
 ### Buttons
-Firm, warm and singular: one terracotta button per view states the next step.
-- **Primary** (`.btn-primary-solid`): Terre cuite de remplissage fill, white 600-weight text, 14px radius, 16px 32px padding (8px 16px in the header). Hover: fill turns Terre cuite encre and lifts 2px; active: scale 0.96; focus: 2px outline in Terre cuite encre, offset 3px.
-- **Header CTA, quiet state:** when another diagnostic button is on screen, the header button stays in place but becomes an outline (transparent fill, ink text, inset 1px ring at ink 28%); hover fills with plaster and rings in Terre cuite profonde.
-- **Outline** (`.btn-outline-terracotta`): transparent fill, 1px Filet gris border, ink text; hover fills Plâtre profond with shadow-sm.
-- **On band:** white fill and Terre cuite profonde text, used only on the terracotta call-to-action band.
+Solid, familiar and easy to find.
+- **Primary** (`.btn-primary-solid`): Action Green, white 16px text at 600, 14px radius. Padding is 12px 24px in pages and 16px 28px to 16px 32px for a main call. Hover: Deep Green, 2px lift, wider shadow. Active: scale 0.96. Focus: 2px Deep Green outline, 3px offset.
+- **Outline** (`.btn-outline-accent`): transparent, 2px Action Green border, ink text, same size as the primary next to it. Hover: shadow-sm and a 1px lift. It is the second action in a pair.
+- **On the green band:** white fill, Strong Green text, shadow-lg; Surface on hover.
+- **Header:** the primary at 8px 16px and at least 44px high. While another project button is on screen it turns into a quiet outline (ink text, inset 1px ring of ink at 28%) and stays usable.
 
 ### Text links
-Links carry the action as often as buttons do: ink or Terre cuite profonde text, underline at 4px offset tinted terracotta at 40%, solid on hover. Directional links end with a Lucide arrow (→ to navigate, ↗ for a new tab, ↓ for an in-page anchor). Every link and control keeps a 44px minimum hit area.
+Prose links are Strong Green with a thin tinted underline, Deep Green on hover. Standalone links are 600-weight ink or green, underlined at 4px offset in green at 40%, with a 16px Lucide arrow: right to navigate, up-right for a new tab. Standalone links keep a 44px minimum height.
+
+### Pills
+Portfolio filters are white pills with a hairline (14px, 500). The selected one takes a 12% green tint and a green border. Topic pills in the blog use the same shape.
 
 ### Cards
-- **Work card** (home portfolio): white, 14px radius, ring shadow, screenshot on top (16:10, object-top) over a plaster well, then name (Title), place and year in taupe, description, and links. An optional metric (serif numeral, tabular figures) sits above a hairline.
-- **Offer card:** white, 14px radius, Filet gris border, 40px padding from 640px; name, serif price with a sans "/mois", an italic serif audience line, then a list with circle-check icons in Terre cuite profonde.
+- **Project, home:** no card container. A bordered 16:10 capture, then name, place and year, description and links directly on Surface.
+- **Standard card, inner pages:** white, 14px radius, hairline, shadow-sm, 24px padding, 32px from 640px in the tools.
+- **Offer card:** white, hairline, no shadow, 16px padding then 40px from 640px. Name, large price with a small "/mois", then features with Strong Green circle-check icons.
 
 ### Inputs
-White fields, 8px radius, 1px Bord de champ border, 12px 16px padding, taupe placeholder at full strength (70% falls short of 4.5:1). Focus: border vanishes behind a 2px terracotta ring with 2px offset. Labels sit above in 14px sans, medium weight.
+White, 8px radius, 1px Input Edge border, 12px 16px padding, placeholder in Muted at full strength. The 14px medium label sits above. Focus: 2px Action Green ring with 2px offset. Error: red-700 border and a written message below.
 
 ### Navigation
-A sticky 80px header on page white with a bottom hairline that gains a faint shadow once scrolled. Text wordmark "nicodev." (Source Serif 600, "nico" in ink, "dev." in Terre cuite d'atelier; the same component closes the footer) that unfolds into "nicolas devaux." on hover, keyboard focus and once per visit on the home page, animated with transform and opacity only. Below it, a plain-text signature: Psychologue • Créateur de sites internet ("Sites internet" below 640px), with no icons. Dropdown panels are white, 14px radius, shadow-lg. On mobile a full-screen white drawer slides in from the right, with the diagnostic button pinned at its bottom.
+A sticky white header at least 80px high with a hairline below. The wordmark "nicodev." is Figtree 700, "nico" in ink and "dev." in Action Green; it unfolds to "nicolas devaux." on hover, on keyboard focus, and once per visit on the home page. A 12px line below reads "Psychologue • Créateur de sites internet". Links are Muted, green on hover; the current page is bold green with a 2px underline. The menu "Offre" opens a white 14px panel with shadow-lg. On phones a full-screen white drawer slides in, with the project button fixed at its bottom.
+
+### Page header
+White, left-aligned (the about page adds a round portrait beside the title): breadcrumb (14px, Muted, slash separators), page title, lead, then optional buttons. An optional 4:3 photo sits to the right from 1024px and below the text on smaller screens.
 
 ### FAQ accordion
-White items with a 14px radius and hairline border; the open item's summary takes a 4% ink tint and its chevron turns 180°. On the home page it splits into two columns from 1024px: the title (and the link to all questions) sticky on the left, questions on the right.
+White items with a hairline and 14px radius, 16px apart. The open item has a Surface header and a rotated chevron; answers stay within 68ch. The home and institute pages split it 5:7 from 1024px with a sticky title on the left.
 
-### Signature: the call-to-action band
-A full-bleed Terre cuite profonde band closing the home page: the Ψ mark in Rose de terre cuite, a centered headline, the lead in white, one white button and a short note on format and delay.
+### Footer
+Strong Surface ground, hairline above, wordmark and short description on the left, three link columns with uppercase labels, 44px link rows.
 
 ### Signature: the annotated capture
-A real client page, cropped to the area that proves the point, with the proof circled: a 2px Terre cuite d'atelier outline (4px radius) around each zone and a numbered disc on its corner, repeated in front of the matching item of the list beside it. Used for "Ce que je vérifie" instead of an illustration; the alt text says what the page shows.
+A real client page with the proof marked on it: a 2px Strong Green outline (8px radius) around each zone, and a numbered 28px disc repeated in front of the matching item in the list beside it. On phones the page shows enlarged crops of the same zones.
 
-### Signature: the testimonials letter
-On the ink band, one featured review set as a large serif quote (max 34ch), signed with name, profession and a link to the reviewer's own site; two supporting reviews follow in sans, under a translucent hairline.
+### Signature: the testimonials band
+Deep Green, full width. One review set large, signed with name, profession and a link to the reviewer's site, then two shorter reviews in two columns under a translucent hairline.
+
+### Signature: the final call to action
+On the home and about pages, a full-width Strong Green band with the Ψ mark (40px, 400, Pale Green), a centred headline, one white button and a short note about the reply. The Ψ is an existing signature, kept on purpose. Other pages close with a Surface band, one primary and one outline button, without the Ψ.
+
+### Motion
+Short and functional. Buttons respond in 150ms ease-out. Sections settle from 92% opacity and 8px in 300ms (`cubic-bezier(0.25, 1, 0.5, 1)`), and the home showcase slides 20px into place in 900ms from 1024px. All of it is removed or reduced under `prefers-reduced-motion`.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** align every section on the 75rem `.shell-layout` column and constrain text with `max-width` in ch.
-- **Do** separate home sections by alternating page white (#ffffff), plaster (#f4f4f2), ink (#1f1b18) and terracotta (#79301b) backgrounds.
-- **Do** use `.type-section-title` and `.type-section-lead` for every section header on the home page.
-- **Do** set button fills in #b35c44 and terracotta text in #79301b.
-- **Do** keep radii to 8px (controls), 14px (surfaces) and full (avatars, badges).
-- **Do** show real artefacts (client sites, the diagnostic form, verbatim reviews) as proof, with dates and sources.
-- **Do** keep one primary terracotta button per screen; secondary actions are underlined text links.
+- **Do** align header, sections and footer on the 81.5rem `.shell-layout` column.
+- **Do** start page titles at the left edge, through `Hero` or `PortfolioHero`.
+- **Do** use `.type-section-title` and `.type-section-lead` for new section headers.
+- **Do** use `.btn-primary-solid` for the main action and `.btn-outline-accent` with a 2px border for the second.
+- **Do** show real client captures in full colour, with name, place and year.
+- **Do** keep radii to 8px (fields, small tags), 14px (buttons, cards, images) and full (portraits, pills, markers).
+- **Do** take colours from the tokens in `src/styles/global.css`.
+- **Do** keep 44px targets for navigation, standalone links and main buttons.
 
 ### Don't:
-- **Don't** put an eyebrow or kicker label above a heading; put metadata after the name, in taupe sentence case.
-- **Don't** draw hairlines between sections that already change background.
-- **Don't** bring back cream, beige or pink-tinted surfaces and hairlines: with the serif and the terracotta, they read as the generic AI-generated look.
-- **Don't** introduce a second accent color, gradients, or gradient text.
-- **Don't** give cards or panels a shadow at rest; reserve shadows for floating elements and hover.
-- **Don't** set buttons, labels or form text in the serif.
-- **Don't** use 12px or 16px radii next to the 14px surface radius.
-- **Don't** use icon-heading-text card grids, hero metrics or wellness imagery (leaves, pebbles, pastel gradients) as page structure.
+- **Don't** bring back the terracotta interface or Source Serif 4; those belong to the previous style. Terracotta inside a client capture is fine.
+- **Don't** add a second typeface or a second accent colour.
+- **Don't** put a tinted photo or a gradient behind a page title; page headers use a plain ground, white by default.
+- **Don't** set text in Light Green (#8fcdbf) on a light ground.
+- **Don't** add new uppercase kickers above headings; keep uppercase labels for the footer, table headers and menu groups.
+- **Don't** use the Ψ outside the final call-to-action band.
+- **Don't** reuse the colours of the ACT film or the tools' ambers elsewhere in the interface.
+- **Don't** take the CGV PDF, `public/brand` logos or old blog covers as a style reference.

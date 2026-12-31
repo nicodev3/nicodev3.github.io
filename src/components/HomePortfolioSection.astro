@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import {
 	HOME_HERO_SHOWCASE_TITLE,
 	portfolioAnchorId,
@@ -11,11 +11,11 @@ import { caseStudies } from '../data/case-studies';
 
 /**
  * Une seule sélection, identique sur mobile et sur ordinateur, uniquement des psychologues :
- * une réalisation récente, un site dont les résultats sont documentés (étude de cas),
- * et un site suivi depuis 2019 (dont l’autrice témoigne plus bas).
+ * d’abord un site dont les résultats sont documentés (étude de cas), montré en grand,
+ * puis une réalisation récente et un site suivi depuis 2019 (dont l’autrice témoigne plus bas).
  * La réalisation du hero n’est pas répétée ici.
  */
-const HOME_PROJECT_TITLES = ['Murielle Moutin', 'Laure Meslé Yaakoubi', 'Séverine Reisser'].filter(
+const HOME_PROJECT_TITLES = ['Laure Meslé Yaakoubi', 'Murielle Moutin', 'Séverine Reisser'].filter(
 	(title) => title !== HOME_HERO_SHOWCASE_TITLE,
 );
 
@@ -72,102 +72,56 @@ const projectsForHome = HOME_PROJECT_TITLES.flatMap((title) => {
 			</a>
 		</header>
 
-		<div class="home-section-body relative flex flex-col gap-4" data-home-portfolio-carousel>
-			<div
-				class="relative flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:snap-none lg:pb-0"
-				data-carousel-track
-				tabindex="0"
-				role="region"
-				aria-roledescription="carrousel"
-				aria-label="Réalisations"
-			>
-				{
-					projectsForHome.map(({ title, meta, description, image, imageAlt, siteHref, innerHref, study }) => (
-						<article class="home-work-card group flex h-full w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white sm:w-[70%] md:w-[44%] lg:w-auto lg:shrink">
-							<a
-								href={innerHref}
-								class="block overflow-hidden border-b border-foreground/8 bg-surface"
-								aria-hidden="true"
-								tabindex="-1"
-							>
-								<Image
-									src={image}
-									alt={imageAlt}
-									widths={[420, 640, 840]}
-									sizes="(min-width: 1024px) 30vw, (min-width: 640px) 85vw, 100vw"
-									class="content-image aspect-[16/10] h-full w-full object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]"
-									loading="lazy"
-									decoding="async"
-								/>
-							</a>
-							<div class="flex grow flex-col p-6 lg:p-7">
-								<h3 class="font-heading text-xl font-semibold leading-snug text-foreground">{title}</h3>
-								<p class="mt-1 text-sm text-muted">{meta}</p>
-								<p class="mt-4 text-pretty text-base leading-relaxed text-muted">{description}</p>
-								{study?.metric && (
-									<p class="mt-4 border-t border-border pt-4">
-										<span class="block font-heading text-3xl font-semibold tabular-nums leading-none text-foreground">{study.metric.value}</span>
-										<span class="mt-1.5 block text-sm leading-snug text-foreground">{study.metric.label}</span>
-										<span class="mt-0.5 block text-xs text-muted">
-											{study.period}{study.impressions && <>, pour {study.impressions.value}&nbsp;affichages</>} · données Google
-										</span>
-									</p>
-								)}
-								<div class="mt-auto flex flex-wrap items-center gap-x-5 pt-3">
-									<a
-										href={innerHref}
-										class="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
-									>
-										{study ? 'Lire l’étude de cas' : 'Voir la réalisation'}
-										<span class="sr-only"> : {title}</span>
-										<ArrowRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
-									</a>
-									<a
-										href={siteHref}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted underline decoration-border underline-offset-4 transition-colors hover:text-primary"
-									>
-										Visiter le site<span class="sr-only"> de {title} (nouvel onglet)</span>
-										<ArrowUpRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
-									</a>
-								</div>
+		<ul class="home-section-body home-work">
+			{
+				projectsForHome.map(({ title, meta, description, image, imageAlt, siteHref, innerHref, study }, index) => (
+					<li class:list={['home-work__item', index === 0 && 'home-work__item--lead']}>
+						<a href={innerHref} class="home-work__capture" aria-hidden="true" tabindex="-1">
+							<Image
+								src={image}
+								alt={imageAlt}
+								widths={[480, 720, 1020, 1280]}
+								sizes={index === 0 ? '(min-width: 1304px) 760px, (min-width: 1024px) 60vw, 100vw' : '(min-width: 768px) 48vw, 100vw'}
+								class="aspect-[16/10] h-full w-full object-cover object-top"
+								loading="lazy"
+								decoding="async"
+							/>
+						</a>
+						<div class="home-work__text">
+							<h3 class="font-heading text-2xl font-semibold leading-snug text-foreground">{title}</h3>
+							<p class="mt-1 text-base text-muted">{meta}</p>
+							<p class="mt-3 max-w-[56ch] text-pretty text-base leading-relaxed text-muted">{description}</p>
+							{study?.metric && (
+								<p class="mt-5 max-w-[56ch] text-pretty text-base leading-relaxed text-foreground">
+									<strong class="font-semibold tabular-nums">{study.metric.value} {study.metric.label}</strong>
+									{study.impressions && <>, pour {study.impressions.value}&nbsp;affichages</>}
+									<span class="block text-sm text-muted">{study.period} · données Google</span>
+								</p>
+							)}
+							<div class="mt-3 flex flex-wrap items-center gap-x-6">
+								<a
+									href={innerHref}
+									class="inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-foreground"
+								>
+									{study ? 'Lire l’étude de cas' : 'Voir la réalisation'}
+									<span class="sr-only"> : {title}</span>
+									<ArrowRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
+								</a>
+								<a
+									href={siteHref}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex min-h-11 items-center gap-1.5 text-muted underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+								>
+									Visiter le site<span class="sr-only"> de {title} (nouvel onglet)</span>
+									<ArrowUpRight class="h-4 w-4" stroke-width={1.75} aria-hidden="true" />
+								</a>
 							</div>
-						</article>
-					))
-				}
-			</div>
-
-			<div
-				class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 sm:gap-x-4 lg:hidden"
-				data-carousel-toolbar
-			>
-				<button
-					type="button"
-					class="inline-flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-full border border-border bg-white text-foreground transition-colors hover:border-primary-foreground hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground disabled:cursor-not-allowed disabled:opacity-40"
-					aria-label="Réalisation précédente"
-					data-carousel-prev
-				>
-					<ArrowLeft class="h-5 w-5" stroke-width={1.75} aria-hidden="true" />
-				</button>
-
-				<div class="flex min-w-0 justify-self-center">
-					<p class="sr-only" aria-live="polite">
-						Réalisation <span data-carousel-current>1</span> sur <span data-carousel-total>{projectsForHome.length}</span>
-					</p>
-					<div class="flex justify-center" data-carousel-dots role="group" aria-label="Choisir une réalisation"></div>
-				</div>
-
-				<button
-					type="button"
-					class="inline-flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-full border border-border bg-white text-foreground transition-colors hover:border-primary-foreground hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground disabled:cursor-not-allowed disabled:opacity-40"
-					aria-label="Réalisation suivante"
-					data-carousel-next
-				>
-					<ArrowRight class="h-5 w-5" stroke-width={1.75} aria-hidden="true" />
-				</button>
-			</div>
-		</div>
+						</div>
+					</li>
+				))
+			}
+		</ul>
 
 		<p class="mt-10 max-w-2xl text-pretty text-base leading-relaxed text-muted">
 			{caseStudies.length} études de cas détaillent le travail mené et les résultats observés dans Google, chiffres à l’appui.{' '}
@@ -179,187 +133,50 @@ const projectsForHome = HOME_PROJECT_TITLES.flatMap((title) => {
 	</div>
 </section>
 
-<script>
-	let homePortfolioCarouselTeardown: (() => void) | undefined;
-
-	function setupHomePortfolioCarousel() {
-		homePortfolioCarouselTeardown?.();
-
-		const carouselRoot = document.querySelector('[data-home-portfolio-carousel]');
-		const carouselTrack = carouselRoot?.querySelector<HTMLElement>('[data-carousel-track]');
-		const prevButton = carouselRoot?.querySelector<HTMLButtonElement>('[data-carousel-prev]');
-		const nextButton = carouselRoot?.querySelector<HTMLButtonElement>('[data-carousel-next]');
-		const currentLabel = carouselRoot?.querySelector<HTMLElement>('[data-carousel-current]');
-		const totalLabel = carouselRoot?.querySelector<HTMLElement>('[data-carousel-total]');
-		const dotsContainer = carouselRoot?.querySelector<HTMLElement>('[data-carousel-dots]');
-
-		if (
-			!carouselRoot ||
-			!carouselTrack ||
-			!prevButton ||
-			!nextButton ||
-			!currentLabel ||
-			!totalLabel ||
-			!dotsContainer
-		) {
-			return;
-		}
-
-		const track = carouselTrack;
-		const dotsEl = dotsContainer;
-		const prevBtn = prevButton;
-		const nextBtn = nextButton;
-		const curLabel = currentLabel;
-		const totLabel = totalLabel;
-
-		const ac = new AbortController();
-		const { signal } = ac;
-
-		const isDesktopGrid = () => window.matchMedia('(min-width: 1024px)').matches;
-
-		const getScrollStep = () => {
-			const first = Array.from(track.querySelectorAll<HTMLElement>('article')).find(
-				(article) => article.offsetParent !== null,
-			);
-			if (!first) return track.clientWidth;
-			const styles = getComputedStyle(track);
-			const gap = Number.parseFloat(styles.columnGap || styles.gap || '0') || 0;
-			return first.offsetWidth + gap;
-		};
-
-		const scrollBehavior = (): ScrollBehavior =>
-			window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-
-		const getPageCount = () => {
-			if (isDesktopGrid()) return 1;
-			// Une page par réalisation visible : chaque carte est un point d’accroche du défilement.
-			const visible = Array.from(track.querySelectorAll<HTMLElement>('article')).filter((a) => a.offsetParent !== null);
-			return Math.max(visible.length, 1);
-		};
-
-		const getMaxScroll = () => track.scrollWidth - track.clientWidth;
-
-		function scrollToPage(pageIndex: number) {
-			const maxScroll = getMaxScroll();
-			const step = getScrollStep();
-			const target = Math.min(Math.max(0, pageIndex) * step, maxScroll);
-			track.scrollTo({ left: target, behavior: scrollBehavior() });
-		}
-
-		function rebuildDots(pageCount: number, activePage: number) {
-			dotsEl.innerHTML = '';
-			for (let i = 0; i < pageCount; i++) {
-				const btn = document.createElement('button');
-				btn.type = 'button';
-				btn.className =
-					'h-11 w-11 p-[17px] [background-clip:content-box] shrink-0 touch-manipulation rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-primary-foreground ' +
-					(i === activePage ? 'bg-primary-foreground' : 'bg-foreground/25 hover:bg-foreground/45');
-				btn.setAttribute('aria-label', `Afficher la réalisation ${i + 1} sur ${pageCount}`);
-				if (i === activePage) btn.setAttribute('aria-current', 'true');
-				btn.addEventListener(
-					'click',
-					() => {
-						scrollToPage(i);
-					},
-					{ signal },
-				);
-				dotsEl.appendChild(btn);
-			}
-		}
-
-		let dotRebuildScheduled = false;
-		function scheduleDotRebuild() {
-			if (dotRebuildScheduled) return;
-			dotRebuildScheduled = true;
-			requestAnimationFrame(() => {
-				dotRebuildScheduled = false;
-				updateButtons(false);
-			});
-		}
-
-		// Les attributs de carrousel n’ont de sens que sous 1024 px ; au-delà, c’est une simple grille.
-		function syncCarouselSemantics() {
-			if (isDesktopGrid()) {
-				track.removeAttribute('role');
-				track.removeAttribute('aria-roledescription');
-				track.removeAttribute('tabindex');
-			} else {
-				track.setAttribute('role', 'region');
-				track.setAttribute('aria-roledescription', 'carrousel');
-				track.setAttribute('tabindex', '0');
-			}
-		}
-
-		function updateButtons(rebuildDotsMaybe = false) {
-			syncCarouselSemantics();
-			const scrollLeft = track.scrollLeft;
-			const maxScroll = getMaxScroll();
-			const step = Math.max(getScrollStep(), 1);
-			const pageCount = getPageCount();
-			const rawIndex = Math.round(scrollLeft / step);
-			const clampedPage = Math.min(Math.max(rawIndex, 0), pageCount - 1);
-			const needsRebuild = rebuildDotsMaybe || dotsEl.childElementCount !== pageCount;
-
-			prevBtn.disabled = isDesktopGrid() || scrollLeft <= 8;
-			nextBtn.disabled = isDesktopGrid() || scrollLeft >= maxScroll - 8;
-			curLabel.textContent = String(clampedPage + 1);
-			totLabel.textContent = String(pageCount);
-
-			if (needsRebuild) {
-				rebuildDots(pageCount, clampedPage);
-			} else {
-				Array.from(dotsEl.querySelectorAll('button')).forEach((btn, i) => {
-					const on = i === clampedPage;
-					btn.className =
-						'h-11 w-11 p-[17px] [background-clip:content-box] shrink-0 touch-manipulation rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-primary-foreground ' +
-						(on ? 'bg-primary-foreground' : 'bg-foreground/25 hover:bg-foreground/45');
-					if (on) btn.setAttribute('aria-current', 'true');
-					else btn.removeAttribute('aria-current');
-				});
-			}
-		}
-
-		prevBtn.addEventListener(
-			'click',
-			() => {
-				track.scrollBy({ left: -getScrollStep(), behavior: scrollBehavior() });
-			},
-			{ signal },
-		);
-
-		nextBtn.addEventListener(
-			'click',
-			() => {
-				track.scrollBy({ left: getScrollStep(), behavior: scrollBehavior() });
-			},
-			{ signal },
-		);
-
-		carouselRoot.addEventListener(
-			'keydown',
-			(e: Event) => {
-				if (!(e instanceof KeyboardEvent)) return;
-				if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-				const ae = document.activeElement;
-				if (!(ae instanceof Node) || !track.contains(ae)) return;
-				e.preventDefault();
-				const dir = e.key === 'ArrowLeft' ? -1 : 1;
-				track.scrollBy({ left: dir * getScrollStep(), behavior: scrollBehavior() });
-			},
-			{ capture: true, signal },
-		);
-
-		track.addEventListener('scroll', () => updateButtons(false), { passive: true, signal });
-		window.addEventListener('resize', scheduleDotRebuild, { signal });
-
-		updateButtons(true);
-
-		homePortfolioCarouselTeardown = () => {
-			ac.abort();
-			homePortfolioCarouselTeardown = undefined;
-		};
+<style>
+	.home-work {
+		display: grid;
+		gap: 3.5rem 2.5rem;
 	}
 
-	setupHomePortfolioCarousel();
-	document.addEventListener('astro:after-swap', setupHomePortfolioCarousel);
-</script>
+	.home-work__item {
+		display: grid;
+		align-content: start;
+		gap: 1.5rem;
+		min-width: 0;
+	}
+
+	.home-work__capture {
+		display: block;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-neutral-0);
+		transition: box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	@media (hover: hover) {
+		.home-work__capture:hover {
+			box-shadow: var(--shadow-lg);
+		}
+	}
+
+	@media (min-width: 768px) {
+		.home-work {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: 5rem;
+		}
+
+		.home-work__item--lead {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.home-work__item--lead {
+			grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+			align-items: center;
+			gap: 3.5rem;
+		}
+	}
+</style>

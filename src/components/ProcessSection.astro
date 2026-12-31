@@ -2,6 +2,7 @@
 import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import { DIAGNOSTIC_SITUATIONS } from '../data/diagnostic';
+import { modeles } from '../data/modeles';
 import { portfolioProjects } from '../data/portfolio-projects';
 
 export interface ProcessStep {
@@ -9,8 +10,8 @@ export interface ProcessStep {
 	description: string;
 	/** `diagnostic` : lien suivi comme une entrée vers le diagnostic gratuit. */
 	link?: { href: string; label: string; diagnostic?: boolean };
-	/** Élément réel montré à côté de l’étape : un extrait du formulaire, ou un site mis en ligne. */
-	artefact?: 'diagnostic-form' | 'live-site';
+	/** Élément réel montré à côté de l’étape : un extrait du formulaire, les modèles, ou un site mis en ligne. */
+	artefact?: 'diagnostic-form' | 'models' | 'live-site';
 }
 
 /** Le formulaire en 4 questions est la porte d’entrée : il ouvre la séquence, avec son lien. */
@@ -27,6 +28,7 @@ const steps: ProcessStep[] = [
 		description:
 			'Un questionnaire vous guide sur votre parcours, votre approche et vos modalités. Je structure les pages, rédige les textes et réalise le site, à partir d’un modèle que vous choisissez ou d’un design entièrement personnalisé, dans le même délai.',
 		link: { href: '/modeles/', label: 'Voir les modèles' },
+		artefact: 'models',
 	},
 	{
 		title: 'Vous relisez, je mets en ligne',
@@ -101,6 +103,25 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 							</figure>
 						)}
 
+						{step.artefact === 'models' && (
+							<ul class="process-row__artefact grid grid-cols-2 gap-4">
+								{modeles.slice(0, 4).map((modele) => (
+									<li>
+										<Image
+											src={modele.image}
+											alt={modele.imageAlt}
+											widths={[240, 360, 520]}
+											sizes="(min-width: 768px) 16rem, 45vw"
+											class="aspect-[16/10] w-full rounded-lg border border-border object-cover object-top"
+											loading="lazy"
+											decoding="async"
+										/>
+										<p class="mt-2 text-sm text-muted">Modèle {modele.nom}</p>
+									</li>
+								))}
+							</ul>
+						)}
+
 						{step.artefact === 'live-site' && liveSite && (
 							<figure class="process-row__artefact">
 								<div class="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
@@ -146,7 +167,7 @@ const liveSiteHost = liveSite ? new URL(liveSite.url).hostname.replace(/^www\./,
 
 <style>
 	/*
-	 * Une étape par rangée : le chiffre en serif à pleine taille porte la séquence,
+	 * Une étape par rangée : le chiffre à pleine taille porte la séquence,
 	 * le texte à côté, et l’élément réel (formulaire, site en ligne) en regard.
 	 */
 	.process-row {

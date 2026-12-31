@@ -185,11 +185,11 @@ const breadcrumbSchema = {
 		title="Création de site internet pour psychologue"
 		subtitle="0 € de construction, puis 29 €/mois, en 5 jours. Pour psychologues, psychothérapeutes (RPPS) et psychomotriciens."
 		breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'Création de site internet pour psychologue' }]}
-		coverImage={psychologueImage}
-		coverImageAlt="Exemple de site sobre pour une psychologue en libéral"
+		image={psychologueImage}
+		imageAlt="Exemple de site sobre pour une psychologue en libéral"
 	>
 		<Fragment slot="after">
-			<div class="mt-2 flex flex-col gap-3 sm:flex-row sm:justify-center">
+			<div class="flex flex-col gap-3 sm:flex-row">
 				<a
 					href="/diagnostic-gratuit/"
 					class="btn-primary-solid inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold"
@@ -208,31 +208,31 @@ const breadcrumbSchema = {
 				</a>
 			</div>
 			<ul
-				class="mx-auto mt-6 flex max-w-3xl list-none flex-wrap justify-center gap-2 p-0 sm:gap-2.5"
+				class="mt-6 flex max-w-3xl list-none flex-wrap gap-2 p-0 sm:gap-2.5"
 				aria-label="Points clés de l’offre"
 			>
 				<li>
-					<span class="inline-flex items-center rounded-full border border-border/90 bg-background/70 px-3 py-1.5 text-sm text-muted shadow-sm backdrop-blur-sm">
+					<span class="inline-flex items-center rounded-full bg-surface px-3 py-1.5 text-sm text-muted">
 						0&nbsp;€ de construction
 					</span>
 				</li>
 				<li>
-					<span class="inline-flex items-center rounded-full border border-border/90 bg-background/70 px-3 py-1.5 text-sm text-muted shadow-sm backdrop-blur-sm">
+					<span class="inline-flex items-center rounded-full bg-surface px-3 py-1.5 text-sm text-muted">
 						29&nbsp;€/mois
 					</span>
 				</li>
 				<li>
-					<span class="inline-flex items-center rounded-full border border-border/90 bg-background/70 px-3 py-1.5 text-sm text-muted shadow-sm backdrop-blur-sm">
+					<span class="inline-flex items-center rounded-full bg-surface px-3 py-1.5 text-sm text-muted">
 						Textes rédigés avec vous
 					</span>
 				</li>
 				<li>
-					<span class="inline-flex items-center rounded-full border border-border/90 bg-background/70 px-3 py-1.5 text-sm text-muted shadow-sm backdrop-blur-sm">
+					<span class="inline-flex items-center rounded-full bg-surface px-3 py-1.5 text-sm text-muted">
 						5 jours
 					</span>
 				</li>
 				<li>
-					<span class="inline-flex items-center rounded-full border border-border/90 bg-background/70 px-3 py-1.5 text-sm text-muted shadow-sm backdrop-blur-sm">
+					<span class="inline-flex items-center rounded-full bg-surface px-3 py-1.5 text-sm text-muted">
 						Sans engagement
 					</span>
 				</li>
@@ -241,7 +241,7 @@ const breadcrumbSchema = {
 	</Hero>
 
 	<div class="border-b border-border bg-white py-3">
-		<div class="shell-layout flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+		<div class="shell-layout flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
 			<a
 				href={`tel:+${WHATSAPP_PHONE_E164}`}
 				class="inline-flex items-center gap-1.5 font-medium text-muted transition-colors hover:text-primary"

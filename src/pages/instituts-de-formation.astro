@@ -150,7 +150,7 @@ const linkClass =
 		<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 	</Fragment>
 
-	<section class="bg-surface pb-12 pt-6 md:pb-20 md:pt-10">
+	<section class="border-b border-border bg-background pb-12 pt-6 md:pb-20 md:pt-10">
 		<div class="shell-layout">
 			<nav aria-label="Fil d’Ariane" class="mb-4 md:mb-8">
 				<ol class="flex flex-wrap items-center gap-x-2 text-sm text-muted">
@@ -162,7 +162,7 @@ const linkClass =
 
 			<div class="grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16">
 				<div class="min-w-0">
-					<h1 class="institute-title text-foreground">Votre institut mérite un site aussi clair que vos formations</h1>
+					<h1 class="type-page-title text-foreground">Votre institut mérite un site aussi clair que vos formations</h1>
 					<p class="type-section-lead text-muted">
 						Je crée le site et le catalogue de formations des instituts privés en psychologie, psychothérapie et
 						psychomotricité. Je connais le champ et le métier du web.
@@ -344,14 +344,3 @@ const linkClass =
 		background="surface"
 	/>
 </Layout>
-
-<style>
-	.institute-title {
-		font-family: var(--font-heading);
-		font-size: clamp(2.25rem, 1.45rem + 2.6vw, 3.625rem);
-		font-weight: 600;
-		line-height: 1.08;
-		letter-spacing: -0.025em;
-		text-wrap: balance;
-	}
-</style>

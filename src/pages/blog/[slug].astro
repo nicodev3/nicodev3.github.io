@@ -308,16 +308,14 @@ const installationHowToSchema = entry.data.installationGuideHub
 	<Hero
 		title={entry.data.title}
 		subtitle={entry.data.description}
-		maxWidth="4xl"
-		articleHeader
-		tone="read"
+		width="article"
 		breadcrumb={[
 			{ label: 'Accueil', href: '/' },
 			{ label: 'Blog', href: '/blog/' },
 			{ label: entry.data.title }
 		]}
 	>
-		<div slot="before" class="flex flex-wrap items-center justify-center gap-2 text-sm mb-4">
+		<div slot="before" class="mb-4 flex flex-wrap items-center gap-2 text-sm text-muted">
 			<span>
 				<time datetime={entry.data.pubDate}>
 					{new Date(entry.data.pubDate).toLocaleDateString('fr-FR', {
@@ -345,9 +343,9 @@ const installationHowToSchema = entry.data.installationGuideHub
 				</>
 			)}
 		</div>
-		<div slot="after" class="flex w-full flex-col items-center gap-3">
+		<div slot="after" class="flex w-full flex-col items-start gap-4">
 			{entry.data.tags && entry.data.tags.length > 0 && (
-				<nav class="flex flex-wrap justify-center gap-2" aria-label="Thématiques de l’article">
+				<nav class="flex flex-wrap gap-2" aria-label="Thématiques de l’article">
 					{entry.data.tags.map((t: string) => (
 						<a
 							href={toTagHref(t)}

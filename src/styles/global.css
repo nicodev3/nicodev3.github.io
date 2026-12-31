@@ -2,53 +2,43 @@
 @import "./design-tokens.css";
 @plugin "@tailwindcss/typography";
 @theme {
-    /*
-     * Piles système : aucun fichier de police dans le chemin critique.
-     * Georgia conserve le contraste éditorial des titres sans téléchargement.
-     */
-    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    /* Source Serif 4 hébergée (astro.config.mjs) ; repli Georgia aux métriques ajustées. */
-    --font-heading: var(--font-source-serif-4);
+    /* Figtree hébergée (astro.config.mjs) : une seule famille pour les titres et le texte. */
+    --font-sans: var(--font-figtree);
+    --font-heading: var(--font-figtree);
 
-    /*
-     * Palette Stitch / Material 3, terracotta (#94442e) + conteneur (#b35c44).
-     */
-    --color-primary-50: #fff8f6;
-    --color-primary-100: #ffdbd1;
-    --color-primary-300: #c46a52;
-    --color-primary-500: #94442e;
-    --color-primary-700: #79301b;
-    --color-primary-900: #3b0900;
+    /* Un seul vert d’action, décliné du voile (50) au vert profond (900). */
+    --color-primary-50: #f3f8f6;
+    --color-primary-100: #cfe8e2;
+    --color-primary-300: #8fcdbf;
+    --color-primary-500: #1f6f64;
+    --color-primary-700: #185a51;
+    --color-primary-900: #12332f;
 
     /* Alias sémantiques */
     --color-primary: var(--color-primary-500);
     --color-primary-hover: var(--color-primary-700);
     --color-primary-pressed: var(--color-primary-900);
-    /* Textes terracotta foncés et remplissage des boutons séparés. */
     --color-primary-foreground: var(--color-primary-700);
-    --color-accent-solid: #b35c44;
-    --color-input-border: #9b8078;
+    --color-accent-solid: #1f6f64;
+    --color-input-border: #71857f;
     --color-whatsapp: #087568;
     --color-whatsapp-hover: #065f55;
     --color-neutral-0: #ffffff;
-    /* Neutres chauds (blanc cassé, gris taupe) accordés à la terracotta. */
-    --color-neutral-50: #f4f4f2;
-    --color-neutral-600: #5b534d;
-    --color-neutral-900: #1f1b18;
+    /* Neutres légèrement verts, accordés au vert d’action. */
+    --color-neutral-50: #eef3f1;
+    --color-neutral-600: #465654;
+    --color-neutral-900: #1d2b2a;
     /* Variables sémantiques (alias) */
     --color-on-primary: var(--color-neutral-0);
-    /*
-     * Page blanche ; --color-surface est un plâtre presque neutre (cartes, encarts, sections alternées).
-     * Pas de crème ni de filet rosé : la chaleur vient de l'encre brune et de la terre cuite seules.
-     */
+    /* Page blanche ; --color-surface porte les cartes, encarts et sections alternées. */
     --color-background: var(--color-neutral-0);
     --color-surface: var(--color-neutral-50);
     --color-foreground: var(--color-neutral-900);
     --color-on-foreground: var(--color-neutral-50);
     --color-muted: var(--color-neutral-600);
-    --color-surface-alt: #eaeae7;
-    --color-border: #d9d7d3;
-    /* Liens textuels = terracotta (charte), pas de bleu hors-marque */
+    --color-surface-alt: #e4ebe8;
+    --color-border: #d5dddb;
+    /* Liens textuels : vert de la charte, pas de bleu hors-marque */
     --color-link: var(--color-primary-700);
     --color-link-hover: var(--color-primary-900);
     /* Pied de page foncé : lien lisible sur --color-foreground */
@@ -113,9 +103,9 @@ body {
     outline: none;
 }
 
-/* Conteneur horizontal unique (~1200px) + rythme vertical sections */
+/* Conteneur horizontal unique (1304px) + rythme vertical sections */
 .shell-layout {
-    @apply mx-auto w-full max-w-[75rem] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[81.5rem] px-4 sm:px-6 lg:px-8;
 }
 
 .shell-prose {
@@ -163,14 +153,21 @@ body {
 
 /*
  * Titre et chapô de section (accueil) : une seule échelle, fluide de 30 à 46 px,
- * interlignage serré et approche légèrement resserrée pour le serif en grand corps.
+ * interlignage serré et approche légèrement resserrée en grand corps.
  */
+/* Titre h1 des pages intérieures. L’accueil a le sien, un peu plus grand. */
+.type-page-title {
+    font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem);
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
 .type-section-title {
     font-family: var(--font-heading);
     font-size: clamp(1.875rem, 1.35rem + 1.9vw, 2.875rem);
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
 }
 
@@ -230,6 +227,12 @@ h4,
 h5,
 h6 {
     @apply font-heading;
+}
+
+h1,
+h2 {
+    font-weight: 700;
+    letter-spacing: -0.025em;
 }
 
 a:not([class]) {
@@ -409,8 +412,8 @@ footer .footer-animated-underline:focus-visible {
     outline-offset: -1px;
 }
 
-/* Outline terracotta (hero secondaire), hover lisible sans opacity */
-.btn-outline-terracotta {
+/* Contour neutre (action secondaire), hover lisible sans opacity */
+.btn-outline-neutral {
     font-size: var(--text-base);
     font-weight: 600;
     transition:
@@ -421,24 +424,24 @@ footer .footer-animated-underline:focus-visible {
 }
 
 @media (hover: hover) {
-    .btn-outline-terracotta:hover {
+    .btn-outline-neutral:hover {
         box-shadow: var(--shadow-sm);
     }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .btn-outline-terracotta:hover {
+    .btn-outline-neutral:hover {
         transform: translateY(-1px);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .btn-outline-terracotta:hover {
+    .btn-outline-neutral:hover {
         transform: none;
     }
 }
 
-/* Outline primaire (CTA bordure orange) */
+/* Contour primaire */
 .btn-outline-accent {
     font-size: var(--text-base);
     font-weight: 600;

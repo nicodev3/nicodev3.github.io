@@ -117,7 +117,7 @@ const pillars = [
   </Fragment>
 
   {/* En-tête : la personne d’abord, visage et nom. */}
-  <section class="about-head bg-surface pb-12 pt-8 md:pb-20 md:pt-12">
+  <section class="about-head border-b border-border bg-background pb-12 pt-8 md:pb-20 md:pt-12">
     <div class="shell-layout">
       <nav aria-label="Fil d’Ariane" class="mb-8 md:mb-12">
         <ol class="flex flex-wrap gap-x-2 text-sm text-muted">
@@ -142,7 +142,7 @@ const pillars = [
           />
         </div>
         <div class="min-w-0">
-          <h1 class="about-head__title text-foreground">
+          <h1 class="type-page-title about-head__title text-foreground">
             Nicolas Devaux, psychologue et créateur de sites internet
           </h1>
           <p class="type-section-lead text-muted">
@@ -355,12 +355,6 @@ const pillars = [
     }
 
     .about-head__title {
-      font-family: var(--font-heading);
-      font-size: clamp(2.25rem, 1.45rem + 2.6vw, 3.625rem);
-      font-weight: 600;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
       max-width: 26ch;
     }
 

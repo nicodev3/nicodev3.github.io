@@ -15,18 +15,25 @@ const checks = [
 	{
 		title: 'Votre titre et votre numéro RPPS',
 		text: 'Affichés correctement, pour que la personne qui vous cherche sache à qui elle s’adresse.',
-		zone: { left: 2, top: 64, width: 27, height: 12.4 },
+		zone: { left: 2, top: 64, width: 27, height: 13.4 },
 	},
 	{
 		title: 'Aucune promesse de résultat',
 		text: 'Les textes décrivent votre approche, les personnes que vous recevez et vos modalités, sans promettre de guérison ni de délai.',
-		zone: { left: 37.6, top: 65, width: 61, height: 10 },
+		zone: { left: 37.6, top: 65, width: 61, height: 11.4 },
 	},
 	{
 		title: 'Les mentions légales et la base RGPD',
 		text: 'En bas de chaque page. Je les mets en place avec le site\u00a0: vous n’avez pas à les rédiger.',
 	},
 ];
+
+/** Mobile : deux recadrages de la même capture (x, y, largeur, hauteur en %), pour que le texte cerclé reste lisible. */
+const crops = [
+	{ x: 0, y: 2, w: 34, h: 80 },
+	{ x: 36, y: 8, w: 64, h: 80 },
+];
+const pct = (value: number) => `${value.toFixed(3)}%`;
 ---
 
 <section class="section-y bg-surface" aria-labelledby="home-checks-heading" data-suppress-whatsapp-when-visible>
@@ -43,7 +50,33 @@ const checks = [
 
 		<div class="home-section-body grid gap-10 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:items-start md:gap-12 lg:gap-16">
 			<figure class="min-w-0">
-				<div class="psy-checks__capture">
+				<div class="grid gap-4 sm:hidden" aria-hidden="true">
+					{crops.map((crop, index) => {
+						const zone = checks[index].zone!;
+						return (
+							<div class="psy-checks__crop" style={`aspect-ratio:${940 * crop.w} / ${500 * crop.h}`}>
+								<div class="psy-checks__crop-frame">
+									<Image
+										src={siteClientImage}
+										alt=""
+										width={940}
+										class="absolute h-auto max-w-none"
+										style={`width:${pct(10000 / crop.w)};left:${pct((-crop.x / crop.w) * 100)};top:${pct((-crop.y / crop.h) * 100)}`}
+										loading="lazy"
+										decoding="async"
+									/>
+								</div>
+								<span
+									class="psy-checks__zone"
+									style={`left:${pct(((zone.left - crop.x) / crop.w) * 100)};top:${pct(((zone.top - crop.y) / crop.h) * 100)};width:${pct((zone.width / crop.w) * 100)};height:${pct((zone.height / crop.h) * 100)}`}
+								>
+									<span class="psy-checks__marker">{index + 1}</span>
+								</span>
+							</div>
+						);
+					})}
+				</div>
+				<div class="psy-checks__capture max-sm:sr-only">
 					<Image
 						src={siteClientImage}
 						alt={`Page d’accueil du site de ${client?.title ?? 'Fanny Cimadomo'}, psychologue à ${client?.location ?? 'Chambéry'} : son nom et son numéro RPPS sous sa photo, et une présentation de son cadre de consultation.`}
@@ -99,6 +132,19 @@ const checks = [
 		position: relative;
 	}
 
+	.psy-checks__crop {
+		position: relative;
+	}
+
+	.psy-checks__crop-frame {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-neutral-0);
+	}
+
 	.psy-checks__zone {
 		position: absolute;
 		border: 2px solid var(--color-primary-foreground);
@@ -114,19 +160,19 @@ const checks = [
 		border-radius: 9999px;
 		background: var(--color-primary-foreground);
 		color: var(--color-neutral-0);
-		font-family: var(--font-heading), ui-serif, Georgia, serif;
+		font-family: var(--font-heading);
 		font-size: 0.9375rem;
 		font-weight: 600;
 		font-variant-numeric: lining-nums;
 		line-height: 1;
 	}
 
-	/* Le chiffre sur l’angle haut droit : à gauche, il masquait le début du texte cerclé. */
+	/* Le chiffre au-dessus de l’angle haut droit : il ne couvre jamais le texte cerclé. */
 	.psy-checks__zone .psy-checks__marker {
 		position: absolute;
 		top: 0;
 		right: 0;
-		transform: translate(50%, -50%);
+		transform: translate(25%, -100%);
 	}
 
 	@media (max-width: 639px) {

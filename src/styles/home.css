@@ -5,7 +5,7 @@
  * Deux intervalles portent le rythme :
  *   • --home-space-section : entre deux sections (fluide, 72 → 128 px) ;
  *   • --home-space-head    : entre l’en-tête d’une section et son contenu (40 → 64 px).
- * Les sections changent de fond (blanc, papier, sombre, terracotta) : ce changement les sépare,
+ * Les sections changent de fond (blanc, gris vert, vert profond, vert) : ce changement les sépare,
  * les filets entre sections sont donc retirés.
  */
 :root {
@@ -21,25 +21,6 @@ main > section.section-y {
 /* Le hero suit directement l’en-tête fixe : moins d’air au-dessus, la respiration pleine en dessous. */
 main > section#site-hero {
     padding-top: clamp(2.5rem, 0.75rem + 5vw, 5.5rem);
-}
-
-/*
- * Cartes de réalisations : blanches sur le fond papier, un filet très fin et une ombre courte.
- * L’ombre s’approfondit au survol, sans déplacement.
- */
-.home-work-card {
-    box-shadow:
-        0 0 0 1px color-mix(in srgb, var(--color-foreground) 8%, transparent),
-        0 1px 2px color-mix(in srgb, var(--color-foreground) 5%, transparent);
-    transition: box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (hover: hover) {
-    .home-work-card:hover {
-        box-shadow:
-            0 0 0 1px color-mix(in srgb, var(--color-foreground) 10%, transparent),
-            0 12px 32px color-mix(in srgb, var(--color-foreground) 9%, transparent);
-    }
 }
 
 /* Contenu d’une section, placé sous son en-tête. */

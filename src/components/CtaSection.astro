@@ -18,7 +18,7 @@ export interface Props {
 	/** Ligne courte sous les boutons (ex. format et délai de réponse). */
 	note?: string;
 	background?: 'surface' | 'white' | 'background';
-	/** Bandeau terracotta plein (CTA final accueil, design Stitch). */
+	/** Bandeau vert plein (CTA final accueil). */
 	variant?: 'default' | 'accent-band';
 	/** Ancre pour navigation sur la page (ex. accueil). */
 	anchorId?: string;
@@ -130,7 +130,7 @@ const secondaryIsDiagnostic = secondaryButton ? isDiagnosticHref(secondaryButton
 
 {isAccentBand && (
 	<style>
-		/* Aplat terracotta : contraste stable (≈9:1) pour tout le texte blanc. */
+		/* Aplat vert : contraste stable (≈8:1) pour tout le texte blanc. */
 		.cta-accent-band {
 			background-color: var(--color-primary-foreground);
 			color: var(--color-on-primary);

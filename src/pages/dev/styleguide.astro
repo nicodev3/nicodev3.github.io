@@ -33,8 +33,6 @@ const shouldRedirect = !import.meta.env.DEV;
 	<Hero
 		title="Styleguide interne"
 		subtitle="Reference visuelle privee pour le developpement"
-		variant="light"
-		maxWidth="6xl"
 		breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'Styleguide interne' }]}
 	/>
 
@@ -50,7 +48,7 @@ const shouldRedirect = !import.meta.env.DEV;
 			</div>
 			<p class="text-sm text-muted">
 				<code>primary</code> = <code>primary-500</code> · <code>primary-foreground</code> = <code>primary-700</code> (boutons pleins,
-				texte terracotta foncé).
+				texte vert foncé).
 			</p>
 			<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
 				<div class="rounded-lg border border-border overflow-hidden">
@@ -99,7 +97,7 @@ const shouldRedirect = !import.meta.env.DEV;
 					<div class="h-20 bg-foreground"></div>
 					<div class="p-3 text-sm">
 						<strong>foreground</strong><br />
-						#0F2A2A<br />
+						#1D2B2A<br />
 						<code>bg-foreground</code> · <code>text-foreground</code>
 					</div>
 				</div>
@@ -115,7 +113,7 @@ const shouldRedirect = !import.meta.env.DEV;
 					<div class="h-20 bg-surface"></div>
 					<div class="p-3 text-sm">
 						<strong>surface</strong><br />
-						#F4F4F2<br />
+						#EEF3F1<br />
 						<code>bg-surface</code> · <code>text-muted</code>
 					</div>
 				</div>
@@ -136,7 +134,7 @@ const shouldRedirect = !import.meta.env.DEV;
 			<div>
 				<h2 class="text-2xl font-bold text-foreground mb-2">Typographie</h2>
 				<p class="text-muted">
-					Polices système, sans téléchargement&nbsp;: titres en serif (Georgia sous Windows, New York sous macOS), texte courant en sans-serif système (Segoe UI, SF Pro). Échelle indicative&nbsp;: caption <code class="text-foreground">12</code>,
+					Figtree, hébergée sur le site, pour les titres et le texte (400 à 700, titres h1 et h2 en 700). Échelle indicative&nbsp;: caption <code class="text-foreground">12</code>,
 					small <code class="text-foreground">14</code>, corps <code class="text-foreground">16</code>, chapô <code class="text-foreground">18</code>,
 					puis <code class="text-foreground">20–44px</code> pour les niveaux de titre (tokens <code class="text-foreground">text-*</code> dans{' '}
 					<code class="text-foreground">global.css</code>). Eyebrows&nbsp;: classe <code class="text-foreground">type-eyebrow</code>.

@@ -100,20 +100,20 @@ const questionSets = {
   title="Mini-diagnostic visibilité psychologue | Outils"
   description="Questionnaire rapide avec ou sans site : fiche Google, profils en ligne, contenu et cohérence locale pour prioriser vos actions."
 >
-  <section class="section-y bg-slate-50">
+  <section class="section-y bg-surface">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-      <nav class="text-sm text-slate-600" aria-label="Fil d'Ariane">
-        <a href="/outils/" class="font-medium text-teal-700 underline decoration-teal-300 underline-offset-2 hover:text-teal-900"
+      <nav class="text-sm text-muted" aria-label="Fil d'Ariane">
+        <a href="/outils/" class="font-medium text-primary underline decoration-primary-300 underline-offset-2 hover:text-primary-900"
           >Outils</a
         >
-        <span class="mx-1.5 text-slate-400" aria-hidden="true">/</span>
-        <span class="text-slate-800">Visibilité web</span>
+        <span class="mx-1.5 text-muted" aria-hidden="true">/</span>
+        <span class="text-foreground">Visibilité web</span>
       </nav>
 
-      <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <p class="text-sm font-semibold uppercase tracking-[0.14em] text-teal-700">Outil 2</p>
-        <h1 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">Mini-diagnostic visibilité cabinet</h1>
-        <p class="mt-4 text-slate-700">
+      <div class="mt-6 rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
+        <p class="text-sm font-semibold uppercase tracking-[0.14em] text-primary">Outil 2</p>
+        <h1 class="mt-2 type-section-title text-foreground">Mini-diagnostic visibilité cabinet</h1>
+        <p class="mt-4 text-muted">
           Quelques questions pour <strong>prioriser</strong> votre présence en ligne, que vous ayez déjà un site
           ou que vous soyez encore en installation avec seulement Google et une plateforme de rendez-vous.
         </p>
@@ -124,27 +124,27 @@ const questionSets = {
         </p>
       </div>
 
-      <fieldset class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <legend class="text-base font-semibold text-slate-900">Votre situation actuelle</legend>
-        <div class="mt-4 flex flex-col gap-3 sm:flex-row">
-          <label class="flex flex-1 cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-4 has-checked:border-teal-500 has-checked:bg-teal-50 has-checked:ring-1 has-checked:ring-teal-500">
+      <fieldset class="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
+        <legend class="float-left w-full text-base font-semibold text-foreground">Votre situation actuelle</legend>
+        <div class="clear-both flex flex-col gap-3 pt-4 sm:flex-row">
+          <label class="flex flex-1 cursor-pointer items-start gap-3 rounded-xl border border-border bg-surface p-4 has-checked:border-primary has-checked:bg-primary-50 has-checked:ring-1 has-checked:ring-primary">
             <input
               type="radio"
               name="diagnostic-mode"
               value="no-site"
-              class="mt-1 text-teal-700 focus:ring-teal-600"
+              class="mt-1 text-primary focus:ring-primary"
               checked
             />
             <span>
-              <span class="block font-semibold text-slate-900">Pas encore de site (ou en projet)</span>
-              <span class="mt-1 block text-sm text-slate-600">Fiche Google, Doctolib, annuaires, cohérence des infos.</span>
+              <span class="block font-semibold text-foreground">Pas encore de site (ou en projet)</span>
+              <span class="mt-1 block text-sm text-muted">Fiche Google, Doctolib, annuaires, cohérence des infos.</span>
             </span>
           </label>
-          <label class="flex flex-1 cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-4 has-checked:border-teal-500 has-checked:bg-teal-50 has-checked:ring-1 has-checked:ring-teal-500">
-            <input type="radio" name="diagnostic-mode" value="site" class="mt-1 text-teal-700 focus:ring-teal-600" />
+          <label class="flex flex-1 cursor-pointer items-start gap-3 rounded-xl border border-border bg-surface p-4 has-checked:border-primary has-checked:bg-primary-50 has-checked:ring-1 has-checked:ring-primary">
+            <input type="radio" name="diagnostic-mode" value="site" class="mt-1 text-primary focus:ring-primary" />
             <span>
-              <span class="block font-semibold text-slate-900">J’ai déjà un site</span>
-              <span class="mt-1 block text-sm text-slate-600">Site mobile, contenu, SEO local, pages légales.</span>
+              <span class="block font-semibold text-foreground">J’ai déjà un site</span>
+              <span class="mt-1 block text-sm text-muted">Site mobile, contenu, SEO local, pages légales.</span>
             </span>
           </label>
         </div>
@@ -152,7 +152,7 @@ const questionSets = {
 
       <form
         id="diagnostic-form"
-        class="mt-8 space-y-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        class="mt-8 space-y-8 rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8"
         novalidate
       >
         <div id="diagnostic-questions" class="space-y-8" />
@@ -160,7 +160,7 @@ const questionSets = {
           <button
             type="button"
             id="diagnostic-reset"
-            class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+            class="rounded-lg border border-input-border bg-white px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Réinitialiser
           </button>
@@ -169,21 +169,21 @@ const questionSets = {
 
       <div
         id="diagnostic-result"
-        class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+        class="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8"
         aria-live="polite"
       >
-        <h2 class="text-xl font-bold text-slate-900">Votre lecture</h2>
-        <p id="diagnostic-score-line" class="mt-3 text-lg text-slate-800">
+        <h2 class="text-xl font-bold text-foreground">Votre lecture</h2>
+        <p id="diagnostic-score-line" class="mt-3 text-lg text-foreground">
           Répondez aux questions pour afficher un score indicatif et des priorités.
         </p>
-        <div class="mt-4 h-3 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
-          <div id="diagnostic-score-bar" class="h-full w-0 rounded-full bg-teal-600 transition-[width] duration-300 ease-out" />
+        <div class="mt-4 h-3 overflow-hidden rounded-full bg-surface-alt" aria-hidden="true">
+          <div id="diagnostic-score-bar" class="h-full w-0 rounded-full bg-accent-solid transition-[width] duration-300 ease-out" />
         </div>
-        <p id="diagnostic-band" class="mt-3 text-sm font-semibold text-slate-700" />
-        <p id="diagnostic-summary" class="mt-2 text-slate-700" />
+        <p id="diagnostic-band" class="mt-3 text-sm font-semibold text-muted" />
+        <p id="diagnostic-summary" class="mt-2 text-muted" />
         <div class="mt-6">
-          <h3 class="text-sm font-bold uppercase tracking-[0.12em] text-slate-500">Priorités suggérées</h3>
-          <ol id="diagnostic-priorities" class="mt-2 list-decimal space-y-2 pl-5 text-slate-800" />
+          <h3 class="text-sm font-bold uppercase tracking-[0.12em] text-muted">Priorités suggérées</h3>
+          <ol id="diagnostic-priorities" class="mt-2 list-decimal space-y-2 pl-5 text-foreground" />
         </div>
       </div>
 
@@ -242,21 +242,21 @@ const questionSets = {
       questionsRoot.innerHTML = activeQuestions
         .map(
           (q, index) => `
-            <fieldset class="rounded-xl border border-slate-100 bg-slate-50/80 p-4 sm:p-5" data-question-id="${q.id}">
-              <legend class="text-base font-semibold text-slate-900">
-                <span class="text-teal-700">${index + 1}.</span> ${q.label}
+            <fieldset class="rounded-xl border border-border bg-surface p-4 sm:p-5" data-question-id="${q.id}">
+              <legend class="float-left w-full text-base font-semibold text-foreground">
+                <span class="text-primary">${index + 1}.</span> ${q.label}
               </legend>
-              <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 has-checked:border-teal-500 has-checked:bg-teal-50 has-checked:ring-1 has-checked:ring-teal-500">
-                  <input type="radio" name="${q.id}" value="0" class="text-teal-700 focus:ring-teal-600" />
+              <div class="clear-both flex flex-col gap-2 pt-4 sm:flex-row sm:flex-wrap">
+                <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm text-foreground has-checked:border-primary has-checked:bg-primary-50 has-checked:ring-1 has-checked:ring-primary">
+                  <input type="radio" name="${q.id}" value="0" class="text-primary focus:ring-primary" />
                   <span>Non / pas vraiment</span>
                 </label>
-                <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 has-checked:border-teal-500 has-checked:bg-teal-50 has-checked:ring-1 has-checked:ring-teal-500">
-                  <input type="radio" name="${q.id}" value="1" class="text-teal-700 focus:ring-teal-600" />
+                <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm text-foreground has-checked:border-primary has-checked:bg-primary-50 has-checked:ring-1 has-checked:ring-primary">
+                  <input type="radio" name="${q.id}" value="1" class="text-primary focus:ring-primary" />
                   <span>Partiellement / à améliorer</span>
                 </label>
-                <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 has-checked:border-teal-500 has-checked:bg-teal-50 has-checked:ring-1 has-checked:ring-teal-500">
-                  <input type="radio" name="${q.id}" value="2" class="text-teal-700 focus:ring-teal-600" />
+                <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm text-foreground has-checked:border-primary has-checked:bg-primary-50 has-checked:ring-1 has-checked:ring-primary">
+                  <input type="radio" name="${q.id}" value="2" class="text-primary focus:ring-primary" />
                   <span>Oui / plutôt en place</span>
                 </label>
               </div>
@@ -357,7 +357,7 @@ const questionSets = {
 
       if (unanswered > 0) {
         const li = document.createElement("li");
-        li.className = "text-slate-600";
+        li.className = "text-muted";
         li.textContent = `${unanswered} question${unanswered > 1 ? "s" : ""} sans réponse : complétez pour affiner la lecture.`;
         prioritiesEl.appendChild(li);
       }

@@ -193,11 +193,11 @@ const breadcrumbSchema = {
 		title="Site internet pour psychomotricien"
 		subtitle="0 € de construction, puis 29 €/mois, en 5 jours. Par un psychomotricien de formation, devenu psychologue et créateur de sites internet."
 		breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'Site psychomotricien' }]}
-		coverImage={psychomotricienneImage}
-		coverImageAlt="Espace de psychomotricité avec une professionnelle accompagnant un enfant"
+		image={psychomotricienneImage}
+		imageAlt="Espace de psychomotricité avec une professionnelle accompagnant un enfant"
 	>
 		<Fragment slot="after">
-			<div class="mt-2 flex flex-col gap-3 sm:flex-row sm:justify-center">
+			<div class="flex flex-col gap-3 sm:flex-row">
 				<a
 					href="/diagnostic-gratuit/"
 					class="btn-primary-solid inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold"
@@ -216,13 +216,13 @@ const breadcrumbSchema = {
 				</a>
 			</div>
 			<ul
-				class="mx-auto mt-6 flex max-w-3xl list-none flex-wrap justify-center gap-2 p-0 sm:gap-2.5"
+				class="mt-6 flex max-w-3xl list-none flex-wrap gap-2 p-0 sm:gap-2.5"
 				aria-label="Points clés de l’offre"
 			>
 				{
 					heroPoints.map((point) => (
 						<li>
-							<span class="inline-flex items-center rounded-full border border-border/90 bg-background/70 px-3 py-1.5 text-sm text-muted shadow-sm backdrop-blur-sm">
+							<span class="inline-flex items-center rounded-full bg-surface px-3 py-1.5 text-sm text-muted">
 								{point}
 							</span>
 						</li>
@@ -233,7 +233,7 @@ const breadcrumbSchema = {
 	</Hero>
 
 	<div class="border-b border-border bg-white py-3">
-		<div class="shell-layout flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+		<div class="shell-layout flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
 			<a
 				href={`tel:+${WHATSAPP_PHONE_E164}`}
 				class="inline-flex items-center gap-1.5 font-medium text-muted transition-colors hover:text-primary"
@@ -268,7 +268,7 @@ const breadcrumbSchema = {
 
 	<section class="border-b border-border bg-white py-10 sm:py-12" aria-label="Avis d’une psychomotricienne">
 		<figure class="shell-layout">
-			<div class="mx-auto max-w-3xl text-center">
+			<div class="max-w-3xl">
 				<blockquote class="font-heading text-lg leading-relaxed text-foreground sm:text-xl">
 					<p>«&nbsp;[…] {reviewExcerpt} […]&nbsp;»</p>
 				</blockquote>
@@ -289,7 +289,7 @@ const breadcrumbSchema = {
 
 	<section class="border-b border-border bg-surface py-12 sm:py-16" aria-labelledby="psychomotricien-reperes-heading">
 		<div class="shell-layout">
-			<header class="mx-auto mb-8 max-w-3xl text-center">
+			<header class="mb-8 max-w-3xl">
 				<p class="type-eyebrow mb-3 text-muted">Repères</p>
 				<h2 id="psychomotricien-reperes-heading" class="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
 					Psychomotricité et web : la même personne derrière le contenu et la technique

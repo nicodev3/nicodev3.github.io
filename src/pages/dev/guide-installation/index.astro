@@ -36,15 +36,15 @@ const renderInline = (value: string): string =>
   escapeHtml(value)
     .replace(
       /\[([^\]]+)\]\(((?:#|\/|https:\/\/)[^)]+)\)/g,
-      '<a href="$2" class="font-medium text-teal-700 underline decoration-teal-300 underline-offset-4 hover:text-teal-900">$1</a>',
+      '<a href="$2" class="font-medium text-primary underline decoration-primary-300 underline-offset-4 hover:text-primary-900">$1</a>',
     )
     .replace(
       /`([^`]+)`/g,
-      '<code class="rounded bg-slate-100 px-1.5 py-0.5 text-[0.95em] text-slate-800">$1</code>',
+      '<code class="rounded bg-surface px-1.5 py-0.5 text-[0.95em] text-foreground">$1</code>',
     )
     .replace(
       /\*\*([^*]+)\*\*/g,
-      '<strong class="font-semibold text-slate-900">$1</strong>',
+      '<strong class="font-semibold text-foreground">$1</strong>',
     )
     .replace(
       /\*([^*]+)\*/g,
@@ -54,7 +54,7 @@ const renderInline = (value: string): string =>
 const renderImage = (altText: string, src: string): string => {
   const safeAlt = escapeHtml(altText);
   const safeSrc = escapeHtml(src);
-  return `<figure class="my-8"><img src="${safeSrc}" alt="${safeAlt}" loading="lazy" decoding="async" class="w-full rounded-lg border border-slate-200 bg-white shadow-sm" /><figcaption class="mt-3 text-sm text-slate-600">${safeAlt}</figcaption></figure>`;
+  return `<figure class="my-8"><img src="${safeSrc}" alt="${safeAlt}" loading="lazy" decoding="async" class="w-full rounded-lg border border-border bg-white shadow-sm" /><figcaption class="mt-3 text-sm text-muted">${safeAlt}</figcaption></figure>`;
 };
 
 const buildNavigation = (source: string) => {
@@ -118,11 +118,11 @@ const renderMarkdown = (source: string): string => {
       ATTENTION:
         "border-amber-300 bg-amber-50 text-amber-950",
       ASTUCE:
-        "border-teal-300 bg-teal-50 text-teal-950",
+        "border-primary-300 bg-primary-50 text-primary-900",
       INFO:
-        "border-sky-300 bg-sky-50 text-sky-950",
+        "border-primary-300 bg-primary-50 text-primary-900",
       CTA:
-        "border-teal-600 bg-teal-50 text-teal-950",
+        "border-primary bg-primary-50 text-primary-900",
     };
 
     const labels = {
@@ -204,7 +204,7 @@ const renderMarkdown = (source: string): string => {
       flushList();
       flushOrdered();
       html.push(
-        `<div class="my-8 rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-8 text-center text-slate-700"><p class="mb-2 text-sm font-semibold uppercase tracking-[0.18em]">Illustration</p><p>${renderInline(
+        `<div class="my-8 rounded-lg border-2 border-dashed border-input-border bg-surface px-6 py-8 text-center text-muted"><p class="mb-2 text-sm font-semibold uppercase tracking-[0.18em]">Illustration</p><p>${renderInline(
           line.slice(15, -1).trim(),
         )}</p></div>`,
       );
@@ -292,7 +292,7 @@ const renderedHtml = isDev ? renderMarkdown(markdown) : "";
   showFloatingWhatsApp={false}
   omitSiteChromeInPrint={true}
 >
-  <section class:list={["bg-slate-100 pb-16", isDev ? "pt-0" : "py-16"]}>
+  <section class:list={["bg-surface pb-16", isDev ? "pt-0" : "py-16"]}>
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       {
         isDev ? (
@@ -306,8 +306,8 @@ const renderedHtml = isDev ? renderMarkdown(markdown) : "";
           </>
         ) : (
           <div class="rounded-lg bg-white px-8 py-10 shadow-sm">
-            <h1 class="text-3xl font-bold text-slate-900">Prévisualisation indisponible</h1>
-            <p class="mt-4 text-slate-700">
+            <h1 class="text-3xl font-bold text-foreground">Prévisualisation indisponible</h1>
+            <p class="mt-4 text-muted">
               Cette route est réservée au développement local et n’affiche pas le contenu du guide en production.
             </p>
           </div>
@@ -343,7 +343,7 @@ const renderedHtml = isDev ? renderMarkdown(markdown) : "";
       90deg,
       transparent,
       rgb(148 163 184 / 0.25) 15%,
-      rgb(13 148 136 / 0.45) 50%,
+      color-mix(in srgb, var(--color-primary) 45%, transparent) 50%,
       rgb(148 163 184 / 0.25) 85%,
       transparent
     );
@@ -360,7 +360,7 @@ const renderedHtml = isDev ? renderMarkdown(markdown) : "";
     width: 0.45rem;
     height: 0.45rem;
     border-radius: var(--radius-full);
-    background: rgb(15 118 110);
+    background: var(--color-primary);
     box-shadow: 0 0 0 3px rgb(255 255 255);
   }
 </style>

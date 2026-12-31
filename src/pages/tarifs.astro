@@ -126,19 +126,16 @@ const tarifsFaqItems = [
 	<Hero
 		title="0 € pour créer votre site, puis 29 € par mois"
 		subtitle="Je crée votre site et je m’en occupe. Vous vous occupez de vos patients."
-		variant="light"
 		breadcrumb={[{ label: 'Accueil', href: '/' }, { label: 'Tarifs' }]}
-		coverImage={tarifsHeroImage}
-		coverImageAlt="Bureau professionnel avec ordinateur, symbole de transparence tarifaire pour site de psychologue"
 	>
 		<Fragment slot="after">
 			<ul
-				class="mx-auto mt-6 flex max-w-3xl list-none flex-wrap justify-center gap-2 p-0 sm:gap-2.5"
+				class="mt-6 flex max-w-3xl list-none flex-wrap gap-2 p-0 sm:gap-2.5"
 				aria-label="Garanties tarifaires"
 			>
 				{tarifsHeroHighlights.map(({ Icon, label }) => (
 					<li>
-						<span class="inline-flex items-center gap-1.5 rounded-full border border-border/90 bg-background/70 px-3 py-1.5 text-sm text-muted shadow-sm backdrop-blur-sm">
+						<span class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-sm text-muted">
 							<Icon class="size-3.5 shrink-0 text-primary-700" aria-hidden="true" stroke-width={2.25} />
 							<span>{label}</span>
 						</span>
@@ -353,7 +350,7 @@ const tarifsFaqItems = [
 
 	<!-- Comparaison entre création en autonomie et prestation accompagnée -->
 	<section id="comparaison-plateformes" class="section-y scroll-mt-28 bg-white">
-		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+		<div class="shell-layout">
 			<div class="bg-surface p-8 rounded-lg border border-border">
 				<h3 class="text-2xl font-bold text-center text-foreground mb-8">
 					Créer votre site vous-même ou en déléguer la réalisation ?
@@ -396,7 +393,7 @@ const tarifsFaqItems = [
 								<li class="flex items-start gap-3">
 									<span
 										aria-hidden="true"
-										class="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"
+										class="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-foreground"
 									>
 										<svg
 											class="size-3"
