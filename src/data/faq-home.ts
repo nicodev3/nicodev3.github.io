@@ -72,9 +72,9 @@ export const homeFaqItems: HomeFaqItem[] = [
 	{
 		id: 'faq-doctolib-rdv',
 		question:
-			'Puis-je utiliser Doctolib, Qare ou un autre service de prise de rendez-vous ?',
+			'Puis-je utiliser Doctolib, Perfactive, Deiz ou un autre service de prise de rendez-vous ?',
 		answer:
-			'Oui. J’intègre le widget de prise de rendez-vous de votre plateforme (Doctolib, Qare, Maiia ou équivalent) directement sur le site. Les sites sont aussi optimisés pour le mobile.',
+			'Oui. J’intègre le widget de prise de rendez-vous de votre plateforme (Doctolib, Perfactive, Deiz ou équivalent) directement sur le site. Les sites sont aussi optimisés pour le mobile.',
 	},
 	{
 		id: 'faq-site-existant',
