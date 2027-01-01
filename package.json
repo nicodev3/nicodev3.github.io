@@ -35,7 +35,7 @@
         "github-slugger": "^2.0.0",
         "tailwindcss": "^4.2.4",
         "tarteaucitronjs": "1.40.0",
-        "typescript": "^6.0.3"
+        "typescript": "^7.1.2"
     },
     "devDependencies": {
         "prettier": "^3.8.3",
