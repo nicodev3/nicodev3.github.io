@@ -8,6 +8,10 @@ import { modeles } from "../data/modeles";
 
 const baseUrl = Astro.site ?? Astro.url.origin;
 
+/** Nombre impair de modèles : le dernier occupe toute la ligne, image et texte côte à côte. */
+const estSeul = (index: number) =>
+  modeles.length % 2 === 1 && index === modeles.length - 1;
+
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -62,11 +66,11 @@ const breadcrumbSchema = {
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
         {
-          modeles.map((modele) => (
-            <article class="group flex flex-col overflow-hidden rounded-lg border border-border bg-white shadow-sm transition-shadow duration-200 focus-within:shadow-md hover:shadow-md">
+          modeles.map((modele, index) => (
+            <article class:list={["group flex flex-col overflow-hidden rounded-lg border border-border bg-white shadow-sm transition-shadow duration-200 focus-within:shadow-md hover:shadow-md", estSeul(index) && "md:col-span-2 md:flex-row"]}>
               <a
                 href={`/modeles/${modele.slug}/`}
-                class="relative block aspect-16/10 w-full overflow-hidden bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                class:list={["relative block aspect-16/10 w-full overflow-hidden bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2", estSeul(index) && "md:w-1/2 md:shrink-0"]}
                 aria-label={`Voir le modèle ${modele.nom}`}
                 tabindex="-1"
               >
@@ -83,7 +87,7 @@ const breadcrumbSchema = {
                   class="h-full w-full object-cover object-top"
                 />
               </a>
-              <div class="flex grow flex-col border-t border-border p-5 sm:p-6">
+              <div class:list={["flex grow flex-col border-t border-border p-5 sm:p-6", estSeul(index) && "md:justify-center md:border-t-0 md:border-l"]}>
                 <h3 class="mb-1 text-lg font-semibold text-foreground sm:text-xl">
                   {modele.nom}
                 </h3>
@@ -93,7 +97,7 @@ const breadcrumbSchema = {
                 <p class="mb-4 text-sm leading-relaxed text-muted">
                   {modele.description}
                 </p>
-                <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
+                <div class:list={[!estSeul(index) && "mt-auto", "flex flex-wrap items-center gap-x-5 gap-y-3 pt-1"]}>
                   <a
                     href={`/modeles/${modele.slug}/`}
                     class="inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-primary transition-colors hover:text-primary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"

@@ -3,6 +3,7 @@ import terracottaImage from '../assets/images/screenshots/modele-terracotta.webp
 import saugeImage from '../assets/images/screenshots/modele-sauge.webp';
 import ardoiseImage from '../assets/images/screenshots/modele-ardoise.webp';
 import opaleImage from '../assets/images/screenshots/modele-opale.webp';
+import vermillonImage from '../assets/images/screenshots/modele-vermillon.webp';
 
 /**
  * Modèles de site proposés aux psychologues : chacun est une démo publique (non indexée)
@@ -89,6 +90,22 @@ export const modeles: readonly Modele[] = [
     image: opaleImage,
     imageAlt:
       'Démonstration du modèle Opale : grand panneau bleu ciel arrondi, portrait d’une psychologue sur toute la hauteur, titre et boutons de rendez-vous en pastille',
+  },
+  {
+    slug: 'vermillon',
+    nom: 'Vermillon',
+    ambiance: 'Éditorial & sobre',
+    description:
+      'Un site sobre, composé comme une belle page de livre, qui se passe de photo : idéal si vous n’avez pas encore de portrait ou de vue de votre cabinet.',
+    points: [
+      'Papier crème, encre noire et un seul rouge vermillon, titres en serif',
+      'Aucune photo nécessaire ; un portrait ou une vue du cabinet peuvent s’ajouter plus tard',
+      'Menu numéroté dans la marge sur ordinateur, pratiques en cartes encadrées, motifs repérés par des lettres',
+    ],
+    demoUrl: 'https://vermillon.nicodev.fr/',
+    image: vermillonImage,
+    imageAlt:
+      'Démonstration du modèle Vermillon : sur fond crème, menu numéroté dans la marge, grand titre en serif, colonne de lettres rouges et boutons de rendez-vous encadrés, sans photo',
   },
 ];
 
