@@ -45,18 +45,18 @@ export const modeles: readonly Modele[] = [
   {
     slug: 'sauge',
     nom: 'Sauge',
-    ambiance: 'Calme & végétal',
+    ambiance: 'Doux & végétal',
     description:
-      'Un haut de page vert profond avec une photo d’ambiance et un portrait en arche, puis des grilles à filets pour les motifs de consultation, dans un registre serein et lisible.',
+      'Un site doux aux teintes végétales : la photo du cabinet et le portrait du praticien s’affichent côte à côte dans deux arches, sur un fond vert pâle.',
     points: [
-      'Vert forêt, titres en serif, filets fins plutôt que des cartes ombrées',
-      'Portrait en arche et badge « titre + numéro d’inscription » dès le premier écran',
-      'Pratiques illustrées, motifs en grille, encart Mon soutien psy en bande sombre',
+      'Vert forêt et vert pâle, titres en serif, filets fins',
+      'Cabinet et portrait en arches, badge « titre + numéro d’inscription » dès le premier écran',
+      'Pratiques illustrées au trait sous des arches, motifs sur une bande vert forêt, encart Mon soutien psy sur un panneau vert pâle',
     ],
     demoUrl: 'https://sauge.nicodev.fr/',
     image: saugeImage,
     imageAlt:
-      'Démonstration du modèle Sauge : bande verte avec photo d’un cabinet végétal, portrait en arche d’une psychologue, titre et boutons de rendez-vous',
+      'Démonstration du modèle Sauge : sur fond vert pâle, photo d’un cabinet végétal et portrait d’une psychologue dans deux arches, titre en serif et boutons de rendez-vous',
   },
   {
     slug: 'ardoise',
