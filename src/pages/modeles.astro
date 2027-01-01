@@ -73,6 +73,8 @@ const breadcrumbSchema = {
                 class:list={["relative block aspect-16/10 w-full overflow-hidden bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2", estSeul(index) && "md:w-1/2 md:shrink-0"]}
                 aria-label={`Voir le modèle ${modele.nom}`}
                 tabindex="-1"
+                data-umami-event="modele_voir_click"
+                data-umami-event-modele={modele.slug}
               >
                 <Picture
                   src={modele.image}

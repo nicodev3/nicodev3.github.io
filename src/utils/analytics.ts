@@ -10,6 +10,8 @@ export const analyticsEvents = [
   'lead_click_email',
   'lead_click_phone',
   'stripe_payment_link_click',
+  'modele_demo_view',
+  'modele_demo_interact',
 ] as const;
 
 export type AnalyticsEvent = (typeof analyticsEvents)[number];
@@ -22,6 +24,10 @@ export interface AnalyticsProperties {
   cta?: 'diagnostic' | 'whatsapp' | 'email' | 'phone' | 'stripe';
   cta_variant?: string;
   offer?: 'serenite' | 'visibilite';
+  /** Slug du modèle consulté (src/data/modeles.ts). */
+  modele?: string;
+  /** Démonstration dans le cadre (ordinateur, tablette) ou capture (téléphone). */
+  support?: 'cadre' | 'capture';
 }
 
 type Umami = {
@@ -47,6 +53,8 @@ const allowedPropertyKeys = new Set<keyof AnalyticsProperties>([
   'cta',
   'cta_variant',
   'offer',
+  'modele',
+  'support',
 ]);
 
 function cleanValue(key: keyof AnalyticsProperties, value: string): string | undefined {

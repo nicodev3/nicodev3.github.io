@@ -96,6 +96,8 @@ const breadcrumbSchema = {
       <!-- Ordinateur et tablette : démonstration navigable dans un cadre. -->
       <div
         class="hidden overflow-hidden rounded-lg border border-border bg-white shadow-md md:block"
+        data-modele-demo={modele.slug}
+        data-modele-support="cadre"
       >
         <div
           class="flex items-center gap-2 border-b border-border bg-surface px-4 py-2 text-xs text-muted"
@@ -112,7 +114,11 @@ const breadcrumbSchema = {
       </div>
 
       <!-- Téléphone : une capture et le lien, un site dans un cadre se lit mal. -->
-      <div class="md:hidden">
+      <div
+        class="md:hidden"
+        data-modele-demo={modele.slug}
+        data-modele-support="capture"
+      >
         <Picture
           src={modele.image}
           alt={modele.imageAlt}
@@ -157,4 +163,10 @@ const breadcrumbSchema = {
     }}
     secondaryButton={{ text: "Voir les tarifs", href: "/tarifs/" }}
   />
+
+  <script>
+    import { initModeleTracking } from "../../utils/modele-tracking";
+
+    initModeleTracking();
+  </script>
 </Layout>

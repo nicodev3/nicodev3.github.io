@@ -18,6 +18,17 @@ Les événements de conversion passent par `src/utils/analytics.ts`. Cette couch
 | `lead_click_phone`          | Clic sur un lien `tel:`                              | `location`, `page_type`, `page_path`, `cta`          |
 | `stripe_payment_link_click` | Clic vers Stripe, sans l'assimiler à un paiement     | `location`, `page_type`, `page_path`, `cta`, `offer` |
 
+## Modèles de site
+
+| Événement              | Déclenchement                                                                   | Propriétés              |
+| ---------------------- | ------------------------------------------------------------------------------- | ----------------------- |
+| `modele_voir_click`    | Clic sur l'image ou le lien d'un modèle dans `/modeles/`                        | `modele`                |
+| `modele_demo_view`     | Démonstration (ou capture sur téléphone) affichée à l'écran 5 secondes au total | `modele`, `support`     |
+| `modele_demo_interact` | Premier clic ou passage au clavier dans la démonstration intégrée               | `modele`, `support`     |
+| `modele_demo_click`    | Clic sur « Ouvrir la démonstration en plein écran »                             | `modele`, `emplacement` |
+
+`modele_demo_view` et `modele_demo_interact` partent une seule fois par chargement de page (`src/utils/modele-tracking.ts`). `support` vaut `cadre` (ordinateur, tablette) ou `capture` (téléphone). Les pages parcourues à l'intérieur d'une démonstration ne sont pas suivies : les sites `<slug>.nicodev.fr` n'ont pas de traceur.
+
 ## Migration des anciens événements
 
 Les CTA de diagnostic et WhatsApp utilisent désormais un nom stable et portent leur origine en propriété. Dans Umami, comparer les nouvelles séries séparément des anciennes ; les anciens événements restent dans l'historique mais ne sont plus émis par les CTA migrés.
