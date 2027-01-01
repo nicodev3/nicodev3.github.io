@@ -31,16 +31,16 @@ export const modeles: readonly Modele[] = [
     nom: 'Terracotta',
     ambiance: 'Chaleureux & rassurant',
     description:
-      'Une page d’accueil qui présente d’abord le praticien : photo d’ambiance, portrait, titre et numéro d’inscription, puis les pratiques, les motifs de consultation et le cabinet.',
+      'Un site accueillant à la présentation centrée : la photo du cabinet en bandeau, le portrait du praticien en médaillon, puis le titre et la prise de rendez-vous.',
     points: [
-      'Teintes terracotta et vert sauge, titres en serif',
-      'Portrait et badge « titre + numéro d’inscription » dès le premier écran',
-      'Cartes de pratiques avec illustration, motifs de consultation détaillés',
+      'Terracotta, crème et vert sauge sur fond blanc, titres en serif',
+      'Portrait rond et badge « titre + numéro d’inscription » dès le premier écran',
+      'Pratiques en vignettes rondes à l’aquarelle, motifs sur une bande crème, adresse du cabinet sur un panneau terracotta',
     ],
     demoUrl: 'https://terracotta.nicodev.fr/',
     image: terracottaImage,
     imageAlt:
-      'Démonstration du modèle Terracotta : photo d’un cabinet, portrait d’une psychologue, titre et boutons de rendez-vous',
+      'Démonstration du modèle Terracotta : photo d’un cabinet en bandeau, portrait rond d’une psychologue au centre, titre en serif et boutons de rendez-vous',
   },
   {
     slug: 'sauge',
