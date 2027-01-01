@@ -1,0 +1,28 @@
+# Mises à jour hebdomadaires des dépendances npm.
+# Les correctifs de sécurité ne suivent pas ce calendrier : ils s'activent dans
+# Settings > Advanced Security > Dependabot security updates.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:00'
+      timezone: Europe/Paris
+    # Laisse aux versions fraîchement publiées le temps d'être éprouvées
+    # (sans effet sur les correctifs de sécurité).
+    cooldown:
+      default-days: 7
+    # Une seule PR pour les mises à jour mineures et correctives ;
+    # les versions majeures arrivent chacune dans leur PR.
+    groups:
+      mineures-et-correctifs:
+        applies-to: version-updates
+        # PR à part : sa version est aussi écrite en dur dans
+        # astro.config.mjs et src/components/CookieConsent.astro.
+        exclude-patterns:
+          - tarteaucitronjs
+        update-types:
+          - minor
+          - patch
