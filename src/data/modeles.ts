@@ -61,34 +61,34 @@ export const modeles: readonly Modele[] = [
   {
     slug: 'ardoise',
     nom: 'Ardoise',
-    ambiance: 'Sobre & professionnel',
+    ambiance: 'Classique & chaleureux',
     description:
-      'Un site net et lisible, en ardoise et gris-lavande, où le praticien, son titre et ses motifs de consultation se parcourent comme un index.',
+      'Un site classique et posé, en bleu ardoise sur blanc cassé, qui s’ouvre sur une grande photo du cabinet avec le portrait du praticien.',
     points: [
-      'Ardoise et gris-lavande, une seule police sans empattement',
-      'Portrait rectangulaire et badge d’inscription dès le premier écran',
-      'Pratiques et motifs en lignes d’index, adresse du cabinet sur une plaque sombre à côté de la carte',
+      'Bleu ardoise, blanc cassé et sable, titres en serif',
+      'Photo du cabinet, portrait et badge « titre + numéro d’inscription » dès le premier écran',
+      'Pratiques en cartes illustrées à l’aquarelle, motifs en grille sur fond bleu clair, adresse du cabinet sur une plaque ardoise',
     ],
     demoUrl: 'https://ardoise.nicodev.fr/',
     image: ardoiseImage,
     imageAlt:
-      'Démonstration du modèle Ardoise : bande gris-lavande, portrait d’une psychologue avec un cadre décalé, titre et boutons de rendez-vous',
+      'Démonstration du modèle Ardoise : grande photo d’un cabinet avec un fauteuil, portrait d’une psychologue posé dessus, titre en serif et boutons de rendez-vous',
   },
   {
     slug: 'opale',
     nom: 'Opale',
     ambiance: 'Lumineux & épuré',
     description:
-      'Un site très aéré sur fond blanc, avec des touches de bleu ciel et de lilas, un portrait rond et des illustrations au trait, pour un premier contact léger et rassurant.',
+      'Un site clair sur fond blanc, avec un grand panneau bleu ciel, un portrait généreux et des illustrations au trait, pour un premier contact léger et rassurant.',
     points: [
-      'Blanc, bleu ciel et lilas très pâles, indigo pour les actions, titres en serif léger',
-      'Portrait rond et badge « titre + numéro d’inscription » dès le premier écran',
-      'Pratiques illustrées au trait, boutons et navigation en pastille, motifs sur une bande lilas',
+      'Blanc, bleu ciel, lilas et pêche très pâles, bleu indigo pour les actions, une seule police sans empattement',
+      'Grand portrait et badge « titre + numéro d’inscription » dès le premier écran',
+      'Pratiques en cartes colorées illustrées au trait, boutons et navigation en pastille, motifs sur deux colonnes',
     ],
     demoUrl: 'https://opale.nicodev.fr/',
     image: opaleImage,
     imageAlt:
-      'Démonstration du modèle Opale : fond blanc lavé de lilas, portrait rond d’une psychologue, titre en serif léger et boutons de rendez-vous en pastille',
+      'Démonstration du modèle Opale : grand panneau bleu ciel arrondi, portrait d’une psychologue sur toute la hauteur, titre et boutons de rendez-vous en pastille',
   },
 ];
 
