@@ -4,6 +4,7 @@ import saugeImage from '../assets/images/screenshots/modele-sauge.webp';
 import ardoiseImage from '../assets/images/screenshots/modele-ardoise.webp';
 import opaleImage from '../assets/images/screenshots/modele-opale.webp';
 import vermillonImage from '../assets/images/screenshots/modele-vermillon.webp';
+import lavandeImage from '../assets/images/screenshots/modele-lavande.webp';
 
 /**
  * Modèles de site proposés aux psychologues : chacun est une démo publique (non indexée)
@@ -106,6 +107,22 @@ export const modeles: readonly Modele[] = [
     image: vermillonImage,
     imageAlt:
       'Démonstration du modèle Vermillon : sur fond crème, menu numéroté dans la marge, grand titre en serif, colonne de lettres rouges et boutons de rendez-vous encadrés, sans photo',
+  },
+  {
+    slug: 'lavande',
+    nom: 'Lavande',
+    ambiance: 'Doux & élégant',
+    description:
+      'Un site doux et lumineux, dont l’accueil est illustré par deux fauteuils de consultation : une présentation soignée, même sans photo de vous ou de votre cabinet.',
+    points: [
+      'Papier crème, lavande et bleu marine, une touche d’abricot, titres en serif fins',
+      'Dessin original à l’accueil ; un portrait ou une vue du cabinet peuvent le remplacer plus tard',
+      'Grands panneaux arrondis, boutons en pastille, nom et numéro d’inscription dans un médaillon',
+    ],
+    demoUrl: 'https://lavande.nicodev.fr/',
+    image: lavandeImage,
+    imageAlt:
+      'Démonstration du modèle Lavande : sur fond crème, grand titre en serif et boutons de rendez-vous arrondis, dessin de deux fauteuils et d’un bouquet de lavande sur une forme violette',
   },
 ];
 
